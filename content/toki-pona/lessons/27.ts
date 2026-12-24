@@ -1,5 +1,5 @@
 import type { Quiz } from '../../../src/types'
-import { build, meanings, phrase, word } from '../make'
+import { build, meanings, orders, phrase, word } from '../make'
 
 const hands: Quiz = {
   kind: 'quiz',
@@ -44,5 +44,5 @@ export default [
     phrase('lukin pakala', ['Someone walked into a door.', 'Jemand ist gegen eine Tür gelaufen.'], ['a black eye', 'ein blaues Auge'], ['a brown eye', 'ein braunes Auge'], ['lukin laso would be an eye that is blue', 'lukin laso wäre ein Auge mit blauer Farbe']),
     phrase('tomo ni la jan li lawa e ma Mewika', ['From this house, someone leads the US.', 'Von diesem Haus aus führt jemand die USA.'], ['the White House', 'das Weiße Haus'], ['a white house', 'ein weißes Haus'], ['tomo walo is just any white house', 'tomo walo ist irgendein weißes Haus']),
   ],
-  [build('tenpo pimeja la mi musi.', ['At night, I party.', 'Nachts feiere ich.'], 'jelo', ['pimeja la mi musi.']), build('ko jelo li lon pipi.', ['There is yellow dust on the bee.', 'Auf der Biene ist gelber Staub.'], 'loje'), build('mi kin li musi kepeken leko kule.', ['I, too, play with colorful bricks.', 'Auch ich spiele mit bunten Bausteinen.'], 'e'), build('mi ken ala lukin tan ko walo.', ['I cannot see because of all this snow.', 'Vor lauter Schnee kann ich nichts sehen.'], 'seli'), build('laso en walo en loje li lon lipu.', ['Blue, white, and red are on the flag.', 'Blau, Weiß und Rot sind auf der Flagge.'], 'jelo')],
+  [build('tenpo pimeja la mi musi.', ['At night, I party.', 'Nachts feiere ich.'], 'jelo', ['pimeja la mi musi.']), build('ko jelo li lon pipi.', ['There is yellow dust on the bee.', 'Auf der Biene ist gelber Staub.'], 'loje'), build('mi kin li musi kepeken leko kule.', ['I, too, play with colorful bricks.', 'Auch ich spiele mit bunten Bausteinen.'], 'e'), build('mi ken ala lukin tan ko walo.', ['I cannot see because of all this snow.', 'Vor lauter Schnee kann ich nichts sehen.'], 'seli'), build('laso en walo en loje li lon lipu.', ['Blue, white, and red are on the flag.', 'Blau, Weiß und Rot sind auf der Flagge.'], 'jelo', orders(['laso', 'walo', 'loje'], ' en ').map((list) => `${list} li lon lipu`))],
 ]

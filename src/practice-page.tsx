@@ -5,26 +5,34 @@ import { Home } from './home'
 import { Walk } from './lesson'
 import { words } from './order'
 import { Page } from './pages'
-import { audible, listeningRound, pick, sentencesOf } from './practice'
+import { audible, buildingRound, listeningRound, pick, sentencesOf } from './practice'
 import { Finished } from './review'
 import { useStore } from './store'
 import { useText } from './text'
-import type { Step } from './types'
+import type { Build, Step } from './types'
 import { Left, Round, Signs } from './ui'
 
 const POOL = 12
 
 /** Opens finished lessons only until there is enough to choose from. */
-async function prepare(done: string[]) {
-  const learned = learnedWords(course.words, done)
-  const known = learned.map(({ word }) => word)
+async function collect<T>(done: string[], useful: (steps: Step[]) => T[]) {
   const parts = course.parts.filter(({ id }) => done.includes(id))
-  const sentences: ReturnType<typeof sentencesOf> = []
+  const found: T[] = []
   for (const { id } of pick(parts, parts.length, Math.random)) {
-    if (sentences.length >= POOL) break
-    sentences.push(...audible(sentencesOf(await course.load(id).catch(() => [])), known))
+    if (found.length >= POOL) break
+    found.push(...useful(await course.load(id).catch(() => [])))
   }
-  return listeningRound(learned, sentences)
+  return found
+}
+
+const ROUNDS = {
+  listen: async (done: string[]): Promise<Step[]> => {
+    const learned = learnedWords(course.words, done)
+    const known = learned.map(({ word }) => word)
+    return listeningRound(learned, await collect(done, (steps) => audible(sentencesOf(steps), known)))
+  },
+  build: async (done: string[]): Promise<Step[]> =>
+    buildingRound(await collect(done, (steps) => steps.filter((step) => step.kind === 'build' && words(step.answer).length > 2) as Build[])),
 }
 
 export function Practice() {
@@ -37,10 +45,11 @@ export function Practice() {
   if (!learned) return <Home />
   const due = dueWords(course.words, finished, deck, day).length
   // A question needs 2 wrong answers.
-  const offered = course.practice.filter(({ exercise }) => exercise !== 'listen' || learned > 2)
+  const offered = course.practice.filter(({ exercise, from }) => (exercise !== 'listen' || learned > 2) && (!from || course.parts.findLastIndex(({ id }) => finished.includes(id)) >= course.parts.findIndex(({ id }) => id === from)))
   const about = {
     review: { title: ui('review'), sub: due ? dueCount(due) : caughtUp(learned, nextDueIn(course.words, finished, deck, day) ?? 1) },
     listen: { title: ui('listening'), sub: ui('listeningSub') },
+    build: { title: ui('building'), sub: ui('buildingSub') },
   }
   return (
     <Page
@@ -71,21 +80,22 @@ export function Practice() {
   )
 }
 
-let prepared: Promise<Step[]> | undefined
+const TITLE = { listen: 'listening', build: 'building' } as const
+const prepared: { [exercise in keyof typeof ROUNDS]?: Promise<Step[]> } = {}
 
-export function Listening() {
+export function PracticeRound({ exercise }: { exercise: keyof typeof ROUNDS }) {
   const { ui } = useText()
   const done = useStore().done[course.id] ?? []
-  const steps = use((prepared ??= prepare(done)))
+  const steps = use((prepared[exercise] ??= ROUNDS[exercise](done)))
   const [i, setI] = useState(0)
-  useEffect(() => () => void (prepared = undefined), [])
-  if (!steps.length) return <Home />
+  useEffect(() => () => void delete prepared[exercise], [])
+  if (!steps.length) return <Practice />
   const back = (
     <Round to="practice" label={ui('toPractice')}>
       <Left />
     </Round>
   )
   if (i < steps.length) return <Walk steps={steps} i={i} next={() => setI(i + 1)} back={back} />
-  const heard = steps.flatMap((step) => (step.kind === 'quiz' ? words(step.say!) : []))
-  return <Finished which={ui('listening')} learned={[...new Set(heard)].slice(0, 10)} back={back} />
+  const used = new Set(words(steps.map((step) => (step.kind === 'quiz' ? step.say : step.kind === 'build' ? step.answer : '')).join(' ')))
+  return <Finished which={ui(TITLE[exercise])} learned={[...used].filter((word) => course.words.some((entry) => entry.word === word)).slice(0, 10)} back={back} />
 }
