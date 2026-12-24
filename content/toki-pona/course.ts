@@ -119,6 +119,8 @@ const lessons = import.meta.glob<{ default: Step[][] }>('./lessons/*.ts')
 export const tokiPona: Course = {
   id: 'toki-pona',
   name: 'Toki Pona',
+  lang: 'tok',
+  picture: 'toki',
   titles,
   parts,
   words: vocabulary,

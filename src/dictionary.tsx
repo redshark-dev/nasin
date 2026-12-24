@@ -8,7 +8,7 @@ import { frontSize } from './steps'
 import { replaceRoute, update, useStore } from './store'
 import { useText } from './text'
 import type { Word } from './types'
-import { Arrow, Cross, Glass, Left, Lock, Picture, Round, Signs, Speaker } from './ui'
+import { Arrow, Cross, Glass, Left, Lock, Picture, Round, Signs, Speaker, WordSign } from './ui'
 
 const alphabetical = [...course.words].sort((a, b) => (a.word < b.word ? -1 : 1))
 
@@ -18,10 +18,11 @@ function Entry({ entry }: { entry: Word }) {
   const { done, open, forms } = useStore()
   const { parts } = course
   const chosen = forms[course.id] ?? []
-  const choice = course.forms.words.includes(entry.word) && (open || done[course.id]?.includes(course.forms.part))
+  const all = open.includes(course.id)
+  const choice = course.forms?.words.includes(entry.word) && (all || done[course.id]?.includes(course.forms.part))
   const at = parts.findIndex((part) => part.id === entry.part)
   const part = parts[at]!
-  const locked = at >= openParts(parts, done[course.id] ?? [], open)
+  const locked = at >= openParts(parts, done[course.id] ?? [], all)
   const meaning = t(entry.meaning)
   const more = entry.detail && rest(meaning, t(entry.detail))
   const title = (
@@ -35,8 +36,8 @@ function Entry({ entry }: { entry: Word }) {
       <div className="stage">
         <div className="under" />
         <div className="face front">
-          <Signs line={entry.word} size={choice ? 110 : 164} />
-          <h2 className="big" lang="tok" style={{ fontSize: frontSize(entry.word.length) }}>
+          <WordSign entry={entry} size={choice ? 110 : 164} />
+          <h2 className="big" lang={course.lang} style={{ fontSize: frontSize(entry.word.length) }}>
             {entry.word}
           </h2>
           <p>
@@ -58,9 +59,11 @@ function Entry({ entry }: { entry: Word }) {
             </div>
           )}
         </div>
-        <button className="round play" aria-label={listen(entry.word)} onClick={() => play(entry.word)}>
-          <Speaker />
-        </button>
+        {entry.word in course.sounds && (
+          <button className="round play" aria-label={listen(entry.word)} onClick={() => play(entry.word)}>
+            <Speaker />
+          </button>
+        )}
       </div>
       {locked ? (
         <div className="wide locked">
@@ -115,7 +118,7 @@ export function Dictionary({ word }: { word: string }) {
 
   return (
     <main className={word ? 'screen dictionary open' : 'screen dictionary'}>
-      <div className="list" ref={list}>
+      <div className={course.sign ? 'list' : 'list plain'} ref={list}>
         <header>
           <Round to="all" label={ui('toLessons')}>
             <Left />
@@ -177,7 +180,7 @@ export function Dictionary({ word }: { word: string }) {
                 >
                   <Signs line={name} size={40} />
                   <span className="title">
-                    <strong lang="tok">{name}</strong>
+                    <strong lang={course.lang}>{name}</strong>
                     <span>{t(shown)}</span>
                   </span>
                 </a>

@@ -3,7 +3,7 @@ import { onSilence } from './audio'
 import { Dictionary } from './dictionary'
 import { Home } from './home'
 import { Introduction, Lesson } from './lesson'
-import { About, Done, Overview, Settings, Welcome } from './pages'
+import { About, Courses, Done, Overview, Settings, Welcome } from './pages'
 import { Practice, PracticeRound } from './practice-page'
 import { Reading } from './reading-page'
 import { Review } from './review'
@@ -60,6 +60,7 @@ function Screen({ route }: { route: string }) {
   if (page === 'all') return <Overview />
   if (page === 'words') return <Dictionary word={id} />
   if (page === 'settings') return <Settings />
+  if (page === 'courses') return <Courses />
   if (page === 'about') return <About />
   return <Home />
 }

@@ -8,6 +8,7 @@ import { secondStrokes, strokes } from './strokes'
 
 const pictures = Object.keys(import.meta.glob('../../src/pictures/*.svg')).map((path) => path.split('/').pop()!.slice(0, -4))
 const { parts, sounds } = tokiPona
+const forms = tokiPona.forms!
 const course = await Promise.all(['0', ...parts.map((part) => part.id)].map(async (id) => ({ id, steps: await tokiPona.load(id) })))
 const steps = course.flatMap(({ id, steps }) => steps.map((step, i) => ({ at: `${id}/${i}`, step })))
 
@@ -81,10 +82,10 @@ test('every part in the lesson files is in the list of parts', async () => {
 test('only words with two signs use the second one', () => {
   for (const { at, step } of steps)
     if (step.kind === 'quiz')
-      for (const { signs, form } of [step.front, step.back]) if (form && form !== 'first') expect(tokiPona.forms.words, at).toContain(signs)
-  for (const word of tokiPona.forms.words) expect(sign(word, undefined, true)).not.toBe(sign(word))
+      for (const { signs, form } of [step.front, step.back]) if (form && form !== 'first') expect(forms.words, at).toContain(signs)
+  for (const word of forms.words) expect(sign(word, undefined, true)).not.toBe(sign(word))
   expect(sign('moku', undefined, true)).toBe(sign('moku'))
-  expect(parts.map((part) => part.id)).toContain(tokiPona.forms.part)
+  expect(parts.map((part) => part.id)).toContain(forms.part)
 })
 
 describe('steps can be solved', () => {

@@ -38,7 +38,7 @@ export type Quiz = Shared & {
   wrong: Text
   options: Option[]
   right: number
-  back: { signs?: string; form?: Form; small?: string; big?: Text; strong?: string; tiles?: string[]; sub?: Text; extra?: Text; size?: number }
+  back: { picture?: string; signs?: string; form?: Form; small?: string; big?: Text; strong?: string; tiles?: string[]; sub?: Text; extra?: Text; size?: number }
 }
 
 export type Sounds = Shared & {
@@ -81,6 +81,7 @@ export type Word = {
   part: string
   meaning: Text
   detail?: Text
+  picture?: string
 }
 
 export type Exercise = 'review' | 'listen' | 'build' | 'read' | 'write'
@@ -91,6 +92,9 @@ export type Name = { line: string; part: string; means: Text }
 export type Course = {
   id: string
   name: Text
+  /** Language tag of the learned language. */
+  lang: string
+  picture: string
   titles: Text[]
   parts: Part[]
   words: Word[]
@@ -107,9 +111,10 @@ export type Course = {
   loadStrokes: () => Promise<Record<'first' | 'second', Record<string, string[]>>>
   /** More translations of the words that only the search of the dictionary knows. */
   loadFind: () => Promise<Record<string, Text>>
-  /** `letters` are the words that spell a name; without them the course chooses. `second` picks the other sign of a word that has two. */
-  sign: (word: string, letters?: string[], second?: boolean) => string
+  /** Missing if the language has no signs that the course teaches. `letters` are the words that spell a name; without them the course chooses. `second` picks the other sign of a word that has two. */
+  sign?: (word: string, letters?: string[], second?: boolean) => string
   /** Words with a second sign. The learner can choose one from this part on. */
-  forms: { part: string; words: string[] }
+  forms?: { part: string; words: string[] }
+  /** Words without a recording get no play button. */
   sounds: Record<string, string>
 }
