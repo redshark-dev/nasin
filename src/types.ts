@@ -79,12 +79,16 @@ export type Word = {
   detail?: Text
 }
 
+export type Exercise = 'review' | 'listen'
+
 export type Course = {
   id: string
   name: Text
   titles: Text[]
   parts: Part[]
   words: Word[]
+  /** What can be practiced, each with the word whose sign stands for it. */
+  practice: { exercise: Exercise; sign: string }[]
   load: (id: string) => Promise<Step[]>
   /** More translations of the words that only the search of the dictionary knows. */
   loadFind: () => Promise<Record<string, Text>>

@@ -113,6 +113,10 @@ export const tokiPona: Course = {
   titles,
   parts,
   words: vocabulary,
+  practice: [
+    { exercise: 'review', sign: 'sin' },
+    { exercise: 'listen', sign: 'kute' },
+  ],
   loadFind: async () => (await import('./find')).find,
   async load(id) {
     const [, lesson, letter] = /^(\d+)([a-z]?)$/.exec(id) ?? []

@@ -1,4 +1,4 @@
-import { use, useEffect } from 'react'
+import { use, useEffect, type ReactNode } from 'react'
 import { preload } from 'react-dom'
 import { loadSound, spoken, stop } from './audio'
 import { seedPart, today } from './cards'
@@ -32,10 +32,7 @@ export function useKeys() {
   }, [])
 }
 
-function useSteps(id: string, at: number) {
-  const { language } = useText()
-  const steps = use(load(id)).filter((step) => !step.only || step.only === language)
-  const i = Math.min(at, steps.length - 1)
+function useStep(steps: Step[], i: number) {
   useKeys()
   useEffect(() => {
     for (const step of steps.slice(i, i + 2)) {
@@ -46,12 +43,18 @@ function useSteps(id: string, at: number) {
       if (url) preload(url, { as: 'image' })
     }
     return stop
-  }, [id, i])
-  return { steps, i, step: steps[i]! }
+  }, [steps[i]])
+}
+
+function useSteps(id: string, at: number) {
+  const { language } = useText()
+  const steps = use(load(id)).filter((step) => !step.only || step.only === language)
+  return { steps, i: Math.min(at, steps.length - 1) }
 }
 
 export function Introduction({ at }: { at: number }) {
-  const { steps, i, step } = useSteps('0', at)
+  const { steps, i } = useSteps('0', at)
+  useStep(steps, i)
   const next = () => {
     if (i < steps.length - 1) return replaceRoute(`start/${i + 1}`)
     update({ started: true })
@@ -59,7 +62,7 @@ export function Introduction({ at }: { at: number }) {
   }
   return (
     <main className="screen introduction">
-      <StepView step={step} next={next} tall />
+      <StepView step={steps[i]!} next={next} tall />
     </main>
   )
 }
@@ -69,9 +72,8 @@ export function Lesson({ id, at }: { id: string; at: number }) {
 }
 
 function Steps({ id, at }: { id: string; at: number }) {
-  const { stepOf } = useText()
   const state = useStore()
-  const { steps, i, step } = useSteps(id, at)
+  const { steps, i } = useSteps(id, at)
   useEffect(() => update({ at: { ...state.at, [course.id]: id } }), [id])
   const next = () => {
     if (i < steps.length - 1) return replaceRoute(`lesson/${id}/${i + 1}`)
@@ -85,17 +87,23 @@ function Steps({ id, at }: { id: string; at: number }) {
     })
     replaceRoute(`done/${id}`)
   }
+  return <Walk steps={steps} i={i} next={next} back={<HomeButton />} />
+}
+
+export function Walk({ steps, i, next, back }: { steps: Step[]; i: number; next: () => void; back: ReactNode }) {
+  const { stepOf } = useText()
+  useStep(steps, i)
   return (
     <main className="screen lesson">
       <header>
-        <HomeButton />
+        {back}
         <div className="dots" role="img" aria-label={stepOf(i + 1, steps.length)}>
           {steps.map((_, j) => (
             <span key={j} className={j === i ? 'now' : j < i ? 'past' : ''} />
           ))}
         </div>
       </header>
-      <StepView step={step} next={next} />
+      <StepView key={i} step={steps[i]!} next={next} />
     </main>
   )
 }
