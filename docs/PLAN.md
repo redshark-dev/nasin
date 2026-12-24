@@ -43,11 +43,11 @@ An all-in-one app for people who enjoy Toki Pona and want to learn it for fun. I
 
 ## Licensing rules
 
+- Our own code is MPL-2.0.
 - Wasona's `content/` and the Linku data are CC BY-SA 4.0: credit them, link the license, state changes, and keep adapted content under the same license.
 - Do not copy code from Wasona's `src/`. It is GPL-3.0, which can conflict with the Apple App Store terms.
 - Keep imported content in its own directory, apart from our code.
 
 ## Open questions
 
-- License of our own code
 - Trademark and Google Play check for the name "Nasin" before release. The working store title is "Nasin – Learn Toki Pona".

@@ -27,4 +27,4 @@ The app is in English by default. German can be selected in the settings. Everyt
 | [Wasona](https://github.com/wasona/wasona), `content/` only | Lessons and exercises | CC BY-SA 4.0 |
 | [Linku](https://github.com/lipu-linku/sona) | Dictionary, audio, glyphs, signs | CC BY-SA 4.0 |
 
-No content has been imported yet. The license of Nasin's own code is undecided.
+No content has been imported yet. Nasin's own code is under the [Mozilla Public License 2.0](LICENSE). Imported content keeps the licenses above.
