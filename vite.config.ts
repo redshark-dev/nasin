@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
-      // A new version waits until every window is closed, so a running lesson never loses its files.
+      // The app itself decides when a new version takes over, see src/update.ts.
       registerType: 'prompt',
       workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2,mp3}'] },
       manifest: {
