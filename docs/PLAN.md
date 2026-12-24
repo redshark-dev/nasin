@@ -50,9 +50,8 @@ Released on GitHub from version 0.1.0 on, as a preview: Android, iOS (to sign yo
 
 ## Later
 
-1. Writing sitelen pona
-2. Android and iOS apps in the app stores, Linux apps on Flathub and in nixpkgs
-3. More lessons for Kokanu and luka pona
+1. Android and iOS apps in the app stores, Linux apps on Flathub and in nixpkgs
+2. More lessons for Kokanu and luka pona
 
 ## Technical direction
 
