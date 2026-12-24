@@ -79,7 +79,7 @@ export type Word = {
   detail?: Text
 }
 
-export type Exercise = 'review' | 'listen' | 'read' | 'write'
+export type Exercise = 'review' | 'listen' | 'build' | 'read' | 'write'
 
 /** A name for reading practice, with the word it belongs to. */
 export type Name = { line: string; part: string; means: Text }
@@ -91,7 +91,12 @@ export type Course = {
   parts: Part[]
   words: Word[]
   /** What can be practiced, each with the word whose sign stands for it. */
-  practice: { exercise: Exercise; sign: string }[]
+  practice: {
+    exercise: Exercise
+    sign: string
+    /** The part that gives the exercise enough to work with. */
+    from?: string
+  }[]
   names: Name[]
   load: (id: string) => Promise<Step[]>
   /** Each sign as SVG paths, stroke by stroke, on a square of 1000 by 1000. */

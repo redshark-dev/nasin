@@ -4,6 +4,7 @@ import { learnedWords } from './cards'
 import { course } from './course'
 import { Home } from './home'
 import { useKeys } from './lesson'
+import { sentencesOf } from './practice'
 import { gather, ToPractice } from './practice-page'
 import { readable, readingRound, type Item } from './reading'
 import { Finished } from './review'
@@ -15,7 +16,7 @@ import { signCount, Signs, Speaker } from './ui'
 async function prepare(done: string[]) {
   const learned = learnedWords(course.words, done)
   const known = learned.map(({ word }) => word)
-  return readingRound(learned, await gather(done, (sentences) => readable(sentences, known)), course.names, done)
+  return readingRound(learned, await gather(done, (steps) => readable(sentencesOf(steps), known)), course.names, done)
 }
 
 let prepared: Promise<Item[]> | undefined
