@@ -6,14 +6,24 @@ An all-in-one app for people who enjoy Toki Pona and want to learn it for fun. I
 
 ## Principles
 
+- **One new thing at a time.** A new user meets Toki Pona step by step before lesson 1: *moku*, its meaning, *mi*, *mi moku*, the first glyph, then what Toki Pona is. Every rule Wasona teaches in a lesson gets its own card. Other features appear once they are useful.
+- **The first start is one screen.** It shows a card with *kama pona* and its meaning, without a picture. One button starts the introduction, a second one is for people who already know some Toki Pona and opens all lessons. Two small round buttons sit in the top corners, one for the language and one for the appearance; until someone taps it, the app follows the device. No sign-up, no tour.
+- **A typeface with clear letters.** Atkinson Hyperlegible Next, because its l cannot be mistaken for a capital I.
+- **Explanations fit the reader's language.** Lesson 1 explains the j in English and the w and s in German.
+- **A quiet home screen.** It shows one card with the next lesson, a start button and the settings. The neighboring cards show at the edges to swipe or tap. After the first finished lesson, a button opens an overview of all lessons.
+- **Lessons unlock in order.** A lesson that is not open yet shows a lock. The next locked one shows at the edge of the home screen, but nobody can swipe to it. A switch in the settings opens all lessons for people who already know some Toki Pona.
+- **The end of a lesson is unmistakable.** The whole screen changes color, says that the lesson is done and shows what was learned. The card of the next lesson leads on. No check mark. A house button at the top left always leads home.
 - **Quiet and elegant.** Modern, minimal, strong typography, plenty of space. No mascots, no confetti, nothing that feels like Duolingo.
+- **Color comes from the pictures.** The light appearance is bright cream with brown text. It has no large dark surfaces. The dark appearance is near-black, gray and soft white. Surfaces are separated by space and soft fills, not thin lines.
+- **Wide screens get their own layout.** On a laptop, the card of a lesson sits beside its question and answers, the home screen shows whole neighboring cards, and the overview has 6 columns. A tablet uses the phone layout upright and the laptop layout sideways. Keys: 1 and 2 answer, Enter continues, the arrow keys turn the cards on the home screen.
+- **Sources have their own page.** The settings lead to "About Nasin", which names every source with its author, license and what we changed.
 - **Works offline.** Lessons, dictionary and practice do not need a connection once they are loaded.
 - **English first.** The interface and lessons default to English. German is a setting that switches both.
 - **More than one language to learn.** Toki Pona is the first course, not a hard-coded assumption.
 
 ## First version (web)
 
-- Lessons 1 to 10 from Wasona, in English and German, with their exercises
+- All lessons from Wasona, in English and German, with their exercises. Lesson 29 is our own replacement: the original embeds a song whose rights are not cleared and whose lyrics mention wanting to die.
 - Dictionary with meanings, audio and sitelen pona glyphs
 - Flashcards with spaced repetition
 - Settings for language and light or dark appearance
@@ -21,12 +31,11 @@ An all-in-one app for people who enjoy Toki Pona and want to learn it for fun. I
 
 ## Later
 
-1. The remaining lessons. Lesson 29 gets our own replacement: it embeds a song whose rights are not cleared and whose lyrics mention wanting to die.
-2. Listening, sentence building, and exercises that switch between the interface language and Toki Pona inside a sentence
-3. Reading and writing sitelen pona
-4. Android and iOS apps, released in the app stores
-5. Styles of Toki Pona, tokiponidos such as Kokanu, and the sign language luka pona
-6. Windows, maybe
+1. Listening, sentence building, and exercises that switch between the interface language and Toki Pona inside a sentence
+2. Reading and writing sitelen pona
+3. Android and iOS apps, released in the app stores
+4. Styles of Toki Pona, tokiponidos such as Kokanu, and the sign language luka pona
+5. Windows, maybe
 
 ## Technical direction
 
@@ -47,7 +56,10 @@ An all-in-one app for people who enjoy Toki Pona and want to learn it for fun. I
 - Wasona's `content/` and the Linku data are CC BY-SA 4.0: credit them, link the license, state changes, and keep adapted content under the same license.
 - Do not copy code from Wasona's `src/`. It is GPL-3.0, which can conflict with the Apple App Store terms.
 - Keep imported content in its own directory, apart from our code.
+- Lesson 1 plays each letter inside a word recorded by Linku. Wasona's single-letter recordings come from mixed sources.
+- Lesson 2 uses our own example sentences, checked by a fluent speaker. The poem Wasona quotes has no clear license.
 
 ## Open questions
 
+- Design system: type, components and picture style. Drafts are on the [design canvas](https://claude.ai/artifact/MZQfVpmxEb44HWTd1CqTAT).
 - Trademark and Google Play check for the name "Nasin" before release. The working store title is "Nasin – Learn Toki Pona".
