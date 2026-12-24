@@ -1,0 +1,26 @@
+id: online.redshark.nasin
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: nasin
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=dri
+modules:
+  - name: nasin
+    buildsystem: simple
+    build-commands:
+      - ar x nasin.deb && tar -xf data.tar.*
+      - install -Dm755 usr/bin/nasin -t /app/bin
+      - install -Dm644 usr/share/icons/hicolor/128x128/apps/nasin.png /app/share/icons/hicolor/128x128/apps/$FLATPAK_ID.png
+      - install -Dm644 usr/share/applications/Nasin.desktop /app/share/applications/$FLATPAK_ID.desktop
+      - desktop-file-edit --set-icon=$FLATPAK_ID /app/share/applications/$FLATPAK_ID.desktop
+      - install -Dm644 $FLATPAK_ID.metainfo.xml -t /app/share/metainfo
+    sources:
+      - type: file
+        path: nasin.deb
+      - type: file
+        path: online.redshark.nasin.metainfo.xml

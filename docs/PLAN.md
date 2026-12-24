@@ -32,20 +32,25 @@ An all-in-one app for people who enjoy Toki Pona and want to learn it for fun. I
 - Settings for language and light or dark appearance
 - Attribution page for the content sources
 
+## Apps
+
+Released on GitHub from version 0.1.0 on, as a preview: Android, iOS (to sign yourself), Windows, macOS, Linux as AppImage and Flatpak, and a Nix flake.
+
+- The app identifier is `online.redshark.nasin`. It never changes, or updates would lose the progress.
+- Apps carry all files and work offline from the first start. They have no service worker.
+
 ## Later
 
 1. Listening, sentence building, and exercises that switch between the interface language and Toki Pona inside a sentence
 2. Reading and writing sitelen pona
-3. Android and iOS apps, released in the app stores
+3. Android and iOS apps in the app stores, Linux apps on Flathub and in nixpkgs
 4. Styles of Toki Pona, tokiponidos such as Kokanu, and the sign language luka pona
-5. Windows, maybe
 
 ## Technical direction
 
 - React and TypeScript, built as an installable web app
 - The web app is at https://nasin.redshark.online. GitHub builds every change on `main` into the branch `site`, and our web server fetches it every minute.
-- Capacitor for Android and iOS. iOS builds need a Mac.
-- Tauri is the candidate for Windows
+- Capacitor for Android and iOS, Tauri for Windows, macOS and Linux. GitHub builds all of them from a version tag.
 
 ## Data model rules
 
@@ -66,4 +71,4 @@ An all-in-one app for people who enjoy Toki Pona and want to learn it for fun. I
 ## Open questions
 
 - Design system: type, components and picture style. Drafts are on the [design canvas](https://claude.ai/artifact/MZQfVpmxEb44HWTd1CqTAT).
-- Trademark and Google Play check for the name "Nasin" before release. The working store title is "Nasin – Learn Toki Pona".
+- Trademark check for the name "Nasin" before a store release. On 2026-12-24 no app of that name turned up, but a US trademark in class 9 (registration 6813268). The working store title is "Nasin – Learn Toki Pona".
