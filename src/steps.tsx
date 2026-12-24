@@ -12,8 +12,8 @@ export const backSize = (text: string) => {
   const longest = Math.max(...text.split(' ').map((word) => word.length))
   return text.length <= 13 ? (longest > 9 ? 46 : 56) : text.length <= 28 ? 36 : text.length <= 50 ? 28 : 23
 }
-const frontSigns = (n: number, withWord = true) => (n === 1 ? (withWord ? 180 : 238) : n === 2 ? (withWord ? 122 : 174) : n <= 5 ? 250 / n : n <= 10 ? 46 : 36)
-const backSigns = (n: number) => (n <= 2 ? 80 : n <= 6 ? 42 : n <= 10 ? 34 : 27)
+export const frontSigns = (n: number, withWord = true) => (n === 1 ? (withWord ? 180 : 238) : n === 2 ? (withWord ? 122 : 174) : n <= 5 ? 250 / n : n <= 10 ? 46 : 36)
+export const backSigns = (n: number) => (n <= 2 ? 80 : n <= 6 ? 42 : n <= 10 ? 34 : 27)
 
 /** The card, the line under it and what can be tapped. Every kind of step has this frame. */
 const Frame = ({ card, hint, children }: { card: ReactNode; hint: ReactNode; children: ReactNode }) => (

@@ -158,3 +158,8 @@ describe('vocabulary', () => {
     expect(missing).toEqual([])
   })
 })
+
+test('names for reading practice are met in the part they wait for', () => {
+  const missing = tokiPona.names.filter(({ line, part }) => !course.find(({ id }) => id === part)?.steps.some((step) => lines(step).some((text) => words(text).join(' ').includes(line))))
+  expect(missing.map(({ line, part }) => `${part} ${line}`)).toEqual([])
+})
