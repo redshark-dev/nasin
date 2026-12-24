@@ -64,7 +64,7 @@ export function Reading() {
         {turned ? (
           <button className={signCount(line) > 2 && kind !== 'name' ? 'face back low' : 'face back'} aria-label={ui('flip')} onClick={() => setTurned(false)}>
             {kind === 'name' ? (
-              <span className="spelled" lang="tok" style={{ maxWidth: [5, 6].includes(Object.values(spelling).flat().length) ? 190 : 262 }}>
+              <span className="spelled" lang={course.lang} style={{ maxWidth: [5, 6].includes(Object.values(spelling).flat().length) ? 190 : 262 }}>
                 {Object.values(spelling)
                   .flat()
                   .map((word, i) => (
@@ -80,12 +80,12 @@ export function Reading() {
             ) : (
               <>
                 <Signs line={line} spelling={spelling} size={backSigns(signCount(line))} />
-                <span className="small" lang="tok" style={{ fontSize: line.length > 32 ? 19 : line.length > 16 ? 22 : 26 }}>
+                <span className="small" lang={course.lang} style={{ fontSize: line.length > 32 ? 19 : line.length > 16 ? 22 : 26 }}>
                   {line}
                 </span>
               </>
             )}
-            <span className="big" lang={kind === 'name' ? 'tok' : undefined} style={{ fontSize: Math.min(backSize(kind === 'name' ? line : means), kind === 'name' || means.length > 9 ? 40 : 56) }}>
+            <span className="big" lang={kind === 'name' ? course.lang : undefined} style={{ fontSize: Math.min(backSize(kind === 'name' ? line : means), kind === 'name' || means.length > 9 ? 40 : 56) }}>
               {kind === 'name' ? line : means}
             </span>
             {kind === 'name' ? <span className="sub">{means}</span> : head.detail && <span className="sub">{t(head.detail)}</span>}

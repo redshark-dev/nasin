@@ -3,7 +3,7 @@ import { course } from './course'
 import { words } from './order'
 import { useStore } from './store'
 import { useText } from './text'
-import type { Form, Text } from './types'
+import type { Form, Text, Word } from './types'
 
 const Line = ({ d, size = 24, width = 2.8 }: { d: string; size?: number; width?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -64,7 +64,7 @@ export const Sun = () => (
 )
 
 /** Text in the learned language is a plain string and gets its own language tag. */
-export const tag = (text: Text) => (typeof text === 'string' ? 'tok' : undefined)
+export const tag = (text: Text) => (typeof text === 'string' ? course.lang : undefined)
 
 /** A name is as wide as its letters and its frame. */
 const signWidth = (word: string) => (/^\p{Lu}/u.test(word) ? word.length + 1 : 1)
@@ -72,8 +72,10 @@ export const signCount = (line: string) => words(line).reduce((sum, word) => sum
 
 export function Signs({ line, size, label, pair, form, spelling }: { line: string; size: number; label?: string; pair?: boolean; form?: Form; spelling?: Record<string, string[]> }) {
   const chosen = useStore().forms[course.id]
+  const { sign: draw } = course
+  if (!draw) return null
   const all = words(line)
-  const sign = (word: string, second?: boolean) => course.sign(word, spelling?.[word], second)
+  const sign = (word: string, second?: boolean) => draw(word, spelling?.[word], second)
   const shown = form === 'both' ? all.flatMap((word) => [sign(word), sign(word, true)]) : all.map((word) => sign(word, form ? form === 'second' : chosen?.includes(word)))
   return (
     <span className={pair ? 'signs pair' : shown.length === 1 && signCount(line) === 1 ? 'signs one' : 'signs'} style={{ fontSize: Math.min(size, 262 / Math.max(...all.map(signWidth))) }} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
@@ -90,6 +92,9 @@ export const pictureUrl = (name: string) => files[`./pictures/${name}.svg`]
 export const Picture = ({ name, alt, width }: { name: string; alt: string; width: number }) => (
   <img src={pictureUrl(name)} alt={alt} width={width} height={Math.round(width * 0.9375)} draggable={false} />
 )
+
+/** What stands above a word: its sign, or a picture in a course without signs. */
+export const WordSign = ({ entry, size }: { entry: Word; size: number }) => (course.sign ? <Signs line={entry.word} size={size} /> : entry.picture ? <Picture name={entry.picture} alt="" width={size * 1.3} /> : null)
 
 export const Round = ({ to, label, children, ...rest }: { to: string; label: string; children: ReactNode } & ComponentProps<'a'>) => (
   <a className="round" href={`#/${to}`} aria-label={label} {...rest}>

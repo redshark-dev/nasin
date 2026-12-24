@@ -25,7 +25,7 @@ export function Home() {
   const deck = state.cards[course.id] ?? {}
   const due = dueWords(course.words, done, deck, today()).length
   const next = nextPart(parts, done)
-  const openCount = openParts(parts, done, state.open)
+  const openCount = openParts(parts, done, state.open.includes(course.id))
   const reviewAt = due > 0 ? Math.min(next, openCount) : -1
   const items: Item[] = parts.map((part, i) => ({ kind: 'part', part, locked: i >= openCount }))
   if (reviewAt >= 0) items.splice(reviewAt, 0, { kind: 'review', due })
@@ -84,7 +84,7 @@ export function Home() {
   return (
     <main className="screen home">
       <header>
-        {done.length > 0 || state.open ? (
+        {done.length > 0 || state.open.includes(course.id) ? (
           <Round to="all" label={ui('all')}>
             <Grid />
           </Round>

@@ -27,7 +27,8 @@ An all-in-one app for people who enjoy Toki Pona and want to learn it for fun. I
 - **Sources have their own page.** The settings lead to "About Nasin", which names every source with its author, license and what we changed.
 - **Works offline.** Lessons, dictionary and practice do not need a connection once they are loaded.
 - **English first.** The interface and lessons default to English. German is a setting that switches both.
-- **More than one language to learn.** Toki Pona is the first course, not a hard-coded assumption.
+- **More than one language to learn.** Toki Pona is the first course, not a hard-coded assumption. The settings say which language someone learns and lead to the choice. The first start and the home screen never mention it. Each course keeps its own progress, flashcards and switch for open lessons. Choosing a course loads the app again.
+- **Kokanu is our own course.** 3 lessons in 8 parts, without sound and signs, because there are no recordings. The community's texts name no license, so we copy none of them. No fluent speaker has checked it yet; "About Nasin" says so.
 
 ## First version (web)
 
@@ -49,7 +50,7 @@ Released on GitHub from version 0.1.0 on, as a preview: Android, iOS (to sign yo
 1. Listening, sentence building, and exercises that switch between the interface language and Toki Pona inside a sentence
 2. Reading and writing sitelen pona
 3. Android and iOS apps in the app stores, Linux apps on Flathub and in nixpkgs
-4. Tokiponidos such as Kokanu and the sign language luka pona
+4. More Kokanu lessons and the sign language luka pona
 
 ## Technical direction
 
