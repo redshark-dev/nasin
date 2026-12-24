@@ -28,7 +28,7 @@ async function prepare(done: string[]) {
 }
 
 export function Practice() {
-  const { ui, dueOf, caughtUp } = useText()
+  const { ui, dueCount, caughtUp } = useText()
   const { done, cards } = useStore()
   const finished = done[course.id] ?? []
   const deck = cards[course.id] ?? {}
@@ -36,8 +36,10 @@ export function Practice() {
   const learned = learnedWords(course.words, finished).length
   if (!learned) return <Home />
   const due = dueWords(course.words, finished, deck, day).length
+  // A question needs 2 wrong answers.
+  const offered = course.practice.filter(({ exercise }) => exercise !== 'listen' || learned > 2)
   const about = {
-    review: { title: ui('review'), sub: due ? dueOf(due, learned) : caughtUp(learned, nextDueIn(course.words, finished, deck, day) ?? 1) },
+    review: { title: ui('review'), sub: due ? dueCount(due) : caughtUp(learned, nextDueIn(course.words, finished, deck, day) ?? 1) },
     listen: { title: ui('listening'), sub: ui('listeningSub') },
   }
   return (
@@ -52,7 +54,7 @@ export function Practice() {
     >
       <div className="list">
         <ul>
-          {course.practice.map(({ exercise, sign }) => (
+          {offered.map(({ exercise, sign }) => (
             <li key={exercise}>
               <a href={`#/${exercise}`} className={exercise === 'review' && due ? 'due' : undefined}>
                 <Signs line={sign} size={44} />

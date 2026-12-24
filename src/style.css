@@ -407,6 +407,12 @@ header {
 .options.long {
   grid-template-columns: minmax(0, 1fr);
 }
+.options.long[data-count='3'] {
+  gap: 10px;
+}
+.options.long[data-count='3'] .option {
+  min-height: 60px;
+}
 .prompt {
   box-sizing: border-box;
   width: 310px;
@@ -878,6 +884,9 @@ header h1 {
   font-size: 17px;
   line-height: 1.35;
   white-space: normal;
+}
+.practice .list a {
+  min-height: 88px;
 }
 .practice .due {
   background: var(--fill);
