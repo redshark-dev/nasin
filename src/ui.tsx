@@ -20,6 +20,12 @@ export const Undo = () => <Line d="M8.5 5L4.5 9l4 4M5 9h9a5 5 0 0 1 0 10h-3" />
 export const Glass = () => <Line d="M16.5 10.5a6 6 0 1 1-12 0a6 6 0 1 1 12 0M15 15l5 5" />
 export const Out = () => <Line d="M8 16L17 7M9.5 7H17v7.5" size={16} width={3} />
 
+export const Triangle = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" aria-hidden>
+    <path d="M8 5.500l10.500 6.500L8 18.500z" />
+  </svg>
+)
+
 export const Speaker = ({ size = 24 }) => (
   <svg width={size} height={size} viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d="M5 11v6h4l6 5V6l-6 5z" fill="currentColor" />
@@ -94,8 +100,31 @@ export const Picture = ({ name, alt, width }: { name: string; alt: string; width
   <img src={pictureUrl(name)} alt={alt} width={width} height={Math.round(width * 0.9375)} draggable={false} />
 )
 
-/** What stands above a word: its sign, or a picture in a course without signs. */
-export const WordSign = ({ entry, size }: { entry: Word; size: number }) => (course.sign ? <Signs line={entry.word} size={size} /> : entry.picture ? <Picture name={entry.picture} alt="" width={size * 1.3} /> : null)
+const Still = ({ word, size }: { word: string; size: number }) => <img className="still" src={course.stills?.[word]} alt="" width={size} height={size} draggable={false} />
+
+/** What stands for a word: its sign, a frame of its video, or a picture in a course that has neither. */
+export const WordSign = ({ entry, size }: { entry: Word; size: number }) => (course.stills ? <Still word={entry.word} size={size} /> : course.sign ? <Signs line={entry.word} size={size} /> : entry.picture ? <Picture name={entry.picture} alt="" width={size * 1.3} /> : null)
+
+/** What a part or a round of practice has taught. */
+export function Learned({ words: learned }: { words: string[] }) {
+  const { t } = useText()
+  const count = learned.length
+  return (
+    <div className={course.stills ? 'learned stills' : course.sign ? 'learned' : 'learned plain'} data-count={count > 8 ? 5 : count > 6 ? 4 : count > 4 ? 3 : 2}>
+      {learned.map((word) => {
+        const signed = course.stills && course.words.find((entry) => entry.word === word)
+        return (
+          <span key={word}>
+            {signed ? <Still word={word} size={count > 8 ? 48 : 64} /> : <Signs line={word} size={count > 8 ? 42 : 48} />}
+            <span lang={signed ? undefined : course.lang} style={word.length > 10 ? { fontSize: 11 } : undefined}>
+              {signed ? t(signed.meaning) : word}
+            </span>
+          </span>
+        )
+      })}
+    </div>
+  )
+}
 
 export const Round = ({ to, label, children, ...rest }: { to: string; label: string; children: ReactNode } & ComponentProps<'a'>) => (
   <a className="round" href={`#/${to}`} aria-label={label} {...rest}>

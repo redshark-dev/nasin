@@ -7,7 +7,7 @@ import { nextPart, overview, type State } from './progress'
 import { update, useStore } from './store'
 import { sources, useText } from './text'
 import { words } from './order'
-import { Arrow, HomeButton, Left, Lock, Moon, Out, Picture, Right, Round, Signs, Speaker, Sun } from './ui'
+import { Arrow, HomeButton, Learned, Left, Lock, Moon, Out, Picture, Right, Round, Speaker, Sun } from './ui'
 
 const isDark = ({ appearance }: State) => (appearance === 'auto' ? matchMedia('(prefers-color-scheme: dark)').matches : appearance === 'dark')
 
@@ -271,14 +271,7 @@ export function Done({ id }: { id: string }) {
         <span className="which">{name(part)}</span>
         <h1 className="big">{ui('done')}</h1>
         {learned.length ? (
-          <div className={course.sign ? 'learned' : 'learned plain'} data-count={learned.length > 6 ? 4 : learned.length > 4 ? 3 : 2}>
-            {learned.map((word) => (
-              <span key={word}>
-                <Signs line={word} size={48} />
-                <span lang={course.lang}>{word}</span>
-              </span>
-            ))}
-          </div>
+          <Learned words={learned} />
         ) : (
           <div className="alphabet" lang="tok">
             {LETTERS.map((row) => (
