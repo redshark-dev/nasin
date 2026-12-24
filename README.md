@@ -28,6 +28,7 @@ Use it in the browser at [nasin.redshark.online](https://nasin.redshark.online),
 | macOS, Apple silicon and Intel | `nasin-macos.dmg` | macOS blocks the first start: System Settings, Privacy & Security, Open Anyway. |
 | Linux | `nasin-linux-x86_64.AppImage` | Make it executable, then start it. |
 | Linux with Flatpak | `nasin-linux-x86_64.flatpak` | `flatpak install --user nasin-linux-x86_64.flatpak` |
+| Debian, Ubuntu | `nasin-linux-x86_64.deb` | `sudo apt install ./nasin-linux-x86_64.deb` |
 | Nix | flake | `nix run github:redshark-dev/nasin` |
 | iPhone, iPad | `nasin-ios-unsigned.ipa` | Sign it yourself, for example with AltStore. With a free Apple account it runs for 7 days. |
 
