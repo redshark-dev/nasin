@@ -87,7 +87,7 @@ export type Word = {
   picture?: string
 }
 
-export type Exercise = 'review' | 'listen' | 'build' | 'change' | 'read'
+export type Exercise = 'review' | 'listen' | 'build' | 'change' | 'read' | 'write'
 
 export type Change = {
   /** The part that teaches the line. */
@@ -116,6 +116,8 @@ export type Course = {
   }[]
   names: Name[]
   load: (id: string) => Promise<Step[]>
+  /** Each sign as SVG paths, stroke by stroke, on a square of 1000 by 1000. Missing if the course teaches no signs. */
+  loadStrokes?: () => Promise<Record<'first' | 'second', Record<string, string[]>>>
   loadChanges?: () => Promise<Change[]>
   /** More translations of the words that only the search of the dictionary knows. */
   loadFind: () => Promise<Record<string, Text>>

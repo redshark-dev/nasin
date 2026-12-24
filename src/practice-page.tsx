@@ -62,6 +62,7 @@ export function Practice() {
     build: { title: ui('building'), sub: ui('buildingSub') },
     change: { title: ui('changing'), sub: ui('changingSub') },
     read: { title: ui('reading'), sub: ui('readingSub') },
+    write: { title: ui('writing'), sub: ui('writingSub') },
   }
   return (
     <Page

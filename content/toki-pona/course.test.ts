@@ -1,8 +1,10 @@
 import { describe, expect, test } from 'vitest'
 import { matches, words } from '../../src/order'
 import type { Step, Text } from '../../src/types'
+import { pointsOf } from '../../src/writing'
 import { sign, tokiPona } from './course'
 import { signs } from './signs'
+import { secondStrokes, strokes } from './strokes'
 
 const pictures = Object.keys(import.meta.glob('../../src/pictures/*.svg')).map((path) => path.split('/').pop()!.slice(0, -4))
 const { parts, sounds } = tokiPona
@@ -174,6 +176,15 @@ describe('vocabulary', () => {
 test('names for reading practice are met in the part they wait for', () => {
   const missing = tokiPona.names.filter(({ line, part }) => !course.find(({ id }) => id === part)?.steps.some((step) => lines(step).some((text) => words(text).join(' ').includes(line))))
   expect(missing.map(({ line, part }) => `${part} ${line}`)).toEqual([])
+})
+
+test('every sign can be written, and its lines stay on the card', () => {
+  const signs = [...tokiPona.words.map(({ word }) => [word, strokes[word]] as const), ...tokiPona.forms!.words.map((word) => [`second ${word}`, secondStrokes[word]] as const)]
+  for (const [name, lines = []] of signs) {
+    expect(lines.length, name).toBeGreaterThan(0)
+    for (const line of lines) expect(line, name).toMatch(/^M[-\d MLHVC]+$/)
+    for (const point of pointsOf(lines)) for (const value of point) expect(value > -20 && value < 1020, `${name} ${point}`).toBe(true)
+  }
 })
 
 describe('sentences to transform', async () => {

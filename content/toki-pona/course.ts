@@ -130,8 +130,13 @@ export const tokiPona: Course = {
     { exercise: 'build', sign: 'toki', from: '3c' },
     { exercise: 'change', sign: 'ante', from: '3c' },
     { exercise: 'read', sign: 'lukin' },
+    { exercise: 'write', sign: 'sitelen' },
   ],
   names,
+  async loadStrokes() {
+    const { strokes, secondStrokes } = await import('./strokes')
+    return { first: strokes, second: secondStrokes }
+  },
   loadChanges: async () => (await import('./changes')).changes,
   loadFind: async () => (await import('./find')).find,
   async load(id) {
