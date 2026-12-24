@@ -37,6 +37,7 @@ export const kokanu: Course = {
   ],
   words: vocabulary,
   practice: [{ exercise: 'review', sign: '' }],
+  names: [],
   loadFind: async () => ({}),
   async load(id) {
     const { default: steps } = await lessons[`./lessons/${id[0]}.ts`]!()

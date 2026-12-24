@@ -5,7 +5,7 @@ import { Home } from './home'
 import { Walk } from './lesson'
 import { words } from './order'
 import { Page } from './pages'
-import { audible, listeningRound, pick, sentencesOf } from './practice'
+import { audible, listeningRound, pick, sentencesOf, type Sentence } from './practice'
 import { Finished } from './review'
 import { useStore } from './store'
 import { useText } from './text'
@@ -15,16 +15,29 @@ import { Left, Round, Signs } from './ui'
 const POOL = 12
 
 /** Opens finished lessons only until there is enough to choose from. */
+export async function gather<T>(done: string[], fit: (sentences: Sentence[]) => T[]) {
+  const parts = course.parts.filter(({ id }) => done.includes(id))
+  const found: T[] = []
+  for (const { id } of pick(parts, parts.length, Math.random)) {
+    if (found.length >= POOL) break
+    found.push(...fit(sentencesOf(await course.load(id).catch(() => []))))
+  }
+  return found
+}
+
 async function prepare(done: string[]) {
   const learned = learnedWords(course.words, done)
   const known = learned.map(({ word }) => word)
-  const parts = course.parts.filter(({ id }) => done.includes(id))
-  const sentences: ReturnType<typeof sentencesOf> = []
-  for (const { id } of pick(parts, parts.length, Math.random)) {
-    if (sentences.length >= POOL) break
-    sentences.push(...audible(sentencesOf(await course.load(id).catch(() => [])), known))
-  }
-  return listeningRound(learned, sentences)
+  return listeningRound(learned, await gather(done, (sentences) => audible(sentences, known)))
+}
+
+export function ToPractice() {
+  const { ui } = useText()
+  return (
+    <Round to="practice" label={ui('toPractice')}>
+      <Left />
+    </Round>
+  )
 }
 
 export function Practice() {
@@ -41,6 +54,7 @@ export function Practice() {
   const about = {
     review: { title: ui('review'), sub: due ? dueCount(due) : caughtUp(learned, nextDueIn(course.words, finished, deck, day) ?? 1) },
     listen: { title: ui('listening'), sub: ui('listeningSub') },
+    read: { title: ui('reading'), sub: ui('readingSub') },
   }
   return (
     <Page
@@ -80,12 +94,7 @@ export function Listening() {
   const [i, setI] = useState(0)
   useEffect(() => () => void (prepared = undefined), [])
   if (!steps.length) return <Home />
-  const back = (
-    <Round to="practice" label={ui('toPractice')}>
-      <Left />
-    </Round>
-  )
-  if (i < steps.length) return <Walk steps={steps} i={i} next={() => setI(i + 1)} back={back} />
+  if (i < steps.length) return <Walk steps={steps} i={i} next={() => setI(i + 1)} back={<ToPractice />} />
   const heard = steps.flatMap((step) => (step.kind === 'quiz' ? words(step.say!) : []))
-  return <Finished which={ui('listening')} learned={[...new Set(heard)].slice(0, 10)} back={back} />
+  return <Finished which={ui('listening')} learned={[...new Set(heard)].slice(0, 10)} back={<ToPractice />} />
 }

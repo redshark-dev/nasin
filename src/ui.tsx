@@ -69,13 +69,13 @@ export const tag = (text: Text) => (typeof text === 'string' ? course.lang : und
 const signWidth = (word: string) => (/^\p{Lu}/u.test(word) ? word.length + 1 : 1)
 export const signCount = (line: string) => words(line).reduce((sum, word) => sum + signWidth(word), 0)
 
-export function Signs({ line, size, label, pair }: { line: string; size: number; label?: string; pair?: boolean }) {
+export function Signs({ line, size, label, pair, spelling }: { line: string; size: number; label?: string; pair?: boolean; spelling?: Record<string, string[]> }) {
   const { sign } = course
   if (!sign) return null
   return (
     <span className={pair ? 'signs pair' : signCount(line) === 1 ? 'signs one' : 'signs'} style={{ fontSize: Math.min(size, 262 / Math.max(...words(line).map(signWidth))) }} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
       {words(line).map((word, i) => (
-        <span key={i}>{sign(word)}</span>
+        <span key={i}>{sign(word, spelling?.[word])}</span>
       ))}
     </span>
   )
