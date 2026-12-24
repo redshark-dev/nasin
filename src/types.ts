@@ -86,6 +86,8 @@ export type Course = {
   parts: Part[]
   words: Word[]
   load: (id: string) => Promise<Step[]>
+  /** More translations of the words that only the search of the dictionary knows. */
+  loadFind: () => Promise<Record<string, Text>>
   sign: (word: string) => string
   sounds: Record<string, string>
 }

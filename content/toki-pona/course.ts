@@ -113,6 +113,7 @@ export const tokiPona: Course = {
   titles,
   parts,
   words: vocabulary,
+  loadFind: async () => (await import('./find')).find,
   async load(id) {
     const [, lesson, letter] = /^(\d+)([a-z]?)$/.exec(id) ?? []
     const { default: steps } = await lessons[`./lessons/${lesson}.ts`]!()

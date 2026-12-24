@@ -144,6 +144,14 @@ describe('vocabulary', () => {
     }
   })
 
+  test('search words belong to a word and exist in both languages', async () => {
+    const known = new Set(tokiPona.words.map((entry) => entry.word))
+    for (const [word, text] of Object.entries(await tokiPona.loadFind())) {
+      expect(known.has(word), word).toBe(true)
+      expect(Array.isArray(text) && text[0] && text[1], word).toBeTruthy()
+    }
+  })
+
   test('every word listed in part.learned is in the vocabulary', () => {
     const known = new Set(tokiPona.words.map((entry) => entry.word))
     const missing = parts.flatMap((part) => words(part.learned).filter((word) => !known.has(word)).map((word) => `${part.id} ${word}`))
