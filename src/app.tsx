@@ -1,0 +1,74 @@
+import { Component, Suspense, useEffect, useState, type ReactNode } from 'react'
+import { onSilence } from './audio'
+import { Home } from './home'
+import { Introduction, Lesson } from './lesson'
+import { About, Done, Overview, Settings, Welcome } from './pages'
+import { useRoute, useStore } from './store'
+import { LanguageContext, useText } from './text'
+
+function Broken() {
+  const { ui } = useText()
+  return (
+    <main className="screen broken">
+      <p>{ui('broken')}</p>
+      <button className="go" onClick={() => location.reload()}>
+        {ui('tryAgain')}
+      </button>
+    </main>
+  )
+}
+
+class Guard extends Component<{ children: ReactNode }> {
+  state = { failed: false }
+  static getDerivedStateFromError = () => ({ failed: true })
+  render = () => (this.state.failed ? <Broken /> : this.props.children)
+}
+
+function Silence() {
+  const { ui } = useText()
+  const [shown, show] = useState(0)
+  useEffect(() => onSilence(() => show(Date.now())), [])
+  useEffect(() => {
+    if (!shown) return
+    const timer = setTimeout(show, 4000, 0)
+    return () => clearTimeout(timer)
+  }, [shown])
+  return (
+    <div className="silence" role="alert">
+      {shown ? <span>{ui('silence')}</span> : null}
+    </div>
+  )
+}
+
+function Screen() {
+  const [page, id = '', step = ''] = useRoute().split('/')
+  const { started } = useStore()
+  if (page === 'start') return <Introduction at={Number(id) || 0} />
+  if (!started) return <Welcome />
+  if (page === 'lesson') return <Lesson id={id} at={Number(step) || 0} />
+  if (page === 'done') return <Done id={id} />
+  if (page === 'all') return <Overview />
+  if (page === 'settings') return <Settings />
+  if (page === 'about') return <About />
+  return <Home />
+}
+
+export function App() {
+  const { language, appearance } = useStore()
+  useEffect(() => {
+    document.documentElement.lang = language
+  }, [language])
+  useEffect(() => {
+    document.documentElement.dataset.theme = appearance
+  }, [appearance])
+  return (
+    <LanguageContext value={language}>
+      <Guard key={useRoute()}>
+        <Suspense>
+          <Screen />
+        </Suspense>
+      </Guard>
+      <Silence />
+    </LanguageContext>
+  )
+}

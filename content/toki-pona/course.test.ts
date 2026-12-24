@@ -1,0 +1,132 @@
+import { describe, expect, test } from 'vitest'
+import { matches, words } from '../../src/order'
+import type { Step, Text } from '../../src/types'
+import { sign, tokiPona } from './course'
+import { signs } from './signs'
+
+const pictures = Object.keys(import.meta.glob('../../src/pictures/*.svg')).map((path) => path.split('/').pop()!.slice(0, -4))
+const { parts, sounds } = tokiPona
+const course = await Promise.all(['0', ...parts.map((part) => part.id)].map(async (id) => ({ id, steps: await tokiPona.load(id) })))
+const steps = course.flatMap(({ id, steps }) => steps.map((step, i) => ({ at: `${id}/${i}`, step })))
+
+/** Every string pair in a step, however deep. */
+function texts(value: unknown): Text[] {
+  if (Array.isArray(value)) return value.length === 2 && value.every((x) => typeof x === 'string') ? [value as unknown as Text] : value.flatMap(texts)
+  return typeof value === 'object' && value !== null ? Object.values(value).flatMap(texts) : []
+}
+
+const isName = (word: string) => /^\p{Lu}/u.test(word)
+
+/** Toki Pona that the learner has to read in a step. Wrong spellings on purpose are left out. */
+function lines(step: Step): string[] {
+  switch (step.kind) {
+    case 'quiz':
+      return [step.front.signs, typeof step.front.word === 'string' ? step.front.word : '', step.say, step.back.signs, step.back.small, ...step.options.flatMap((o) => (typeof o === 'object' && 'sign' in o ? [o.sign] : []))].filter((x) => x !== undefined)
+    case 'sounds':
+      return step.sounds.map(([, word]) => word)
+    case 'match':
+      return step.tiles
+    case 'build':
+      return [step.answer, ...(step.junk ?? []), ...(step.also ?? [])]
+    case 'read':
+      return [step.line]
+    case 'chat':
+      return step.messages.map((message) => message.line)
+    case 'place':
+      return [step.signs]
+  }
+}
+
+test('every word has a sign and a recording', () => {
+  const unknown = steps.flatMap(({ at, step }) => lines(step).flatMap(words).filter((word) => !isName(word) && !(word in signs && word in sounds)).map((word) => `${at} ${word}`))
+  expect(unknown).toEqual([])
+})
+
+test('names only use letters that have a sign', () => {
+  const names = steps.flatMap(({ step }) => lines(step).flatMap(words)).filter(isName)
+  for (const name of names) expect(sign(name), name).not.toContain(' ')
+})
+
+test('every text is there in English and German', () => {
+  const empty = steps.flatMap(({ at, step }) => texts(step).filter((text) => !text[0] || !text[1]).map((text) => `${at} ${text}`))
+  expect(empty).toEqual([])
+})
+
+test('pictures exist', () => {
+  for (const part of parts) expect(pictures, part.id).toContain(part.picture)
+  for (const { at, step } of steps) {
+    const used = step.kind === 'quiz' ? [step.front.picture] : step.kind === 'read' ? [step.picture] : step.kind === 'match' && !step.signs ? step.tiles : []
+    for (const picture of used) if (picture) expect(pictures, at).toContain(picture)
+  }
+})
+
+test('parts are short and in order', () => {
+  expect(new Set(parts.map((part) => part.id)).size).toBe(parts.length)
+  expect([...new Set(parts.map((part) => part.lesson))]).toEqual(tokiPona.titles.map((_, i) => i + 1))
+  for (const { id, steps } of course) {
+    expect(steps.length, id).toBeGreaterThan(3)
+    expect(steps.filter((step) => step.only !== 'de').length, id).toBeLessThan(11)
+  }
+})
+
+test('every part in the lesson files is in the list of parts', async () => {
+  for (const [path, load] of Object.entries(import.meta.glob<{ default: Step[][] }>('./lessons/*.ts'))) {
+    const lesson = Number(/(\d+)\.ts/.exec(path)![1])
+    if (lesson) expect(parts.filter((part) => part.lesson === lesson).length, path).toBe((await load()).default.length)
+  }
+})
+
+describe('steps can be solved', () => {
+  test('quiz options differ and one of them is right', () => {
+    for (const { at, step } of steps) {
+      if (step.kind !== 'quiz') continue
+      expect(step.options[step.right], at).toBeDefined()
+      for (const language of [0, 1]) {
+        const shown = step.options.map((option) => (Array.isArray(option) ? option[language] : JSON.stringify(option)))
+        expect(new Set(shown).size, `${at} ${shown}`).toBe(shown.length)
+      }
+    }
+  })
+
+  test('four tiles, every asked word among them, no meaning twice', () => {
+    for (const { at, step } of steps) {
+      if (step.kind !== 'match') continue
+      expect(new Set(step.tiles).size, at).toBe(4)
+      for (const word of step.ask) expect(step.tiles, at).toContain(word)
+      for (const language of [0, 1]) {
+        const goals = Object.values(step.goals ?? {}).map((goal) => goal[language])
+        expect(new Set(goals).size, `${at} ${goals}`).toBe(goals.length)
+      }
+    }
+  })
+
+  test('accepted variants can be built and do not end before the answer', () => {
+    for (const { at, step } of steps) {
+      if (step.kind !== 'build') continue
+      const answer = words(step.answer)
+      expect(matches(answer, step.answer), at).toBe(true)
+      for (const variant of step.also ?? []) {
+        const left = [...answer, ...(step.junk ?? [])]
+        for (const word of words(variant)) expect(left.splice(left.indexOf(word) >>> 0, 1), `${at} ${variant}`).toEqual([word])
+        expect(answer.join(' ').startsWith(`${words(variant).join(' ')} `), `${at} ${variant}`).toBe(false)
+      }
+      for (const word of step.junk ?? []) expect(answer, at).not.toContain(word)
+    }
+  })
+})
+
+/** Met in the introduction or in lesson 1 or 2 before a card explains them. */
+const met = new Set(['mi', 'moku', 'toki', 'pona', 'olin', 'utala', 'sitelen'])
+
+test('words are introduced before they are needed', () => {
+  const known = new Set(met)
+  const early: string[] = []
+  for (const { at, step } of steps) {
+    if (/^[012]\//.test(at)) continue
+    if (step.kind === 'quiz') [...words(step.front.signs ?? ''), ...lines(step).flatMap(words)].forEach((word) => known.add(word))
+    if (step.kind === 'match' || step.kind === 'build' || step.kind === 'chat')
+      for (const word of lines(step).flatMap(words)) if (!isName(word) && !known.has(word)) early.push(`${at} ${word}`)
+    if (step.kind === 'read') words(step.line).forEach((word) => known.add(word))
+  }
+  expect(early).toEqual([])
+})
