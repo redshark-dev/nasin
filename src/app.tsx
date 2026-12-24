@@ -52,7 +52,7 @@ function Screen({ route }: { route: string }) {
   if (page === 'lesson') return <Lesson id={id} at={Number(step) || 0} />
   if (page === 'review') return <Review />
   if (page === 'practice') return <Practice />
-  if (page === 'listen' || page === 'build') return <PracticeRound exercise={page} />
+  if (page === 'listen' || page === 'build' || page === 'change') return <PracticeRound exercise={page} />
   if (page === 'read') return <Reading />
   if (page === 'done') return <Done id={id} />
   if (page === 'all') return <Overview />

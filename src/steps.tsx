@@ -1,9 +1,9 @@
-import { useState, type CSSProperties, type ReactNode } from 'react'
+import { Fragment, useState, type CSSProperties, type ReactNode } from 'react'
 import { play, spoken } from './audio'
 import { course } from './course'
 import { matches, rightSoFar, shuffle, words } from './order'
 import { useText } from './text'
-import type { Build, Chat, Match, Option, Place, Quiz, Read, Sounds, Step } from './types'
+import type { Build, Changing, Chat, Match, Option, Place, Quiz, Read, Sounds, Step } from './types'
 import { Out, Picture, signCount, Signs, Speaker, tag } from './ui'
 
 type Props<S> = { step: S; next: () => void; tall?: boolean }
@@ -304,6 +304,59 @@ function BuildStep({ step, next }: Props<Build>) {
   )
 }
 
+function ChangeStep({ step, next }: Props<Changing>) {
+  const { t, ui, howIn, allIn } = useText()
+  const [at, set] = useState(0)
+  const [missed, miss] = useState(false)
+  const { pieces } = step
+  const piece = pieces[at]
+  const line = pieces.map(({ line }) => line).join(' ')
+  const goal = pieces.map(({ text }) => t(text)).join(' ')
+  const long = pieces.some(({ options }) => options.some((option) => option.length > 8))
+  const tap = (option: string) => {
+    miss(option !== piece!.line)
+    if (option !== piece!.line) return
+    void play(option)
+    set(at + 1)
+  }
+  return (
+    <Frame
+      hint={!piece ? allIn(t(course.name)) : missed ? ui('notThat') : at ? ui('next') : howIn(t(course.name))}
+      card={
+        piece ? (
+          <div className="face front">
+            <p className="mixed" style={{ fontSize: goal.length <= 32 ? 36 : 30 }}>
+              {pieces.map(({ text, line }, i) => (
+                <Fragment key={i}>
+                  {i > 0 && ' '}
+                  {i < at ? <b lang={course.lang}>{line}</b> : i === at ? <mark>{t(text)}</mark> : t(text)}
+                </Fragment>
+              ))}
+            </p>
+          </div>
+        ) : (
+          <>
+            <Back signs={line} small={line} big={goal} flip={() => set(0)} />
+            <Play line={line} />
+          </>
+        )
+      }
+    >
+      {piece ? (
+        <div className={`options${long ? ' long' : ''}`} data-count={piece.options.length}>
+          {piece.options.map((option, i) => (
+            <button key={option} className="option" lang={course.lang} data-key={i + 1} onClick={() => tap(option)}>
+              {option}
+            </button>
+          ))}
+        </div>
+      ) : (
+        <Go next={next} />
+      )}
+    </Frame>
+  )
+}
+
 function ReadStep({ step, next }: Props<Read>) {
   const { t, ui } = useText()
   const [turned, turn] = useState(false)
@@ -406,6 +459,8 @@ export function StepView({ step, ...rest }: Props<Step>) {
       return <MatchStep step={step} {...rest} />
     case 'build':
       return <BuildStep step={step} {...rest} />
+    case 'change':
+      return <ChangeStep step={step} {...rest} />
     case 'read':
       return <ReadStep step={step} {...rest} />
     case 'chat':
@@ -426,6 +481,8 @@ export function needs(step: Step): { line: string; picture?: string } {
       return { line: step.tiles.join(' ') }
     case 'build':
       return { line: [step.answer, ...(step.junk ?? [])].join(' ') }
+    case 'change':
+      return { line: step.pieces.map(({ line }) => line).join(' ') }
     case 'read':
       return { line: step.line, picture: step.picture }
     case 'chat':
