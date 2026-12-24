@@ -17,13 +17,27 @@ npm run check    # types, tests and build
 npm run preview  # serves the build
 ```
 
-## Platforms
+## Install
 
-1. Web, installable and usable offline
-2. Android and iOS
-3. Windows, maybe
+Use it in the browser at [nasin.redshark.online](https://nasin.redshark.online), or get an app from the [releases](https://github.com/redshark-dev/nasin/releases):
 
-macOS, Linux and BSD are undecided. The web app should already run in their browsers.
+| System | File | Good to know |
+| --- | --- | --- |
+| Android 8 or newer | `nasin-android.apk` | Android asks you to allow installs from your browser or file app. |
+| Windows | `nasin-windows-setup.exe` | SmartScreen warns because the file is not signed: More info, then Run anyway. |
+| macOS, Apple silicon and Intel | `nasin-macos.dmg` | macOS blocks the first start: System Settings, Privacy & Security, Open Anyway. |
+| Linux | `nasin-linux-x86_64.AppImage` | Make it executable, then start it. |
+| Linux with Flatpak | `nasin-linux-x86_64.flatpak` | `flatpak install --user nasin-linux-x86_64.flatpak` |
+| Nix | flake | `nix run github:redshark-dev/nasin` |
+| iPhone, iPad | `nasin-ios-unsigned.ipa` | Sign it yourself, for example with AltStore. With a free Apple account it runs for 7 days. |
+
+Progress stays on each device and does not move between the website and the apps.
+
+## Release
+
+Raise `version` in `package.json` and push a tag like `v0.1.0`. GitHub builds every app and collects them in a draft release. The same build runs on pull requests that touch the apps.
+
+The Android and iOS projects are not in the repository: `native/prepare.mjs` creates them from the Capacitor template. Every icon comes from `native/icons`.
 
 ## Languages
 
