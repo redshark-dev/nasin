@@ -1,5 +1,5 @@
 import type { Course, Part, Step, Text } from '../../src/types'
-import { signs } from './signs'
+import { second, signs } from './signs'
 import { vocabulary } from './words'
 
 const titles: Text[] = [
@@ -32,6 +32,7 @@ const titles: Text[] = [
   ['Colors', 'Farben'],
   ['Moo!', 'Muh!'],
   ['What now?', 'Wie weiter?'],
+  ['Many styles', 'Viele Stile'],
 ]
 
 const READ: Text = ['You can read these signs now', 'Diese Zeichen kannst du jetzt lesen']
@@ -43,11 +44,12 @@ const COUNT: Text = ['You can count with these', 'Damit kannst du zählen']
 
 const SPOKEN: Record<string, string> = { a: 'ala', e: 'e', i: 'ijo', j: 'jan', k: 'kasi', l: 'lili', m: 'moku', n: 'ni', o: 'ona', p: 'pona', s: 'soweli', t: 'tomo', u: 'uta', w: 'waso' }
 const CARTOUCHE = [0xf1990, 0xf1991] as const
+const SECOND = '\ufe01'
 
 /** Names stand in a frame, one sign per letter. */
-export function sign(word: string) {
+export function sign(word: string, other = false) {
   const code = signs[word]
-  if (code) return String.fromCodePoint(code)
+  if (code) return String.fromCodePoint(code) + (other && second.includes(word) ? SECOND : '')
   const letters = [...word.toLowerCase()].map((letter) => signs[SPOKEN[letter] ?? ''])
   return String.fromCodePoint(CARTOUCHE[0], ...letters.map((code) => code ?? 0x20), CARTOUCHE[1])
 }
@@ -102,7 +104,14 @@ export const parts: Part[] = [
   ...lesson(26, 'olin', [['Family and love', 'Familie und Liebe'], 'olin mama meli mije tonsi unpa'], [['Who you are', 'Wer du bist'], 'meli mije tonsi olin', SENTENCES], [['Together', 'Zusammen'], 'en', SENTENCES]),
   ...lesson(27, 'kule', [['Red, yellow, blue', 'Rot, gelb, blau'], 'kule loje jelo laso walo pimeja kin'], [['Signs and shades', 'Zeichen und Töne'], 'laso kin tomo kasi', READ], [PRACTICE, 'pimeja jelo walo loje', SENTENCES]),
   ...lesson(28, 'mu', [['Only and but', 'Nur und aber'], 'taso n'], [['Raccoons', 'Waschbären'], 'mu kijetesantakalu']),
-  ...lesson(29, 'nasin', [titles[28]!, 'sina ken toki pona', ['You finished the whole course', 'Du hast den ganzen Kurs geschafft']]),
+  ...lesson(29, 'nasin', [titles[28]!, 'sina ken toki pona', ['You can speak Toki Pona now', 'Du kannst jetzt Toki Pona']]),
+  ...lesson(
+    30,
+    'nasin-mute',
+    [['Two signs', 'Zwei Formen'], second.join(' '), ['You know both signs of these words', 'Von diesen Wörtern kennst du beide Zeichen']],
+    [['Other words', 'Andere Wörter'], 'oko ali namako kin', ['Some people use these differently', 'Diese Wörter benutzen manche anders']],
+    [['Two ways to count', 'Zweimal zählen'], 'mute ale luka', ['You finished the whole course', 'Du hast den ganzen Kurs geschafft']],
+  ),
 ]
 
 const lessons = import.meta.glob<{ default: Step[][] }>('./lessons/*.ts')
@@ -120,6 +129,7 @@ export const tokiPona: Course = {
     return steps[letter ? letter.charCodeAt(0) - 97 : 0]!
   },
   sign,
+  forms: { part: '30a', words: second },
   sounds: Object.fromEntries(
     Object.entries(import.meta.glob<string>('./audio/*.mp3', { eager: true, query: '?url', import: 'default' })).map(([path, url]) => [
       path.slice('./audio/'.length, -'.mp3'.length),

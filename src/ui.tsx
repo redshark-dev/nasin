@@ -1,8 +1,9 @@
 import type { ComponentProps, ReactNode } from 'react'
 import { course } from './course'
 import { words } from './order'
+import { useStore } from './store'
 import { useText } from './text'
-import type { Text } from './types'
+import type { Form, Text } from './types'
 
 const Line = ({ d, size = 24, width = 2.8 }: { d: string; size?: number; width?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -69,13 +70,18 @@ export const tag = (text: Text) => (typeof text === 'string' ? 'tok' : undefined
 const signWidth = (word: string) => (/^\p{Lu}/u.test(word) ? word.length + 1 : 1)
 export const signCount = (line: string) => words(line).reduce((sum, word) => sum + signWidth(word), 0)
 
-export const Signs = ({ line, size, label, pair }: { line: string; size: number; label?: string; pair?: boolean }) => (
-  <span className={pair ? 'signs pair' : signCount(line) === 1 ? 'signs one' : 'signs'} style={{ fontSize: Math.min(size, 262 / Math.max(...words(line).map(signWidth))) }} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
-    {words(line).map((word, i) => (
-      <span key={i}>{course.sign(word)}</span>
-    ))}
-  </span>
-)
+export function Signs({ line, size, label, pair, form }: { line: string; size: number; label?: string; pair?: boolean; form?: Form }) {
+  const chosen = useStore().forms[course.id]
+  const all = words(line)
+  const shown = form === 'both' ? all.flatMap((word) => [course.sign(word), course.sign(word, true)]) : all.map((word) => course.sign(word, form ? form === 'second' : chosen?.includes(word)))
+  return (
+    <span className={pair ? 'signs pair' : shown.length === 1 && signCount(line) === 1 ? 'signs one' : 'signs'} style={{ fontSize: Math.min(size, 262 / Math.max(...all.map(signWidth))) }} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+      {shown.map((sign, i) => (
+        <span key={i}>{sign}</span>
+      ))}
+    </span>
+  )
+}
 
 const files = import.meta.glob<string>('./pictures/*.svg', { eager: true, query: '?url', import: 'default' })
 export const pictureUrl = (name: string) => files[`./pictures/${name}.svg`]

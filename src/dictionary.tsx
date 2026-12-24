@@ -2,10 +2,10 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { loadSound, play, stop } from './audio'
 import { course } from './course'
 import { usePartName } from './home'
-import { openParts } from './progress'
+import { chooseForm, openParts } from './progress'
 import { rest, search, type Findable } from './search'
 import { frontSize } from './steps'
-import { replaceRoute, useStore } from './store'
+import { replaceRoute, update, useStore } from './store'
 import { useText } from './text'
 import type { Word } from './types'
 import { Arrow, Cross, Glass, Left, Lock, Picture, Round, Signs, Speaker } from './ui'
@@ -13,10 +13,12 @@ import { Arrow, Cross, Glass, Left, Lock, Picture, Round, Signs, Speaker } from 
 const alphabetical = [...course.words].sort((a, b) => (a.word < b.word ? -1 : 1))
 
 function Entry({ entry }: { entry: Word }) {
-  const { t, ui, listen } = useText()
+  const { t, ui, listen, signNumber } = useText()
   const name = usePartName()
-  const { done, open } = useStore()
+  const { done, open, forms } = useStore()
   const { parts } = course
+  const chosen = forms[course.id] ?? []
+  const choice = course.forms.words.includes(entry.word) && (open || done[course.id]?.includes(course.forms.part))
   const at = parts.findIndex((part) => part.id === entry.part)
   const part = parts[at]!
   const locked = at >= openParts(parts, done[course.id] ?? [], open)
@@ -33,7 +35,7 @@ function Entry({ entry }: { entry: Word }) {
       <div className="stage">
         <div className="under" />
         <div className="face front">
-          <Signs line={entry.word} size={164} />
+          <Signs line={entry.word} size={choice ? 110 : 164} />
           <h2 className="big" lang="tok" style={{ fontSize: frontSize(entry.word.length) }}>
             {entry.word}
           </h2>
@@ -41,6 +43,20 @@ function Entry({ entry }: { entry: Word }) {
             <strong>{meaning}</strong>
             {more && <span>{more}</span>}
           </p>
+          {choice && (
+            <div className="forms" role="group" aria-label={ui('chooseSign')}>
+              {[false, true].map((second, i) => (
+                <button
+                  key={i}
+                  aria-label={signNumber(i + 1)}
+                  aria-pressed={chosen.includes(entry.word) === second}
+                  onClick={() => update({ forms: { ...forms, [course.id]: chooseForm(chosen, entry.word, second) } })}
+                >
+                  <Signs line={entry.word} form={second ? 'second' : 'first'} size={52} />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
         <button className="round play" aria-label={listen(entry.word)} onClick={() => play(entry.word)}>
           <Speaker />

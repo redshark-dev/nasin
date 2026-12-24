@@ -14,6 +14,7 @@ An all-in-one app for people who enjoy Toki Pona and want to learn it for fun. I
 - **A quiet home screen.** It shows one card with the next lesson, a start button and the settings. The neighboring cards show at the edges to swipe or tap. After the first finished lesson, a button opens an overview of all lessons.
 - **Calm flashcards.** Only words from finished lessons appear. Reviews are short (at most 10 words) with growing breaks of 1, 3, 7, 16 and 35 days; forgotten words return in the same round and again the next day. Words start in the learned language and alternate both directions once known. A review card appears on the home screen only when words are due and vanishes once done — no streaks, points or reminders. Voluntary practice is always available at the top of all lessons.
 - **A dictionary for looking things up.** It opens from the top of all lessons; the home screen stays as it is. It lists all course words from the start, also those from locked lessons. Search works from both languages. Extra search words that nobody sees lead from common words like "house" to `tomo`, but only where the word alone can mean that. A word shows its sign, meaning, recording and lesson. On a laptop the list sits beside the word.
+- **Styles come last.** Lesson 30 shows that people write, speak and count in different ways: second signs, other words, two ways to count. After its first part the dictionary shows both signs of a word, and the one tapped is used everywhere. Second signs are only shown if at least 40 % in the Linku glyph survey use them.
 - **Lessons unlock in order.** A lesson that is not open yet shows a lock. The next locked one shows at the edge of the home screen, but nobody can swipe to it. A switch in the settings opens all lessons for people who already know some Toki Pona.
 - **The end of a lesson is unmistakable.** The whole screen changes color, says that the lesson is done and shows what was learned. The card of the next lesson leads on. No check mark. A house button at the top left always leads home.
 - **Quiet and elegant.** Modern, minimal, strong typography, plenty of space. No mascots, no confetti, nothing that feels like Duolingo.
@@ -44,7 +45,7 @@ Released on GitHub from version 0.1.0 on, as a preview: Android, iOS (to sign yo
 1. Listening, sentence building, and exercises that switch between the interface language and Toki Pona inside a sentence
 2. Reading and writing sitelen pona
 3. Android and iOS apps in the app stores, Linux apps on Flathub and in nixpkgs
-4. Styles of Toki Pona, tokiponidos such as Kokanu, and the sign language luka pona
+4. Tokiponidos such as Kokanu and the sign language luka pona
 
 ## Technical direction
 
@@ -56,7 +57,7 @@ Released on GitHub from version 0.1.0 on, as a preview: Android, iOS (to sign yo
 
 - Keep the **interface language** (English, German) separate from the **language being learned** (Toki Pona, Kokanu, luka pona).
 - Courses, words, scripts and progress always belong to one learned language.
-- A style of Toki Pona is a variant of Toki Pona, not a separate language.
+- A style of Toki Pona is a variant of Toki Pona, not a separate language. The chosen signs are saved per learned language.
 - Do not assume that a learned language is written. luka pona is signed and has its own grammar.
 
 ## Licensing rules

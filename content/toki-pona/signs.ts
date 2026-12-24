@@ -1,3 +1,6 @@
+/** Words whose second sign at least 4 in 10 people use, see README.md. */
+export const second = ['sewi', 'kala', 'akesi', 'uta', 'namako']
+
 /** Code points of the sitelen pona signs in the font (UCSUR). */
 export const signs: Record<string, number> = {
   a: 0xf1900,
