@@ -100,7 +100,7 @@ export const Picture = ({ name, alt, width }: { name: string; alt: string; width
   <img src={pictureUrl(name)} alt={alt} width={width} height={Math.round(width * 0.9375)} draggable={false} />
 )
 
-const Still = ({ word, size }: { word: string; size: number }) => <img className="still" src={course.stills?.[word]} alt="" width={size} height={size} draggable={false} />
+const Still = ({ word, size }: { word: string; size: number }) => <img className="still" loading="lazy" src={course.stills?.[word]} alt="" width={size} height={size} draggable={false} />
 
 /** What stands for a word: its sign, a frame of its video, or a picture in a course that has neither. */
 export const WordSign = ({ entry, size }: { entry: Word; size: number }) => (course.stills ? <Still word={entry.word} size={size} /> : course.sign ? <Signs line={entry.word} size={size} /> : entry.picture ? <Picture name={entry.picture} alt="" width={size * 1.3} /> : null)

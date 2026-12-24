@@ -199,6 +199,13 @@ export const sources: Source[] = [
   },
   {
     kind: ['Sign videos', 'Gebärdenvideos'],
+    name: 'Linku',
+    url: 'https://github.com/lipu-linku/ijo',
+    text: ['115 signs by jan Olipija and others. We cropped the videos, extended the wall behind some of them and removed the sound.', '115 Gebärden von jan Olipija und anderen. Wir haben die Videos zugeschnitten, bei manchen die Wand dahinter verlängert und den Ton entfernt.'],
+    license: CC,
+  },
+  {
+    kind: ['Sign videos', 'Gebärdenvideos'],
     name: 'sona open pi luka pona',
     url: 'https://seka.pona.la/videos/watch/ve8tx8r8E8bRHyLCRhRkY5',
     text: ['Video lesson by jan Lakuse. We cut it into single signs, cropped it and removed the sound.', 'Videolektion von jan Lakuse. Wir haben sie in einzelne Gebärden geschnitten, das Bild zugeschnitten und den Ton entfernt.'],
