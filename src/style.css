@@ -1038,6 +1038,7 @@ header h1 {
 }
 a.row.learning {
   margin-top: 0;
+  padding-block: 10px;
   padding-left: 12px;
 }
 .learning strong {
