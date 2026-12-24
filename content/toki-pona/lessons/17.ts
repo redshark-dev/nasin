@@ -29,7 +29,7 @@ export default [
     word('seme', ['You know this sign from English too.', 'Dieses Zeichen kennst du auch aus dem Deutschen.'], ['what?', 'was?'], ['stop!', 'halt!'], ['what? which?', 'was? welches?']),
     word('anu', ['A path that splits.', 'Ein Weg, der sich teilt.'], ['or', 'oder'], ['and', 'und'], ['this or that', 'dies oder das']),
     meanings({ anu: ['or', 'oder'], seme: ['what', 'was'] }, ['anu', 'seme', 'ala', 'o']),
-    phrase('sitelen li musi anu seme?', ['Or what?', 'Oder was?'], ['The video is fun, right?', 'Das Video ist lustig, oder?'], ['What is a video?', 'Was ist ein Video?'], ['anu seme at the end: you expect a yes', 'anu seme am Ende: Man erwartet ein Ja']),
+    phrase('sitelen li musi anu seme?', ['Or what?', 'Oder was?'], ['The video is fun, right?', 'Das Video ist lustig, oder?'], ['What is a video?', 'Was ist ein Video?'], ['anu seme at the end: you often expect agreement', 'anu seme am Ende: Man erwartet oft Zustimmung']),
     build('sina ken ala ken kalama sama waso?', ['Can you sing like a bird?', 'Kannst du wie ein Vogel singen?'], 'e'),
     build('sina kepeken ala kepeken ilo Kuko?', ['Do you use Google?', 'Benutzt du Google?'], 'li'),
     build('mi lon ala lon ma Italija?', ['Am I in Italy?', 'Bin ich in Italien?'], 'e'),

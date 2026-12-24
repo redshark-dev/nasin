@@ -19,7 +19,7 @@ export default [
     build('tawa jan Ali', ['to Ali', 'zu Ali']),
     phrase('waso li awen lon kasi', ['The place stands at the end.', 'Der Ort steht am Ende.'], ['The bird stays on a tree', 'Der Vogel bleibt auf einem Baum'], ['The bird leaves the tree', 'Der Vogel verlässt den Baum'], ['Place and direction go to the end', 'Ort und Richtung stehen am Schluss']),
     phrase('sina weka e waso tan kasi', ['Where from?', 'Woher?'], ['You remove the bird from the tree', 'Du nimmst den Vogel vom Baum'], ['You put the bird onto the tree', 'Du setzt den Vogel auf den Baum'], ['First e, then the direction', 'Erst e, dann die Richtung']),
-    phrase('mi pana e waso tawa sina', ['Who gets the bird?', 'Wer bekommt den Vogel?'], ['I give you the bird', 'Ich gebe dir den Vogel'], ['You give me the bird', 'Du gibst mir den Vogel'], ['tawa also shows who gets something', 'tawa zeigt auch, wer etwas bekommt']),
+    phrase('mi pana e waso tawa sina', ['Who gets the bird?', 'Wer bekommt den Vogel?'], ['I give the bird to you', 'Ich gebe dir den Vogel'], ['You give the bird to me', 'Du gibst mir den Vogel'], ['tawa also shows who gets something', 'tawa zeigt auch, wer etwas bekommt']),
     build('sina weka e pipi tan tomo.', ['You remove the bug from the house.', 'Du entfernst den Käfer aus dem Haus.'], 'li'),
     build('mi pana e pipi tawa waso.', ['I gave the bird a caterpillar.', 'Ich habe dem Vogel eine Raupe gegeben.'], 'li'),
   ],

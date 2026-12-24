@@ -4,7 +4,7 @@ export default [
   [
     word('lape', ['Someone lying down.', 'Jemand liegt.'], ['to sleep', 'schlafen'], ['to jump', 'springen'], ['to sleep, to rest', 'schlafen, sich ausruhen']),
     word('kalama', ['Lines come out of something open.', 'Aus etwas Offenem kommen Striche.'], ['sound', 'Klang'], ['smell', 'Geruch'], ['sound; to make a sound, to sing', 'Klang, Ton; Geräusche machen, singen']),
-    word('musi', ['A jester’s hat, or two arms in the air.', 'Eine Narrenkappe oder zwei Arme in der Luft.'], ['fun', 'Spaß'], ['work', 'Arbeit'], ['to have fun; funny, interesting', 'Spaß haben; lustig, interessant']),
+    word('musi', ['A big smile with rosy cheeks.', 'Ein breites Lächeln mit roten Wangen.'], ['fun', 'Spaß'], ['work', 'Arbeit'], ['to have fun; funny, interesting', 'Spaß haben; lustig, interessant']),
     word('nasa', ['A spiral. Everything spins.', 'Eine Spirale. Alles dreht sich.'], ['strange', 'seltsam'], ['normal', 'normal'], ['strange, silly, drunk', 'seltsam, albern, betrunken']),
     meanings({ lape: ['sleep', 'schlafen'], musi: ['funny', 'lustig'], nasa: ['strange', 'seltsam'], kalama: ['sound', 'Klang'] }),
     phrase('soweli li utala e jan', ['You know the crossed swords.', 'Du kennst die gekreuzten Schwerter.'], ['The animal attacked someone', 'Das Tier hat jemanden angegriffen'], ['The animal protects someone', 'Das Tier beschützt jemanden'], ['utala: to fight, to attack', 'utala: kämpfen, angreifen']),
@@ -24,7 +24,7 @@ export default [
   ],
   [
     phrase('mi kama sona e toki pona', ['What are you doing right now?', 'Was machst du gerade?'], ['I learn Toki Pona', 'Ich lerne Toki Pona'], ['I invented Toki Pona', 'Ich habe Toki Pona erfunden'], ['Or: I learn a nice language', 'Oder: Ich lerne eine schöne Sprache']),
-    phrase('sina alasa tawa ma Tosi', ['alasa stands before tawa.', 'alasa steht vor tawa.'], ['You try to go to Germany', 'Du versuchst, nach Deutschland zu kommen'], ['You hunt in Germany', 'Du jagst in Deutschland'], ['Only a few words work like this: wile, ken, alasa, kama, awen', 'Nur wenige Wörter gehen so: wile, ken, alasa, kama, awen']),
+    phrase('sina alasa tawa ma Tosi', ['alasa stands before tawa.', 'alasa steht vor tawa.'], ['You try to go to Germany', 'Du versuchst, nach Deutschland zu kommen'], ['You hunt in Germany', 'Du jagst in Deutschland'], ['Only a few words work like this, mainly wile, ken, alasa, kama, awen', 'Nur wenige Wörter gehen so, vor allem wile, ken, alasa, kama, awen']),
     phrase('toki ona li awen nasa tawa mi', ['awen stands before nasa.', 'awen steht vor nasa.'], ['His speech is still strange to me', 'Seine Sprache ist mir immer noch fremd'], ['His speech stays with me', 'Seine Sprache bleibt bei mir'], ['awen nasa: still strange', 'awen nasa: immer noch seltsam']),
     build('wile musi', ['to want to have fun', 'Spaß haben wollen']),
     build('alasa kalama', ['to try to sing', 'versuchen, zu singen']),

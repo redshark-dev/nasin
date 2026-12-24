@@ -69,7 +69,7 @@ const pronunciation: Step[] = [
     wrong: ['Not quite. s and t stand side by side.', 'Nicht ganz. Da stehen s und t nebeneinander.'],
     options: ['stina', 'sina'],
     right: 1,
-    back: { tiles: ['si', 'na'], sub: ['Never two consonants before a vowel', 'Nie zwei Konsonanten vor einem Vokal'] },
+    back: { tiles: ['si', 'na'], sub: ['Never two consonants at the start of a syllable', 'Nie zwei Konsonanten am Anfang einer Silbe'] },
   },
   {
     kind: 'quiz',

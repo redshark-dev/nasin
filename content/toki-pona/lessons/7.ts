@@ -9,7 +9,7 @@ const frame: Quiz = {
   wrong: ['Not quite. Take the first letter of each sign.', 'Nicht ganz. Nimm den ersten Buchstaben jedes Zeichens.'],
   options: ['Ema', 'Nowa'],
   right: 0,
-  back: { signs: 'jan Ema', big: 'jan Ema', sub: ['Each sign gives its first sound', 'Jedes Zeichen gibt seinen ersten Laut'] },
+  back: { signs: 'jan Ema', big: 'jan Ema', sub: ['Each sign gives its first sound; any matching word works', 'Jedes Zeichen gibt seinen ersten Laut – jedes passende Wort geht'] },
 }
 
 export default [

@@ -3,7 +3,7 @@ import { build, express, meanings, phrase, word } from '../make'
 export default [
   [
     word('kulupu', ['Three circles close together.', 'Drei Kreise dicht beieinander.'], ['group', 'Gruppe'], ['wheel', 'Rad'], ['group, team, community', 'Gruppe, Team, Gemeinschaft']),
-    word('nasin', ['Roads that meet. You know this word.', 'Wege, die sich treffen. Du kennst dieses Wort.'], ['way', 'Weg'], ['house', 'Haus'], ['way, method, tradition', 'Weg, Methode, Tradition']),
+    word('nasin', ['A straight path with an arrow. You know this word.', 'Ein gerader Weg mit einem Pfeil. Du kennst dieses Wort.'], ['way', 'Weg'], ['house', 'Haus'], ['way, method, tradition', 'Weg, Methode, Tradition']),
     word('esun', ['One thing for another.', 'Das eine gegen das andere.'], ['to trade', 'handeln'], ['to sleep', 'schlafen'], ['to swap, to trade; shop, market', 'tauschen, handeln; Laden, Markt']),
     word('mani', ['A cow. People once paid with cattle.', 'Eine Kuh. Früher bezahlte man mit Vieh.'], ['money', 'Geld'], ['milk', 'Milch'], ['money, something valuable', 'Geld, etwas Wertvolles']),
     meanings({ kulupu: ['group', 'Gruppe'], nasin: ['way', 'Weg'], esun: ['trade', 'Handel'], mani: ['money', 'Geld'] }),
