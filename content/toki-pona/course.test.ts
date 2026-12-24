@@ -4,7 +4,7 @@ import type { Step, Text } from '../../src/types'
 import { pointsOf } from '../../src/writing'
 import { sign, tokiPona } from './course'
 import { signs } from './signs'
-import { strokes } from './strokes'
+import { secondStrokes, strokes } from './strokes'
 
 const pictures = Object.keys(import.meta.glob('../../src/pictures/*.svg')).map((path) => path.split('/').pop()!.slice(0, -4))
 const { parts, sounds } = tokiPona
@@ -76,6 +76,15 @@ test('every part in the lesson files is in the list of parts', async () => {
     const lesson = Number(/(\d+)\.ts/.exec(path)![1])
     if (lesson) expect(parts.filter((part) => part.lesson === lesson).length, path).toBe((await load()).default.length)
   }
+})
+
+test('only words with two signs use the second one', () => {
+  for (const { at, step } of steps)
+    if (step.kind === 'quiz')
+      for (const { signs, form } of [step.front, step.back]) if (form && form !== 'first') expect(tokiPona.forms.words, at).toContain(signs)
+  for (const word of tokiPona.forms.words) expect(sign(word, undefined, true)).not.toBe(sign(word))
+  expect(sign('moku', undefined, true)).toBe(sign('moku'))
+  expect(parts.map((part) => part.id)).toContain(tokiPona.forms.part)
 })
 
 describe('steps can be solved', () => {
@@ -166,10 +175,11 @@ test('names for reading practice are met in the part they wait for', () => {
   expect(missing.map(({ line, part }) => `${part} ${line}`)).toEqual([])
 })
 
-test('every word can be written, and its lines stay on the card', () => {
-  for (const { word } of tokiPona.words) {
-    expect(strokes[word]?.length, word).toBeGreaterThan(0)
-    for (const line of strokes[word]!) expect(line, word).toMatch(/^M[-\d MLHVC]+$/)
-    for (const point of pointsOf(strokes[word]!)) for (const value of point) expect(value > -20 && value < 1020, `${word} ${point}`).toBe(true)
+test('every sign can be written, and its lines stay on the card', () => {
+  const signs = [...tokiPona.words.map(({ word }) => [word, strokes[word]] as const), ...tokiPona.forms.words.map((word) => [`second ${word}`, secondStrokes[word]] as const)]
+  for (const [name, lines = []] of signs) {
+    expect(lines.length, name).toBeGreaterThan(0)
+    for (const line of lines) expect(line, name).toMatch(/^M[-\d MLHVC]+$/)
+    for (const point of pointsOf(lines)) for (const value of point) expect(value > -20 && value < 1020, `${name} ${point}`).toBe(true)
   }
 })

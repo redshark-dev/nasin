@@ -77,7 +77,8 @@ type Stage = 'write' | 'show' | 'compare'
 
 export function Writing() {
   const { t, ui, listen, stepOf } = useText()
-  const done = useStore().done[course.id] ?? []
+  const state = useStore()
+  const done = state.done[course.id] ?? []
   const signs = use((strokes ??= course.loadStrokes()))
   const [round] = useState(() => pick(learnedWords(course.words, done), ROUND, Math.random))
   const [queue, setQueue] = useState(round)
@@ -95,6 +96,7 @@ export function Writing() {
   if (!head) return <Finished which={ui('writing')} learned={round.map(({ word }) => word)} back={<ToPractice />} />
 
   const { word } = head
+  const sign = (state.forms[course.id]?.includes(word) && signs.second[word]) || signs.first[word]!
   const finished = round.length - queue.length
   const comparing = stage === 'compare'
   const answer = (matches: boolean) => {
@@ -120,7 +122,7 @@ export function Writing() {
             {word}
           </span>
           <span className="sub">{t(head.meaning)}</span>
-          <Pad sign={signs[word]!} stage={stage} ink={ink} add={(line) => setInk((ink) => [...ink, line])} />
+          <Pad sign={sign} stage={stage} ink={ink} add={(line) => setInk((ink) => [...ink, line])} />
         </div>
         {ink.length > 0 && !comparing && (
           <button className="round undo" aria-label={ui('undo')} onClick={() => setInk(ink.slice(0, -1))}>

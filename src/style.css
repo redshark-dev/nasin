@@ -1044,6 +1044,20 @@ header h1 {
   color: var(--muted);
   text-wrap: balance;
 }
+.forms {
+  display: flex;
+  gap: 12px;
+}
+.forms button {
+  width: 104px;
+  height: 80px;
+  border-radius: 26px;
+  background: var(--inset);
+}
+.forms button[aria-pressed='true'] {
+  background: var(--fill);
+  color: var(--on-fill);
+}
 .shown .wide {
   width: 310px;
   height: 116px;
