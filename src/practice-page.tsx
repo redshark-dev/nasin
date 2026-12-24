@@ -5,7 +5,7 @@ import { Home } from './home'
 import { Walk } from './lesson'
 import { words } from './order'
 import { Page } from './pages'
-import { audible, buildingRound, listeningRound, pick, sentencesOf } from './practice'
+import { audible, buildingRound, changingRound, listeningRound, pick, sentencesOf } from './practice'
 import { Finished } from './review'
 import { useStore } from './store'
 import { useText } from './text'
@@ -31,6 +31,7 @@ const ROUNDS = {
     const known = learned.map(({ word }) => word)
     return listeningRound(learned, await gather(done, (steps) => audible(sentencesOf(steps), known)))
   },
+  change: async (done: string[]): Promise<Step[]> => changingRound((await course.loadChanges?.()) ?? [], done),
   build: async (done: string[]): Promise<Step[]> =>
     buildingRound(await gather(done, (steps) => steps.filter((step) => step.kind === 'build' && words(step.answer).length > 2) as Build[])),
 }
@@ -59,7 +60,9 @@ export function Practice() {
     review: { title: ui('review'), sub: due ? dueCount(due) : caughtUp(learned, nextDueIn(course.words, finished, deck, day) ?? 1) },
     listen: { title: ui('listening'), sub: ui('listeningSub') },
     build: { title: ui('building'), sub: ui('buildingSub') },
+    change: { title: ui('changing'), sub: ui('changingSub') },
     read: { title: ui('reading'), sub: ui('readingSub') },
+    write: { title: ui('writing'), sub: ui('writingSub') },
   }
   return (
     <Page
@@ -90,7 +93,7 @@ export function Practice() {
   )
 }
 
-const TITLE = { listen: 'listening', build: 'building' } as const
+const TITLE = { listen: 'listening', build: 'building', change: 'changing' } as const
 const prepared: { [exercise in keyof typeof ROUNDS]?: Promise<Step[]> } = {}
 
 export function PracticeRound({ exercise }: { exercise: keyof typeof ROUNDS }) {
@@ -101,6 +104,6 @@ export function PracticeRound({ exercise }: { exercise: keyof typeof ROUNDS }) {
   useEffect(() => () => void delete prepared[exercise], [])
   if (!steps.length) return <Practice />
   if (i < steps.length) return <Walk steps={steps} i={i} next={() => setI(i + 1)} back={<ToPractice />} />
-  const used = new Set(words(steps.map((step) => (step.kind === 'quiz' ? step.say : step.kind === 'build' ? step.answer : '')).join(' ')))
+  const used = new Set(words(steps.map((step) => (step.kind === 'quiz' ? step.say : step.kind === 'build' ? step.answer : step.title)).join(' ')))
   return <Finished which={ui(TITLE[exercise])} learned={[...used].filter((word) => course.words.some((entry) => entry.word === word)).slice(0, 10)} back={<ToPractice />} />
 }

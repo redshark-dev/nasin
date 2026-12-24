@@ -16,7 +16,9 @@ An all-in-one app for people who enjoy Toki Pona and want to learn it for fun. I
 - **One place to practice.** "Practice" at the top of all lessons lists the flashcards and every exercise, each with one plain sign instead of a picture. Colorful pictures side by side distract. Rounds are short (5 cards or sentences) and only use words and lines from finished lessons.
 - **Listening.** The learner hears a word or a line without seeing it and picks its meaning from 3 answers. Lines play our word recordings one after another.
 - **Building sentences.** Practice reuses the exercise and the sentences of finished lessons. Every correct word order counts. After a mistake the right beginning stays colored and the rest turns pale, in lessons too.
+- **Transforming a sentence.** A sentence in the interface language turns into Toki Pona piece by piece. The learner picks each piece from 3 answers; wrong ones often have the wrong particle or order. Only lines that the lessons teach are used, and only if the pieces stand in the same order in English, German and Toki Pona.
 - **Reading signs.** A round goes from single signs over whole sentences to a name in a cartouche. The card shows only signs; the sound comes after turning it, because it would give the answer away. The learner says whether they knew it, which works for signs, sentences and names alike. Names are spelled with signs the learner knows. Reading does not change the flashcard schedule.
+- **Writing signs.** The learner writes a sign from memory on the card and can have it shown first, line by line. To compare, the right sign appears under the drawing, moved and scaled to fit it, and the learner decides whether it matches. The app never judges handwriting, and it calls its lines one way to write a sign, because there is no official order.
 - **A dictionary for looking things up.** It opens from the top of all lessons; the home screen stays as it is. It lists all course words from the start, also those from locked lessons. Search works from both languages. Extra search words that nobody sees lead from common words like "house" to `tomo`, but only where the word alone can mean that. A word shows its sign, meaning, recording and lesson. On a laptop the list sits beside the word.
 - **Styles come last.** Lesson 30 shows that people write, speak and count in different ways: second signs, other words, two ways to count. After its first part the dictionary shows both signs of a word, and the one tapped is used everywhere. Second signs are only shown if at least 40 % in the Linku glyph survey use them.
 - **Lessons unlock in order.** A lesson that is not open yet shows a lock. The next locked one shows at the edge of the home screen, but nobody can swipe to it. A switch in the settings opens all lessons for people who already know some Toki Pona.
@@ -48,10 +50,9 @@ Released on GitHub from version 0.1.0 on, as a preview: Android, iOS (to sign yo
 
 ## Later
 
-1. Listening, sentence building, and exercises that switch between the interface language and Toki Pona inside a sentence
-2. Reading and writing sitelen pona
-3. Android and iOS apps in the app stores, Linux apps on Flathub and in nixpkgs
-4. More lessons for Kokanu and luka pona
+1. Writing sitelen pona
+2. Android and iOS apps in the app stores, Linux apps on Flathub and in nixpkgs
+3. More lessons for Kokanu and luka pona
 
 ## Technical direction
 

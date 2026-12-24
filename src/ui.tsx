@@ -16,6 +16,7 @@ export const Left = () => <Line d="M14.5 6l-6 6 6 6" />
 export const Right = () => <Line d="M9.5 6l6 6-6 6" />
 export const Arrow = () => <Line d="M5 12h13M12.5 6l6 6-6 6" />
 export const Cross = () => <Line d="M7 7l10 10M17 7L7 17" size={22} />
+export const Undo = () => <Line d="M8.5 5L4.5 9l4 4M5 9h9a5 5 0 0 1 0 10h-3" />
 export const Glass = () => <Line d="M16.5 10.5a6 6 0 1 1-12 0a6 6 0 1 1 12 0M15 15l5 5" />
 export const Out = () => <Line d="M8 16L17 7M9.5 7H17v7.5" size={16} width={3} />
 

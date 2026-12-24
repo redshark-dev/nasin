@@ -1,11 +1,12 @@
 # Toki Pona content
 
-Everything in this folder is under [CC BY-SA 4.0](LICENSE), apart from the rest of the repository.
+Everything in this folder except `strokes.ts` is under [CC BY-SA 4.0](LICENSE), apart from the rest of the repository.
 
 | Source | What we use | License |
 | --- | --- | --- |
 | [Wasona](https://github.com/wasona/wasona) by kala Asi and contributors, commit `bcf3d09a3e149db6647a5b31368e594fac636a43` | Lesson texts, example sentences and exercises, English and German | CC BY-SA 4.0 |
 | [Linku](https://github.com/lipu-linku/sona) | Word recordings, spoken by kala Asi (2023); for lesson 30 the glyph survey of 2025 and the notes on `ali`, `kin`, `namako` and `oko` | CC BY-SA 4.0 |
+| [nasin nanpa](https://github.com/etbcor/nasin-nanpa) by jan Itan, commit `3dd1926171344e16e1804afaa7131a4fff5eacfe` | The shapes in `strokes.ts`, traced by us line by line. The order of the lines is our own | [MIT](../../src/fonts/LICENSE) |
 
 ## Changes to the Wasona lessons
 
@@ -20,4 +21,5 @@ Everything in this folder is under [CC BY-SA 4.0](LICENSE), apart from the rest 
 - Exercise left out: `ma Tuki li waso ala.` / `ma Esen li moku ala.` in lesson 14, a pun that differs between English and German.
 - The German text of `waso li lon tomo moku.` in lesson 8 belonged to another sentence and is replaced.
 - Mistakes and clumsy wording in the translations are corrected, mostly in German, for example "San Fransisco", "im Bezug auf", "erblindet mich" and the meaning of `mi tu li kama wan.`
+- For the practice "Transform", 38 lines of the lessons are cut into pieces, with our own wrong answers and slightly changed translations.
 - The pages under "See also" are not included yet.

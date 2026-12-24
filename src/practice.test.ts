@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { audible, buildingRound, listeningRound, sentencesOf } from './practice'
+import { audible, buildingRound, changingRound, listeningRound, sentencesOf } from './practice'
 import type { Text, Word } from './types'
 
 const learn = (...words: string[]): Word[] => words.map((word) => ({ word, part: '1', meaning: `means ${word}` }))
@@ -27,6 +27,15 @@ test('lines with unknown words or names, single words and very long lines are le
 test('buildingRound takes 5 sentences, short ones first', () => {
   const steps = ['a b c d', 'a b', 'a b c', 'a b c d e', 'a', 'b'].map((answer) => ({ kind: 'build' as const, title: '', goal: '', answer }))
   expect(buildingRound(steps, first).map(({ answer }) => answer)).toEqual(['a', 'a b', 'a b c', 'a b c d', 'a b c d e'])
+})
+
+test('changingRound only takes finished lessons and keeps the right answer among the options', () => {
+  const change = (part: string, ...lines: string[]) => ({ part, pieces: lines.map((line) => ({ text: line, line, wrong: ['x', 'y'] })) })
+  for (const random of [first, () => 0.5, () => 0.99]) {
+    const round = changingRound([change('4', 'mi', 'lukin', 'e sina'), change('3', 'ona', 'li lape'), change('5', 'waso')], ['3', '4'], random)
+    expect(round.map(({ title }) => title)).toEqual(['ona li lape', 'mi lukin e sina'])
+    for (const { options, line } of round.flatMap(({ pieces }) => pieces)) expect([...options].sort()).toEqual([line, 'x', 'y'].sort())
+  }
 })
 
 describe('listeningRound', () => {

@@ -1,8 +1,10 @@
 import { describe, expect, test } from 'vitest'
 import { matches, words } from '../../src/order'
 import type { Step, Text } from '../../src/types'
+import { pointsOf } from '../../src/writing'
 import { sign, tokiPona } from './course'
 import { signs } from './signs'
+import { secondStrokes, strokes } from './strokes'
 
 const pictures = Object.keys(import.meta.glob('../../src/pictures/*.svg')).map((path) => path.split('/').pop()!.slice(0, -4))
 const { parts, sounds } = tokiPona
@@ -35,6 +37,8 @@ function lines(step: Step): string[] {
       return step.messages.map((message) => message.line)
     case 'place':
       return [step.signs]
+    case 'change':
+      return step.pieces.map(({ line }) => line)
   }
 }
 
@@ -172,4 +176,35 @@ describe('vocabulary', () => {
 test('names for reading practice are met in the part they wait for', () => {
   const missing = tokiPona.names.filter(({ line, part }) => !course.find(({ id }) => id === part)?.steps.some((step) => lines(step).some((text) => words(text).join(' ').includes(line))))
   expect(missing.map(({ line, part }) => `${part} ${line}`)).toEqual([])
+})
+
+test('every sign can be written, and its lines stay on the card', () => {
+  const signs = [...tokiPona.words.map(({ word }) => [word, strokes[word]] as const), ...tokiPona.forms!.words.map((word) => [`second ${word}`, secondStrokes[word]] as const)]
+  for (const [name, lines = []] of signs) {
+    expect(lines.length, name).toBeGreaterThan(0)
+    for (const line of lines) expect(line, name).toMatch(/^M[-\d MLHVC]+$/)
+    for (const point of pointsOf(lines)) for (const value of point) expect(value > -20 && value < 1020, `${name} ${point}`).toBe(true)
+  }
+})
+
+describe('sentences to transform', async () => {
+  const changes = await tokiPona.loadChanges!()
+  const index = (id: string) => course.findIndex((part) => part.id === id)
+
+  test('are lines that their part teaches', () => {
+    const missing = changes
+      .map(({ part, pieces }) => ({ part, line: pieces.map(({ line }) => line).join(' ') }))
+      .filter(({ part, line }) => !course[index(part)]?.steps.some((step) => step.kind === 'build' && matches(words(line), step.answer)))
+    expect(missing).toEqual([])
+  })
+
+  test('only offer different answers with words the learner has met', () => {
+    for (const { part, pieces } of changes) {
+      const known = new Set([...met, ...course.slice(0, index(part) + 1).flatMap(({ steps }) => steps.flatMap(lines).flatMap(words))])
+      for (const { line, wrong } of pieces) {
+        expect(new Set([line, ...wrong]).size, line).toBe(3)
+        expect(wrong.flatMap(words).filter((word) => !known.has(word)), `${part} ${line}`).toEqual([])
+      }
+    }
+  })
 })

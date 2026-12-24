@@ -173,30 +173,27 @@ export function Dictionary({ word }: { word: string }) {
         </span>
         {hits.length ? (
           <ul>
-            {hits.map(({ entry: hit, shown }) => {
-              const name = hit.word
-              return (
-              <li key={name}>
+            {hits.map(({ entry: hit, shown }) => (
+              <li key={hit.word}>
                 <a
-                  href={`#/words/${name}`}
-                  className={name === entry?.word ? 'now' : undefined}
-                  aria-current={name === word || undefined}
+                  href={`#/words/${hit.word}`}
+                  className={hit.word === entry?.word ? 'now' : undefined}
+                  aria-current={hit.word === word || undefined}
                   onClick={(event) => {
                     top.current = scrollY
                     if (!word) return
                     event.preventDefault()
-                    replaceRoute(`words/${name}`)
+                    replaceRoute(`words/${hit.word}`)
                   }}
                 >
-                  {course.stills ? <WordSign entry={hit} size={60} /> : <Signs line={name} size={40} />}
+                  {course.stills ? <WordSign entry={hit} size={60} /> : <Signs line={hit.word} size={40} />}
                   <span className="title">
-                    <strong lang={course.stills ? undefined : course.lang}>{course.stills ? t(hit.meaning) : name}</strong>
+                    <strong lang={course.stills ? undefined : course.lang}>{course.stills ? t(hit.meaning) : hit.word}</strong>
                     {!course.stills && <span>{t(shown)}</span>}
                   </span>
                 </a>
               </li>
-              )
-            })}
+            ))}
           </ul>
         ) : (
           <p className="none">

@@ -9,6 +9,7 @@ import { Reading } from './reading-page'
 import { Review } from './review'
 import { useRoute, useStore } from './store'
 import { LanguageContext, useText } from './text'
+import { Writing } from './writing-page'
 
 function Broken() {
   const { ui } = useText()
@@ -52,8 +53,9 @@ function Screen({ route }: { route: string }) {
   if (page === 'lesson') return <Lesson id={id} at={Number(step) || 0} />
   if (page === 'review') return <Review />
   if (page === 'practice') return <Practice />
-  if (page === 'listen' || page === 'build') return <PracticeRound exercise={page} />
+  if (page === 'listen' || page === 'build' || page === 'change') return <PracticeRound exercise={page} />
   if (page === 'read') return <Reading />
+  if (page === 'write') return <Writing />
   if (page === 'done') return <Done id={id} />
   if (page === 'all') return <Overview />
   if (page === 'words') return <Dictionary word={id} />
