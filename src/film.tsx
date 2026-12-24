@@ -44,10 +44,16 @@ function useFilm(name: string) {
     }
   }, [name, attempt])
   const retry = () => {
+    setSrc(undefined)
     fail(false)
     setAttempt(attempt + 1)
   }
-  return { src, failed, retry }
+  /** The file arrived but cannot be played. */
+  const broken = () => {
+    loaded.delete(name)
+    fail(true)
+  }
+  return { src, failed, retry, broken }
 }
 
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -55,7 +61,7 @@ const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 /** Repeats a sign until it is tapped. Give it the name as key. */
 export function Film({ name }: { name: string }) {
   const { ui } = useText()
-  const { src, failed, retry } = useFilm(name)
+  const { src, failed, retry, broken } = useFilm(name)
   const [paused, pause] = useState(calm)
   const video = useRef<HTMLVideoElement>(null)
   if (failed)
@@ -70,7 +76,7 @@ export function Film({ name }: { name: string }) {
   }
   return (
     <button className="film" aria-label={ui(paused ? 'filmPlay' : 'filmPause')} onClick={toggle}>
-      {src && <video ref={video} src={src} autoPlay={!calm()} muted loop playsInline onPlay={() => pause(false)} onPause={() => pause(true)} />}
+      {src && <video ref={video} src={src} autoPlay={!calm()} muted loop playsInline onPlay={() => pause(false)} onPause={() => pause(true)} onError={broken} />}
       {paused && (
         <span className="round">
           <Triangle />
