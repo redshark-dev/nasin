@@ -107,8 +107,8 @@ export type Course = {
   }[]
   names: Name[]
   load: (id: string) => Promise<Step[]>
-  /** Each sign as SVG paths, stroke by stroke, on a square of 1000 by 1000. */
-  loadStrokes: () => Promise<Record<'first' | 'second', Record<string, string[]>>>
+  /** Each sign as SVG paths, stroke by stroke, on a square of 1000 by 1000. Missing if the course teaches no signs. */
+  loadStrokes?: () => Promise<Record<'first' | 'second', Record<string, string[]>>>
   /** More translations of the words that only the search of the dictionary knows. */
   loadFind: () => Promise<Record<string, Text>>
   /** Missing if the language has no signs that the course teaches. `letters` are the words that spell a name; without them the course chooses. `second` picks the other sign of a word that has two. */

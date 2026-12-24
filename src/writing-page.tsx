@@ -14,7 +14,9 @@ import { toPath, under, type Point } from './writing'
 
 const ROUND = 5
 
-let strokes: ReturnType<typeof course.loadStrokes> | undefined
+type Strokes = Awaited<ReturnType<NonNullable<typeof course.loadStrokes>>>
+
+let strokes: Promise<Strokes | undefined> | undefined
 
 function Pad({ sign, stage, ink, add }: { sign: string[]; stage: Stage; ink: Point[][]; add: (line: Point[]) => void }) {
   const { ui } = useText()
@@ -79,7 +81,7 @@ export function Writing() {
   const { t, ui, listen, stepOf } = useText()
   const state = useStore()
   const done = state.done[course.id] ?? []
-  const signs = use((strokes ??= course.loadStrokes()))
+  const signs = use((strokes ??= course.loadStrokes?.() ?? Promise.resolve(undefined)))
   const [round] = useState(() => pick(learnedWords(course.words, done), ROUND, Math.random))
   const [queue, setQueue] = useState(round)
   const [stage, setStage] = useState<Stage>('write')
@@ -92,7 +94,7 @@ export function Writing() {
     return stop
   }, [head, next])
 
-  if (!round.length) return <Home />
+  if (!signs || !round.length) return <Home />
   if (!head) return <Finished which={ui('writing')} learned={round.map(({ word }) => word)} back={<ToPractice />} />
 
   const { word } = head
@@ -118,7 +120,7 @@ export function Writing() {
       <div className="stage">
         <div className="under" />
         <div className={comparing ? 'face back' : 'face front'}>
-          <span className="big" lang="tok" style={word.length > 9 ? { fontSize: 20 } : undefined}>
+          <span className="big" lang={course.lang} style={word.length > 9 ? { fontSize: 20 } : undefined}>
             {word}
           </span>
           <span className="sub">{t(head.meaning)}</span>

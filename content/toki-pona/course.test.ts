@@ -177,7 +177,7 @@ test('names for reading practice are met in the part they wait for', () => {
 })
 
 test('every sign can be written, and its lines stay on the card', () => {
-  const signs = [...tokiPona.words.map(({ word }) => [word, strokes[word]] as const), ...tokiPona.forms.words.map((word) => [`second ${word}`, secondStrokes[word]] as const)]
+  const signs = [...tokiPona.words.map(({ word }) => [word, strokes[word]] as const), ...tokiPona.forms!.words.map((word) => [`second ${word}`, secondStrokes[word]] as const)]
   for (const [name, lines = []] of signs) {
     expect(lines.length, name).toBeGreaterThan(0)
     for (const line of lines) expect(line, name).toMatch(/^M[-\d MLHVC]+$/)
