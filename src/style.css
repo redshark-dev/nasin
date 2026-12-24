@@ -889,6 +889,9 @@ header h1 {
   line-height: 1.35;
   white-space: normal;
 }
+.practice .list ul {
+  padding-top: 18px;
+}
 .practice .list a {
   min-height: 88px;
 }
