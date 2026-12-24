@@ -1,0 +1,178 @@
+import { useEffect, useState } from 'react'
+import { loadSound, play, stop } from './audio'
+import { dueWords, isReverse, nextDueIn, pickRound, reviewCard, today } from './cards'
+import { course } from './course'
+import { Home, usePartName } from './home'
+import { useKeys } from './lesson'
+import { nextPart } from './progress'
+import { backSize, frontSize } from './steps'
+import { update, useStore } from './store'
+import { useText } from './text'
+import type { Word } from './types'
+import { Arrow, HomeButton, Picture, Signs, Speaker } from './ui'
+
+type Item = { entry: Word; reverse: boolean; missed: boolean }
+
+export function Review() {
+  const { t, ui, listen, stepOf, howIn, wordCount, moreDue, backIn } = useText()
+  const name = usePartName()
+  const state = useStore()
+  const done = state.done[course.id] ?? []
+  const deck = state.cards[course.id] ?? {}
+  const [day] = useState(today)
+  const [round] = useState<Item[]>(() =>
+    pickRound(course.words, done, deck, day).map((entry) => ({ entry, reverse: isReverse(deck[entry.word]), missed: false })),
+  )
+  const [queue, setQueue] = useState<Item[]>(round)
+  const [finished, setFinished] = useState(0)
+  const [turned, setTurned] = useState(false)
+
+  useKeys()
+
+  const head = queue[0]
+  const nextWord = queue[1]?.entry.word
+  useEffect(() => {
+    for (const word of [head?.entry.word, nextWord]) if (word) loadSound(word).catch(() => {})
+    return stop
+  }, [head?.entry.word, nextWord])
+
+  if (!round.length) return <Home />
+
+  if (!head) {
+    const remaining = dueWords(course.words, done, deck, day).length
+    const days = nextDueIn(course.words, done, deck, day)
+    const next = course.parts[nextPart(course.parts, done)]
+    const count = round.length
+    const columns = count > 8 ? 5 : count > 6 ? 4 : count > 4 ? 3 : 2
+    const note = remaining > 0 ? moreDue(remaining) : days === 1 ? ui('nextTomorrow') : days ? backIn(count, days) : ''
+    return (
+      <main className="screen finished">
+        <header>
+          <HomeButton />
+        </header>
+        <div className="summary">
+          <span className="which">{wordCount(count)}</span>
+          <h1 className="big">{ui('done')}</h1>
+          <div className="learned" data-count={columns}>
+            {round.map(({ entry }) => (
+              <span key={entry.word}>
+                <Signs line={entry.word} size={count > 8 ? 42 : 48} />
+                <span lang="tok" style={entry.word.length > 10 ? { fontSize: 11 } : undefined}>
+                  {entry.word}
+                </span>
+              </span>
+            ))}
+          </div>
+          {note && <span className="can">{note}</span>}
+        </div>
+        <a className="onward" href={next ? `#/lesson/${next.id}` : '#/'}>
+          {next && <Picture name={next.picture} alt="" width={88} />}
+          <span className="title">
+            <span>{next ? name(next) : ui('soon')}</span>
+            <strong>{next ? t(next.title) : ui('home')}</strong>
+          </span>
+          <span className="arrow">
+            <Arrow />
+          </span>
+        </a>
+      </main>
+    )
+  }
+
+  const { entry, reverse, missed } = head
+  const meaning = t(entry.meaning)
+  const detail = entry.detail && t(entry.detail)
+  const answer = (knew: boolean) => {
+    stop()
+    const current = state.cards[course.id] ?? {}
+    const updated = reviewCard(current[entry.word], knew, day, missed)
+    update({ cards: { ...state.cards, [course.id]: { ...current, [entry.word]: updated } } })
+    setTurned(false)
+    if (knew) {
+      setQueue(queue.slice(1))
+      setFinished((n) => n + 1)
+    } else {
+      setQueue([...queue.slice(1), { ...head, missed: true }])
+    }
+  }
+
+  return (
+    <main className="screen lesson">
+      <header>
+        <HomeButton />
+        <div className="dots" role="img" aria-label={stepOf(finished + 1, round.length)}>
+          {round.map((_, j) => (
+            <span key={j} className={j === finished ? 'now' : j < finished ? 'past' : ''} />
+          ))}
+        </div>
+      </header>
+      <div className="stage">
+        <div className="under" />
+        {turned ? (
+          <button className="face back" aria-label={ui('flip')} onClick={() => setTurned(false)}>
+            <Signs line={entry.word} size={80} />
+            {reverse ? (
+              <>
+                <span className="big" lang="tok" style={{ fontSize: Math.min(56, frontSize(entry.word.length)) }}>
+                  {entry.word}
+                </span>
+                <span className="big" style={{ fontSize: Math.min(28, backSize(meaning)) }}>
+                  {meaning}
+                </span>
+              </>
+            ) : (
+              <>
+                <span className="small" lang="tok" style={{ fontSize: 26 }}>
+                  {entry.word}
+                </span>
+                <span className="big" style={{ fontSize: backSize(meaning) }}>
+                  {meaning}
+                </span>
+                {detail && <span className="sub">{detail}</span>}
+              </>
+            )}
+          </button>
+        ) : (
+          <button className="face front" aria-label={ui('turnOver')} onClick={() => setTurned(true)}>
+            {reverse ? (
+              <span className="big" style={{ fontSize: backSize(meaning) }}>
+                {meaning}
+              </span>
+            ) : (
+              <>
+                <Signs line={entry.word} size={180} label={ui('sign')} />
+                <span className="big" lang="tok" style={{ fontSize: frontSize(entry.word.length) }}>
+                  {entry.word}
+                </span>
+              </>
+            )}
+          </button>
+        )}
+        {(turned || !reverse) && (
+          <button className="round play" aria-label={listen(entry.word)} onClick={() => play(entry.word)}>
+            <Speaker />
+          </button>
+        )}
+      </div>
+      <div className="hint" role="status">
+        <span>{turned ? ui('didYouKnow') : reverse ? howIn(t(course.name)) : ui('rememberMeaning')}</span>
+      </div>
+      <div className="answers">
+        {turned ? (
+          <div className="options">
+            <button className="option" data-key="1" onClick={() => answer(false)}>
+              {ui('notYet')}
+            </button>
+            <button className="option" data-key="2" onClick={() => answer(true)}>
+              {ui('knew')}
+            </button>
+          </div>
+        ) : (
+          <button className="go" onClick={() => setTurned(true)}>
+            {ui('turnOver')}
+          </button>
+        )}
+      </div>
+    </main>
+  )
+}

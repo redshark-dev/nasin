@@ -1,6 +1,7 @@
 import { use, useEffect } from 'react'
 import { preload } from 'react-dom'
 import { loadSound, spoken, stop } from './audio'
+import { seedPart, today } from './cards'
 import { course } from './course'
 import { Home } from './home'
 import { nextPart } from './progress'
@@ -18,7 +19,7 @@ function load(id: string) {
 }
 
 /** Key 1 to 9 taps the answer with that number, Enter goes on. */
-function useKeys() {
+export function useKeys() {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return
@@ -76,7 +77,12 @@ function Steps({ id, at }: { id: string; at: number }) {
     if (i < steps.length - 1) return replaceRoute(`lesson/${id}/${i + 1}`)
     const done = [...new Set([...(state.done[course.id] ?? []), id])]
     const following = course.parts[course.parts.findIndex((part) => part.id === id) + 1] ?? course.parts[nextPart(course.parts, done)]
-    update({ done: { ...state.done, [course.id]: done }, at: { ...state.at, [course.id]: following?.id ?? id } })
+    const deck = seedPart(state.cards[course.id] ?? {}, course.words, id, today())
+    update({
+      done: { ...state.done, [course.id]: done },
+      at: { ...state.at, [course.id]: following?.id ?? id },
+      ...(deck !== state.cards[course.id] ? { cards: { ...state.cards, [course.id]: deck } } : {}),
+    })
     replaceRoute(`done/${id}`)
   }
   return (

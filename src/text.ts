@@ -13,10 +13,12 @@ export const strings = {
   chat: ['Tap a message to see what it means.', 'Tippe auf eine Nachricht, um zu sehen, was sie heißt.'],
   dark: ['Dark', 'Dunkel'],
   done: ['Done', 'Geschafft'],
+  didYouKnow: ['Did you know it?', 'Wusstest du es?'],
   flip: ['Turn the card back', 'Karte zurückdrehen'],
   go: ['Continue', 'Weiter'],
   home: ['Home', 'Startseite'],
   know: ['I already know some Toki Pona', 'Ich kann schon etwas Toki Pona'],
+  knew: ['Yes', 'Ja'],
   language: ['Language', 'Sprache'],
   learned: ['You know these words now', 'Diese Wörter kennst du jetzt'],
   lesson: ['Lesson', 'Lektion'],
@@ -26,6 +28,8 @@ export const strings = {
   locked: ['locked', 'gesperrt'],
   meaning: ['Show the meaning', 'Bedeutung zeigen'],
   next: ['Yes. And now?', 'Ja. Und jetzt?'],
+  nextTomorrow: ['Next review tomorrow', 'Morgen geht es weiter'],
+  notYet: ['Not yet', 'Noch nicht'],
   openAll: ['Open all lessons', 'Alle Lektionen öffnen'],
   openWhy: ['If you already know some Toki Pona', 'Wenn du schon etwas Toki Pona kannst'],
   order: ['Tap the words in order.', 'Tippe die Wörter der Reihe nach an.'],
@@ -33,7 +37,9 @@ export const strings = {
   picture: ['Picture', 'Bild'],
   playWord: ['Play the word', 'Wort abspielen'],
   read: ['What does it say? Then turn the card.', 'Was steht hier? Dreh dann die Karte um.'],
+  rememberMeaning: ['Do you remember what this means?', 'Weißt du noch, was das heißt?'],
   repeat: ['Repeat', 'Wiederholen'],
+  review: ['Review', 'Wiederholen'],
   settings: ['Settings', 'Einstellungen'],
   sign: ['A sitelen pona sign', 'Ein Zeichen in sitelen pona'],
   signTile: ['Sign', 'Zeichen'],
@@ -48,6 +54,7 @@ export const strings = {
   toLight: ['Light appearance', 'Helles Aussehen'],
   toSettings: ['Back to the settings', 'Zurück zu den Einstellungen'],
   understood: ['Did you get it?', 'Hast du es verstanden?'],
+  turnOver: ['Turn over', 'Umdrehen'],
   tryAgain: ['Try again', 'Noch einmal versuchen'],
   website: ['Website', 'Website'],
   welcome: ['Toki Pona for “welcome”', 'Toki Pona für „Willkommen“'],
@@ -66,12 +73,29 @@ export const pick = (text: Text, language: Language) => (typeof text === 'string
 /** Returns `t` for content and `ui` for the interface strings. */
 export function useText() {
   const language = useContext(LanguageContext)
+  const de = language === 'de'
   return {
     language,
     t: (text: Text) => pick(text, language),
     ui: (key: keyof typeof strings) => pick(strings[key], language),
-    listen: (words: string) => (language === 'en' ? `Listen to ${words}` : `${words} anhören`),
-    stepOf: (i: number, n: number) => (language === 'en' ? `Step ${i} of ${n}` : `Schritt ${i} von ${n}`),
+    listen: (words: string) => (de ? `${words} anhören` : `Listen to ${words}`),
+    stepOf: (i: number, n: number) => (de ? `Schritt ${i} von ${n}` : `Step ${i} of ${n}`),
+    howIn: (name: string) => (de ? `Wie heißt das auf ${name}?` : `What is this in ${name}?`),
+    wordCount: (n: number) => (de ? `${n} ${n === 1 ? 'Wort' : 'Wörter'}` : `${n} ${n === 1 ? 'word' : 'words'}`),
+    dueCount: (n: number) => (de ? `${n} ${n === 1 ? 'Wort ist' : 'Wörter sind'} dran` : `${n} ${n === 1 ? 'word' : 'words'} due`),
+    dueOf: (due: number, total: number) =>
+      de
+        ? `${due} von ${total} ${total === 1 ? 'Wort' : 'Wörtern'} ${due === 1 ? 'ist' : 'sind'} dran`
+        : `${due} of ${total} ${total === 1 ? 'word' : 'words'} due`,
+    caughtUp: (total: number, days: number) =>
+      de
+        ? `${total} ${total === 1 ? 'Wort' : 'Wörter'}, ${days === 1 ? 'morgen' : `in ${days} Tagen`} geht es weiter`
+        : `${total} ${total === 1 ? 'word' : 'words'}, next review ${days === 1 ? 'tomorrow' : `in ${days} days`}`,
+    moreDue: (n: number) => (de ? `Noch ${n} ${n === 1 ? 'Wort ist' : 'Wörter sind'} dran` : `${n} more ${n === 1 ? 'word' : 'words'} due`),
+    backIn: (count: number, days: number) =>
+      de
+        ? `${count === 1 ? 'Es kommt' : 'Sie kommen'} in ${days} Tagen wieder`
+        : `${count === 1 ? 'It' : 'They'} will come back in ${days} days`,
   }
 }
 

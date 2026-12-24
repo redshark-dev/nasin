@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { play } from './audio'
+import { dueWords, learnedWords, nextDueIn, today } from './cards'
 import { course } from './course'
 import { Home, usePartName } from './home'
 import { overview, type State } from './progress'
@@ -60,12 +61,27 @@ const Page = ({ name, title, back, children }: { name: string; title: string; ba
 )
 
 export function Overview() {
-  const { t, ui } = useText()
-  const { done, open } = useStore()
+  const { t, ui, dueOf, caughtUp } = useText()
+  const { done, open, cards } = useStore()
+  const finished = done[course.id] ?? []
+  const deck = cards[course.id] ?? {}
+  const day = today()
+  const learned = learnedWords(course.words, finished)
+  const due = learned.length ? dueWords(course.words, finished, deck, day).length : 0
+  const days = learned.length && !due ? (nextDueIn(course.words, finished, deck, day) ?? 1) : 0
   return (
     <Page name="overview" title={ui('all')}>
+      {learned.length > 0 && (
+        <a className="wide" href="#/review">
+          <Picture name="lipu" alt="" width={84} />
+          <span className="title">
+            <strong>{ui('review')}</strong>
+            <span>{due > 0 ? dueOf(due, learned.length) : caughtUp(learned.length, days)}</span>
+          </span>
+        </a>
+      )}
       <ul>
-        {overview(course.parts, done[course.id] ?? [], open).map(({ lesson, status, part }) => {
+        {overview(course.parts, finished, open).map(({ lesson, status, part }) => {
           const inside = (
             <>
               <span className="art">{status === 'locked' ? <Lock /> : <Picture name={part.picture} alt="" width={98} />}</span>
