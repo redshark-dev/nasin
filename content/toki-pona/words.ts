@@ -166,6 +166,9 @@ const list: Entry[] = [
 
   ['mu', '28b', ['moo!', 'muh!'], ['moo, meow, woof: any animal sound', 'muh, miau, wau: jeder Tierlaut']],
   ['kijetesantakalu', '28b', ['raccoon', 'Waschbär'], ['It began as an April fools’ joke in 2009', '2009 begann es als Aprilscherz']],
+
+  ['oko', '30b', ['eye', 'Auge'], ['Others say lukin', 'Andere sagen lukin']],
+  ['ali', '30b', ['all (like ale)', 'alle (wie ale)'], ['a rarer form of ale', 'eine seltenere Form von ale']],
 ]
 
 export const vocabulary: Word[] = list.map(([word, part, meaning, detail]) => ({ word, part, meaning, detail }))

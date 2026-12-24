@@ -13,11 +13,16 @@ export type State = {
   at: Record<string, string>
   /** Flashcard schedule per learned language. */
   cards: Record<string, Deck>
+  /** Words shown with their second sign, per learned language. */
+  forms: Record<string, string[]>
 }
 
-const fresh: State = { language: 'en', appearance: 'auto', open: false, started: false, done: {}, at: {}, cards: {} }
+const fresh: State = { language: 'en', appearance: 'auto', open: false, started: false, done: {}, at: {}, cards: {}, forms: {} }
 
 const isRecord = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x)
+
+const lists = (x: unknown) =>
+  isRecord(x) ? Object.fromEntries(Object.entries(x).map(([course, ids]) => [course, Array.isArray(ids) ? ids.filter((id) => typeof id === 'string') : []])) : {}
 
 export function parseState(raw: string | null): State {
   let saved: unknown
@@ -27,15 +32,14 @@ export function parseState(raw: string | null): State {
     return fresh
   }
   if (!isRecord(saved)) return fresh
-  const { language, appearance, open, started, done, at, cards } = saved
+  const { language, appearance, open, started, done, at, cards, forms } = saved
   return {
     language: language === 'de' ? 'de' : 'en',
     appearance: appearance === 'light' || appearance === 'dark' ? appearance : 'auto',
     open: open === true,
     started: started === true,
-    done: isRecord(done)
-      ? Object.fromEntries(Object.entries(done).map(([course, ids]) => [course, Array.isArray(ids) ? ids.filter((id) => typeof id === 'string') : []]))
-      : {},
+    done: lists(done),
+    forms: lists(forms),
     at: isRecord(at) ? Object.fromEntries(Object.entries(at).filter((entry): entry is [string, string] => typeof entry[1] === 'string')) : {},
     cards: isRecord(cards)
       ? Object.fromEntries(
@@ -55,6 +59,9 @@ export function parseState(raw: string | null): State {
       : {},
   }
 }
+
+/** A word is in the list while its second sign is chosen. */
+export const chooseForm = (chosen: string[], word: string, second: boolean) => [...chosen.filter((one) => one !== word), ...(second ? [word] : [])]
 
 /** Index of the first part that is not done; the number of parts once all are. */
 export function nextPart(parts: Part[], done: string[]) {
