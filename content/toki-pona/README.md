@@ -21,4 +21,5 @@ Everything in this folder except `strokes.ts` is under [CC BY-SA 4.0](LICENSE), 
 - Exercise left out: `ma Tuki li waso ala.` / `ma Esen li moku ala.` in lesson 14, a pun that differs between English and German.
 - The German text of `waso li lon tomo moku.` in lesson 8 belonged to another sentence and is replaced.
 - Mistakes and clumsy wording in the translations are corrected, mostly in German, for example "San Fransisco", "im Bezug auf", "erblindet mich" and the meaning of `mi tu li kama wan.`
+- For the practice "Transform", 38 lines of the lessons are cut into pieces, with our own wrong answers and slightly changed translations.
 - The pages under "See also" are not included yet.

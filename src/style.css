@@ -371,6 +371,27 @@ header {
   background: var(--under);
   color: var(--muted);
 }
+.mixed {
+  padding: 0 22px;
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+  text-align: center;
+  text-wrap: balance;
+}
+.mixed b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.mixed mark {
+  padding: 3px 13px 6px;
+  border-radius: 16px;
+  background: var(--fill);
+  color: var(--on-fill);
+  font-weight: 500;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 .place .out {
   height: 52px;
   padding: 0 20px;

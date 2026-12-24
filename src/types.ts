@@ -62,7 +62,10 @@ export type Chat = Shared & { kind: 'chat'; messages: Message[] }
 /** A place outside the app. */
 export type Place = Shared & { kind: 'place'; signs: string; name: Text; text: Text; url: string; link: Text }
 
-export type Step = Quiz | Sounds | Match | Build | Read | Chat | Place
+/** A sentence that changes into the learned language, one piece after another. */
+export type Changing = Shared & { kind: 'change'; pieces: { text: Text; line: string; options: string[] }[] }
+
+export type Step = Quiz | Sounds | Match | Build | Read | Chat | Place | Changing
 
 export type Part = {
   id: string
@@ -84,7 +87,13 @@ export type Word = {
   picture?: string
 }
 
-export type Exercise = 'review' | 'listen' | 'build' | 'read' | 'write'
+export type Exercise = 'review' | 'listen' | 'build' | 'change' | 'read' | 'write'
+
+export type Change = {
+  /** The part that teaches the line. */
+  part: string
+  pieces: { text: Text; line: string; wrong: string[] }[]
+}
 
 /** A name for reading practice, with the word it belongs to. */
 export type Name = { line: string; part: string; means: Text }
@@ -109,6 +118,7 @@ export type Course = {
   load: (id: string) => Promise<Step[]>
   /** Each sign as SVG paths, stroke by stroke, on a square of 1000 by 1000. Missing if the course teaches no signs. */
   loadStrokes?: () => Promise<Record<'first' | 'second', Record<string, string[]>>>
+  loadChanges?: () => Promise<Change[]>
   /** More translations of the words that only the search of the dictionary knows. */
   loadFind: () => Promise<Record<string, Text>>
   /** Missing if the language has no signs that the course teaches. `letters` are the words that spell a name; without them the course chooses. `second` picks the other sign of a word that has two. */
