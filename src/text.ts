@@ -47,7 +47,7 @@ export const strings = {
   practice: ['Practice', 'Üben'],
   read: ['What does it say? Then turn the card.', 'Was steht hier? Dreh dann die Karte um.'],
   reading: ['Read signs', 'Zeichen lesen'],
-  readingSub: ['Signs, sentences and names', 'Zeichen, Sätze und Namen'],
+  readingSub: ['Signs, sentences, names', 'Zeichen, Sätze und Namen'],
   rememberMeaning: ['Do you remember what this means?', 'Weißt du noch, was das heißt?'],
   repeat: ['Repeat', 'Wiederholen'],
   review: ['Review', 'Wiederholen'],
