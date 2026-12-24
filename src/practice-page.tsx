@@ -5,11 +5,11 @@ import { Home } from './home'
 import { Walk } from './lesson'
 import { words } from './order'
 import { Page } from './pages'
-import { audible, buildingRound, changingRound, listeningRound, pick, sentencesOf } from './practice'
+import { audible, buildable, buildingRound, changingRound, listeningRound, pick, sentencesOf } from './practice'
 import { Finished } from './review'
 import { useStore } from './store'
 import { useText } from './text'
-import type { Build, Step } from './types'
+import type { Step } from './types'
 import { Left, Round, Signs } from './ui'
 
 const POOL = 12
@@ -32,8 +32,7 @@ const ROUNDS = {
     return listeningRound(learned, await gather(done, (steps) => audible(sentencesOf(steps), known)))
   },
   change: async (done: string[]): Promise<Step[]> => changingRound((await course.loadChanges?.()) ?? [], done),
-  build: async (done: string[]): Promise<Step[]> =>
-    buildingRound(await gather(done, (steps) => steps.filter((step) => step.kind === 'build' && words(step.answer).length > 2) as Build[])),
+  build: async (done: string[]): Promise<Step[]> => buildingRound(await gather(done, buildable)),
 }
 
 export function ToPractice() {
@@ -55,7 +54,7 @@ export function Practice() {
   if (!learned) return <Home />
   const due = dueWords(course.words, finished, deck, day).length
   // A question needs 2 wrong answers.
-  const offered = course.practice.filter(({ exercise, from }) => (exercise !== 'listen' || learned > 2) && (!from || course.parts.findLastIndex(({ id }) => finished.includes(id)) >= course.parts.findIndex(({ id }) => id === from)))
+  const offered = course.practice.filter(({ exercise, from }) => (exercise !== 'listen' || learned > 2) && (!from || from.some((id) => finished.includes(id))))
   const about = {
     review: { title: ui('review'), sub: due ? dueCount(due) : caughtUp(learned, nextDueIn(course.words, finished, deck, day) ?? 1) },
     listen: { title: ui('listening'), sub: ui('listeningSub') },
