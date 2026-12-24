@@ -1,5 +1,5 @@
 import { words } from './order'
-import type { Build, Quiz, Step, Text, Word } from './types'
+import type { Build, Change, Changing, Quiz, Step, Text, Word } from './types'
 
 export type Sentence = { line: string; means: Text }
 
@@ -26,6 +26,16 @@ export const audible = (sentences: Sentence[], known: string[]) =>
 
 /** Sentences the learner has met in a lesson, short ones first. */
 export const buildingRound = (sentences: Build[], random = Math.random) => pick(sentences, ROUND, random).sort((a, b) => words(a.answer).length - words(b.answer).length)
+
+/** Sentences of finished lessons, short ones first. The answers are mixed. */
+export const changingRound = (changes: Change[], done: string[], random = Math.random): Changing[] =>
+  pick(changes.filter(({ part }) => done.includes(part)), ROUND, random)
+    .map(({ pieces }): Changing => ({
+      kind: 'change',
+      title: pieces.map(({ line }) => line).join(' '),
+      pieces: pieces.map(({ text, line, wrong }) => ({ text, line, options: pick([line, ...wrong], wrong.length + 1, random) })),
+    }))
+    .sort((a, b) => a.pieces.length - b.pieces.length)
 
 const clash = (a: Text, b: Text) => (typeof a === 'string' || typeof b === 'string' ? a === b : a[0] === b[0] || a[1] === b[1])
 

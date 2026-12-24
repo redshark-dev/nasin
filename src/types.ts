@@ -58,7 +58,10 @@ export type Chat = Shared & { kind: 'chat'; messages: Message[] }
 /** A place outside the app. */
 export type Place = Shared & { kind: 'place'; signs: string; name: Text; text: Text; url: string; link: Text }
 
-export type Step = Quiz | Sounds | Match | Build | Read | Chat | Place
+/** A sentence that changes into the learned language, one piece after another. */
+export type Changing = Shared & { kind: 'change'; pieces: { text: Text; line: string; options: string[] }[] }
+
+export type Step = Quiz | Sounds | Match | Build | Read | Chat | Place | Changing
 
 export type Part = {
   id: string
@@ -79,7 +82,13 @@ export type Word = {
   detail?: Text
 }
 
-export type Exercise = 'review' | 'listen' | 'build' | 'read'
+export type Exercise = 'review' | 'listen' | 'build' | 'change' | 'read'
+
+export type Change = {
+  /** The part that teaches the line. */
+  part: string
+  pieces: { text: Text; line: string; wrong: string[] }[]
+}
 
 /** A name for reading practice, with the word it belongs to. */
 export type Name = { line: string; part: string; means: Text }
@@ -99,6 +108,7 @@ export type Course = {
   }[]
   names: Name[]
   load: (id: string) => Promise<Step[]>
+  loadChanges?: () => Promise<Change[]>
   /** More translations of the words that only the search of the dictionary knows. */
   loadFind: () => Promise<Record<string, Text>>
   /** `letters` are the words that spell a name; without them the course chooses. */
