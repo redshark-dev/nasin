@@ -43,6 +43,7 @@ An all-in-one app for people who enjoy Toki Pona and want to learn it for fun. I
 ## Technical direction
 
 - React and TypeScript, built as an installable web app
+- The web app is at https://nasin.redshark.online. GitHub builds every change on `main` into the branch `site`, and our web server fetches it every minute.
 - Capacitor for Android and iOS. iOS builds need a Mac.
 - Tauri is the candidate for Windows
 
