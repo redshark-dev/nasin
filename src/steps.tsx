@@ -12,8 +12,8 @@ export const backSize = (text: string) => {
   const longest = Math.max(...text.split(' ').map((word) => word.length))
   return text.length <= 13 ? (longest > 9 ? 46 : 56) : text.length <= 28 ? 36 : text.length <= 50 ? 28 : 23
 }
-const frontSigns = (n: number, withWord = true) => (n === 1 ? (withWord ? 180 : 238) : n === 2 ? (withWord ? 122 : 174) : n <= 5 ? 250 / n : n <= 10 ? 46 : 36)
-const backSigns = (n: number) => (n <= 2 ? 80 : n <= 6 ? 42 : n <= 10 ? 34 : 27)
+export const frontSigns = (n: number, withWord = true) => (n === 1 ? (withWord ? 180 : 238) : n === 2 ? (withWord ? 122 : 174) : n <= 5 ? 250 / n : n <= 10 ? 46 : 36)
+export const backSigns = (n: number) => (n <= 2 ? 80 : n <= 6 ? 42 : n <= 10 ? 34 : 27)
 
 /** The card, the line under it and what can be tapped. Every kind of step has this frame. */
 const Frame = ({ card, hint, children }: { card: ReactNode; hint: ReactNode; children: ReactNode }) => (
@@ -100,7 +100,7 @@ function QuizStep({ step, next, tall }: Props<Quiz>) {
   const { front, back, options, right } = step
   const solved = picked === right
   const word = front.word && t(front.word)
-  const long = options.some((option) => !(typeof option === 'object' && 'sign' in option) && t(option).length > 15)
+  const long = options.some((option) => !(typeof option === 'object' && 'sign' in option) && t(option).length > (options.length > 2 ? 8 : 15))
   const said = solved ? (step.sayBack ?? step.say) : step.quiet || front.ear ? undefined : step.say
   const both = front.form === 'both'
   const signs = front.signs && (both ? 2 : signCount(front.signs))
@@ -124,7 +124,7 @@ function QuizStep({ step, next, tall }: Props<Quiz>) {
                 </span>
               )}
               {front.ear && step.say && (
-                <button className="ear" aria-label={ui('playWord')} onClick={() => play(step.say!)}>
+                <button className="ear" aria-label={ui('playSound')} onClick={() => play(step.say!)}>
                   <Speaker size={64} />
                 </button>
               )}

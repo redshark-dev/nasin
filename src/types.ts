@@ -83,16 +83,25 @@ export type Word = {
   detail?: Text
 }
 
+export type Exercise = 'review' | 'listen' | 'read'
+
+/** A name for reading practice, with the word it belongs to. */
+export type Name = { line: string; part: string; means: Text }
+
 export type Course = {
   id: string
   name: Text
   titles: Text[]
   parts: Part[]
   words: Word[]
+  /** What can be practiced, each with the word whose sign stands for it. */
+  practice: { exercise: Exercise; sign: string }[]
+  names: Name[]
   load: (id: string) => Promise<Step[]>
   /** More translations of the words that only the search of the dictionary knows. */
   loadFind: () => Promise<Record<string, Text>>
-  sign: (word: string, second?: boolean) => string
+  /** `letters` are the words that spell a name; without them the course chooses. `second` picks the other sign of a word that has two. */
+  sign: (word: string, letters?: string[], second?: boolean) => string
   /** Words with a second sign. The learner can choose one from this part on. */
   forms: { part: string; words: string[] }
   sounds: Record<string, string>

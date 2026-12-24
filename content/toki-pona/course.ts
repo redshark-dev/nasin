@@ -1,4 +1,5 @@
 import type { Course, Part, Step, Text } from '../../src/types'
+import { names } from './names'
 import { second, signs } from './signs'
 import { vocabulary } from './words'
 
@@ -47,11 +48,10 @@ const CARTOUCHE = [0xf1990, 0xf1991] as const
 const SECOND = '\ufe01'
 
 /** Names stand in a frame, one sign per letter. */
-export function sign(word: string, other = false) {
+export function sign(word: string, spelling = [...word.toLowerCase()].map((letter) => SPOKEN[letter] ?? ''), other = false) {
   const code = signs[word]
   if (code) return String.fromCodePoint(code) + (other && second.includes(word) ? SECOND : '')
-  const letters = [...word.toLowerCase()].map((letter) => signs[SPOKEN[letter] ?? ''])
-  return String.fromCodePoint(CARTOUCHE[0], ...letters.map((code) => code ?? 0x20), CARTOUCHE[1])
+  return String.fromCodePoint(CARTOUCHE[0], ...spelling.map((letter) => signs[letter] ?? 0x20), CARTOUCHE[1])
 }
 
 type Entry = [title: Text, learned: string, can?: Text, picture?: string]
@@ -122,6 +122,12 @@ export const tokiPona: Course = {
   titles,
   parts,
   words: vocabulary,
+  practice: [
+    { exercise: 'review', sign: 'sin' },
+    { exercise: 'listen', sign: 'kute' },
+    { exercise: 'read', sign: 'lukin' },
+  ],
+  names,
   loadFind: async () => (await import('./find')).find,
   async load(id) {
     const [, lesson, letter] = /^(\d+)([a-z]?)$/.exec(id) ?? []

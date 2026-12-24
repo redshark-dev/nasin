@@ -80,8 +80,8 @@ test('only words with two signs use the second one', () => {
   for (const { at, step } of steps)
     if (step.kind === 'quiz')
       for (const { signs, form } of [step.front, step.back]) if (form && form !== 'first') expect(tokiPona.forms.words, at).toContain(signs)
-  for (const word of tokiPona.forms.words) expect(sign(word, true)).not.toBe(sign(word))
-  expect(sign('moku', true)).toBe(sign('moku'))
+  for (const word of tokiPona.forms.words) expect(sign(word, undefined, true)).not.toBe(sign(word))
+  expect(sign('moku', undefined, true)).toBe(sign('moku'))
   expect(parts.map((part) => part.id)).toContain(tokiPona.forms.part)
 })
 
@@ -166,4 +166,9 @@ describe('vocabulary', () => {
     const missing = parts.flatMap((part) => words(part.learned).filter((word) => !known.has(word)).map((word) => `${part.id} ${word}`))
     expect(missing).toEqual([])
   })
+})
+
+test('names for reading practice are met in the part they wait for', () => {
+  const missing = tokiPona.names.filter(({ line, part }) => !course.find(({ id }) => id === part)?.steps.some((step) => lines(step).some((text) => words(text).join(' ').includes(line))))
+  expect(missing.map(({ line, part }) => `${part} ${line}`)).toEqual([])
 })

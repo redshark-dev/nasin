@@ -50,7 +50,7 @@ export function Welcome() {
   )
 }
 
-const Page = ({ name, title, back, children }: { name: string; title: string; back?: ReactNode; children: ReactNode }) => (
+export const Page = ({ name, title, back, children }: { name: string; title: string; back?: ReactNode; children: ReactNode }) => (
   <main className={`screen ${name}`}>
     <header>
       {back ?? <HomeButton />}
@@ -73,10 +73,10 @@ export function Overview() {
     <Page name="overview" title={ui('all')}>
       <div className="wides">
         {learned.length > 0 && (
-          <a className="wide" href="#/review">
+          <a className="wide" href="#/practice">
             <Picture name="lipu" alt="" width={84} />
             <span className="title">
-              <strong>{ui('review')}</strong>
+              <strong>{ui('practice')}</strong>
               <span>{due > 0 ? dueOf(due, learned.length) : caughtUp(learned.length, days)}</span>
             </span>
           </a>

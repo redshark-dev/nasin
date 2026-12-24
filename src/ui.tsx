@@ -70,10 +70,11 @@ export const tag = (text: Text) => (typeof text === 'string' ? 'tok' : undefined
 const signWidth = (word: string) => (/^\p{Lu}/u.test(word) ? word.length + 1 : 1)
 export const signCount = (line: string) => words(line).reduce((sum, word) => sum + signWidth(word), 0)
 
-export function Signs({ line, size, label, pair, form }: { line: string; size: number; label?: string; pair?: boolean; form?: Form }) {
+export function Signs({ line, size, label, pair, form, spelling }: { line: string; size: number; label?: string; pair?: boolean; form?: Form; spelling?: Record<string, string[]> }) {
   const chosen = useStore().forms[course.id]
   const all = words(line)
-  const shown = form === 'both' ? all.flatMap((word) => [course.sign(word), course.sign(word, true)]) : all.map((word) => course.sign(word, form ? form === 'second' : chosen?.includes(word)))
+  const sign = (word: string, second?: boolean) => course.sign(word, spelling?.[word], second)
+  const shown = form === 'both' ? all.flatMap((word) => [sign(word), sign(word, true)]) : all.map((word) => sign(word, form ? form === 'second' : chosen?.includes(word)))
   return (
     <span className={pair ? 'signs pair' : shown.length === 1 && signCount(line) === 1 ? 'signs one' : 'signs'} style={{ fontSize: Math.min(size, 262 / Math.max(...all.map(signWidth))) }} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
       {shown.map((sign, i) => (
