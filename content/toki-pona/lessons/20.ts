@@ -37,11 +37,11 @@ export default [
     build('ona li lon poka sina.', ['They are by your side.', 'Sie sind an deiner Seite.'], 'e'),
   ],
   [
-    word('la', ['A curve that opens a scene.', 'Ein Bogen, der eine Szene öffnet.'], ['as for', 'was … angeht'], ['because of', 'wegen'], ['What stands before la sets the scene', 'Was vor la steht, gibt den Rahmen']),
+    word('la', ['A curve that sets off the scene.', 'Ein Bogen, der die Szene abgrenzt.'], ['as for', 'was … angeht'], ['because of', 'wegen'], ['What stands before la sets the scene', 'Was vor la steht, gibt den Rahmen']),
     phrase('tenpo pini la', ['A time, then la.', 'Eine Zeit, dann la.'], ['in the past, …', 'früher …'], ['tomorrow, …', 'morgen …'], ['With la, the time moves to the front', 'Mit la rückt die Zeit nach vorn']),
     phrase('tenpo suno kama la', ['The coming day.', 'Der kommende Tag.'], ['tomorrow, …', 'morgen …'], ['yesterday, …', 'gestern …'], ['tenpo suno: day', 'tenpo suno: Tag']),
     phrase('tenpo la', ['Just some time.', 'Einfach irgendeine Zeit.'], ['sometimes, …', 'manchmal …'], ['always, …', 'immer …'], ['And open la: to begin with, …', 'Und open la: am Anfang …']),
-    phrase('ken la', ['ken: possible.', 'ken: möglich.'], ['maybe, …', 'vielleicht …'], ['never, …', 'nie …'], ['Any word can stand before la', 'Jedes Wort kann vor la stehen']),
+    phrase('ken la', ['ken: possible.', 'ken: möglich.'], ['maybe, …', 'vielleicht …'], ['never, …', 'nie …'], ['Not only time can stand before la', 'Nicht nur Zeit kann vor la stehen']),
     phrase('lipu la', ['A book before la.', 'Ein Buch vor la.'], ['as for the book, …', 'was das Buch angeht, …'], ['inside the book, …', 'im Buch …'], ['la names what you talk about', 'la nennt, worum es geht']),
     phrase('sin la mi wile toki e ni:', ['sin: again.', 'sin: noch einmal.'], ['Once again, I want to say this:', 'Noch einmal, ich will das sagen:'], ['I want to say something new:', 'Ich will etwas Neues sagen:'], ['sin la: once again', 'sin la: noch einmal']),
     meanings({ la: ['as for', 'was … angeht'], tenpo: ['time', 'Zeit'], sin: ['new', 'neu'], poka: ['side', 'Seite'] }),

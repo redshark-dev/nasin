@@ -4,7 +4,7 @@ export default [
   [
     word('ni', ['An arrow that points at something.', 'Ein Pfeil, der auf etwas zeigt.'], ['this', 'das hier'], ['up', 'oben'], ['this, that', 'das hier, das da, dieses']),
     phrase('ni li soweli', ['Someone points at a cat.', 'Jemand zeigt auf eine Katze.'], ['This is an animal', 'Das ist ein Tier'], ['The animal sees this', 'Das Tier sieht das'], ['No word for is: li does the job', 'Es gibt kein Wort für ist, li genügt']),
-    phrase('ni li moku suwi', ['Someone points at a cake.', 'Jemand zeigt auf einen Kuchen.'], ['This is sweet food', 'Das ist süßes Essen'], ['This eats something sweet', 'Das isst etwas Süßes'], ['soweli after li: to be an animal', 'soweli nach li: ein Tier sein']),
+    phrase('ni li moku suwi', ['Someone points at a cake.', 'Jemand zeigt auf einen Kuchen.'], ['This is sweet food', 'Das ist süßes Essen'], ['This eats something sweet', 'Das isst etwas Süßes'], ['A thing after li: to be that thing', 'Ein Ding nach li: dieses Ding sein']),
     phrase('ni li suli', ['suli has 2 meanings. Which one fits?', 'suli hat 2 Bedeutungen. Welche passt?'], ['This is important', 'Das ist wichtig'], ['This is sweet', 'Das ist süß'], ['Or: This is big', 'Oder: Das ist groß']),
     express(['This is a plant', 'Das ist eine Pflanze'], ['Is there an e?', 'Braucht es ein e?'], 'ni li kasi', 'ni li e kasi', ['Nothing is done to anything, so no e', 'Niemand tut etwas mit etwas, also kein e'], ['Not quite. Nobody does anything here.', 'Nicht ganz. Hier tut niemand etwas.']),
     phrase('ni li pona wawa', ['pona, but powerful.', 'pona, aber kräftig.'], ['This is amazingly good', 'Das ist supergut'], ['This is a good animal', 'Das ist ein gutes Tier'], ['wawa makes pona stronger', 'wawa verstärkt pona']),

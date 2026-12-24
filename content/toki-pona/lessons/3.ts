@@ -69,7 +69,7 @@ const practice: Step[] = [
     wrong: ['Not quite. No word here tells you.', 'Nicht ganz. Kein Wort hier verrät es.'],
     options: [['only one', 'nur eins'], ['it could be both', 'beides ist möglich']],
     right: 1,
-    back: { small: 'waso li moku e pipi', big: ['The bird eats bugs', 'Der Vogel frisst Insekten'], sub: ['No words for a, the or many. The situation tells you.', 'Kein ein, kein der, keine Mehrzahl. Das ergibt sich aus der Situation.'] },
+    back: { small: 'waso li moku e pipi', big: ['The bird eats bugs', 'Der Vogel frisst Insekten'], sub: ['No a, no the, no plural. The situation tells you.', 'Kein ein, kein der, keine Mehrzahl. Das ergibt sich aus der Situation.'] },
   },
   build('soweli li sona e pipi.', ['The animal knows the bug.', 'Das Tier kennt den Käfer.'], 'waso'),
   build('pipi li moku e kasi.', ['The bug eats plants.', 'Der Käfer frisst die Pflanzen.'], 'soweli'),

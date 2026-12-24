@@ -41,7 +41,7 @@ const READING: Text = ['You read this in Toki Pona', 'Das hast du auf Toki Pona 
 const QUESTIONS: Text = ['You can ask questions now', 'Jetzt kannst du Fragen stellen']
 const COUNT: Text = ['You can count with these', 'Damit kannst du zählen']
 
-const SPOKEN: Record<string, string> = { a: 'ala', e: 'e', i: 'ijo', j: 'jan', k: 'kala', l: 'lili', m: 'moku', n: 'nimi', o: 'ona', p: 'pona', s: 'soweli', t: 'tomo', u: 'uta', w: 'waso' }
+const SPOKEN: Record<string, string> = { a: 'ala', e: 'e', i: 'ijo', j: 'jan', k: 'kasi', l: 'lili', m: 'moku', n: 'ni', o: 'ona', p: 'pona', s: 'soweli', t: 'tomo', u: 'uta', w: 'waso' }
 const CARTOUCHE = [0xf1990, 0xf1991] as const
 
 /** Names stand in a frame, one sign per letter. */

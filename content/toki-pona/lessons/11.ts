@@ -8,7 +8,7 @@ export default [
     word('supa', ['A flat top on two legs.', 'Eine Platte auf zwei Beinen.'], ['table', 'Tisch'], ['door', 'Tür'], ['shelf, desk, couch: flat surfaces', 'Regal, Tisch, Sofa: flache Flächen']),
     meanings({ ilo: ['tool', 'Werkzeug'], lipu: ['document', 'Dokument'], poki: ['box', 'Behälter'], supa: ['shelf, table', 'Regal, Tisch'] }),
     word('lupa', ['You can fall into it.', 'Man kann hineinfallen.'], ['hole', 'Loch'], ['roof', 'Dach'], ['door, window, hole: openings', 'Tür, Fenster, Loch: Öffnungen']),
-    word('len', ['It has two sleeves.', 'Es hat zwei Ärmel.'], ['clothes', 'Kleidung'], ['book', 'Buch'], ['clothes, shoes, blanket: covers', 'Kleidung, Schuhe, Decke: Bedeckung']),
+    word('len', ['A piece of cloth with fringe.', 'Ein Stück Stoff mit Fransen.'], ['clothes', 'Kleidung'], ['book', 'Buch'], ['clothes, shoes, blanket: covers', 'Kleidung, Schuhe, Decke: Bedeckung']),
     meanings({ lupa: ['hole', 'Loch'], len: ['cover', 'Bedeckung'] }, ['lupa', 'len', 'supa', 'ilo']),
   ],
   [

@@ -20,5 +20,3 @@ Everything in this folder is under [CC BY-SA 4.0](LICENSE), apart from the rest 
 - The German text of `waso li lon tomo moku.` in lesson 8 belonged to another sentence and is replaced.
 - Mistakes and clumsy wording in the translations are corrected, mostly in German, for example "San Fransisco", "im Bezug auf", "erblindet mich" and the meaning of `mi tu li kama wan.`
 - The pages under "See also" are not included yet.
-
-Nobody fluent in Toki Pona has checked our own example sentences yet.

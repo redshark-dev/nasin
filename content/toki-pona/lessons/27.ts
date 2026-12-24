@@ -26,7 +26,7 @@ export default [
   [
     word('kule', ['A triangle, like a prism.', 'Ein Dreieck, wie ein Prisma.'], ['color', 'Farbe'], ['mountain', 'Berg'], ['color, kind; colorful', 'Farbe, Art; bunt']),
     word('loje', ['The triangle with a mouth on top.', 'Das Dreieck mit einem Mund darüber.'], ['red', 'rot'], ['blue', 'blau'], ['red, magenta', 'rot, magenta']),
-    word('jelo', ['The triangle with a sun on top.', 'Das Dreieck mit einer Sonne darüber.'], ['yellow', 'gelb'], ['black', 'schwarz'], ['yellow, light orange', 'gelb']),
+    word('jelo', ['The triangle with a sun on top.', 'Das Dreieck mit einer Sonne darüber.'], ['yellow', 'gelb'], ['black', 'schwarz'], ['yellow, light orange', 'gelb, hellorange']),
     word('laso', ['The triangle with a plant on top.', 'Das Dreieck mit einer Pflanze darüber.'], ['green, blue', 'grün, blau'], ['red', 'rot'], ['green, teal and blue are one color', 'Grün, Türkis und Blau sind eine Farbe']),
     word('walo', ['A triangle that shines.', 'Ein Dreieck, das leuchtet.'], ['white', 'weiß'], ['black', 'schwarz'], ['white, pale', 'weiß, blass']),
     word('pimeja', ['A triangle, crossed over inside.', 'Ein Dreieck, innen durchgestrichen.'], ['black', 'schwarz'], ['white', 'weiß'], ['black, dark', 'schwarz, dunkel']),
