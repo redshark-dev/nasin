@@ -534,6 +534,69 @@ header {
   width: 24px;
 }
 
+.writing .stage {
+  height: 440px;
+}
+.writing .face {
+  justify-content: flex-start;
+  gap: 2px;
+  padding: 20px 0 14px;
+}
+.writing .big {
+  font-size: 30px;
+  line-height: 1.2;
+}
+.writing .sub {
+  padding: 0 72px;
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--muted);
+  text-align: center;
+  text-wrap: balance;
+}
+.writing .back .sub {
+  color: var(--muted-on-fill);
+}
+.undo {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background: light-dark(var(--ground), #38383a);
+}
+.pad {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pad path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.model path {
+  stroke: light-dark(#ece1cc, #55555a);
+  stroke-width: 58;
+}
+.back .model path {
+  stroke: light-dark(#fffaf0, #c9c9c2);
+}
+.model.drawing path {
+  stroke-dasharray: 1 2;
+  animation: stroke 0.5s ease-in-out calc(var(--i) * 0.6s) backwards;
+}
+@keyframes stroke {
+  from {
+    stroke-dashoffset: 1.1;
+  }
+}
+.ink path {
+  stroke: currentColor;
+  stroke-width: 28;
+}
+
 /* The introduction has no header and a taller card */
 .introduction {
   padding-top: max(64px, env(safe-area-inset-top));
@@ -1425,6 +1488,9 @@ a.row {
     height: 372px;
     margin: 0;
     zoom: 1.34;
+  }
+  .writing .stage {
+    height: 400px;
   }
   .introduction .pictured {
     gap: 16px;

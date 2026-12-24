@@ -55,6 +55,7 @@ export function Practice() {
     review: { title: ui('review'), sub: due ? dueCount(due) : caughtUp(learned, nextDueIn(course.words, finished, deck, day) ?? 1) },
     listen: { title: ui('listening'), sub: ui('listeningSub') },
     read: { title: ui('reading'), sub: ui('readingSub') },
+    write: { title: ui('writing'), sub: ui('writingSub') },
   }
   return (
     <Page

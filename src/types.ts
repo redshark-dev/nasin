@@ -79,7 +79,7 @@ export type Word = {
   detail?: Text
 }
 
-export type Exercise = 'review' | 'listen' | 'read'
+export type Exercise = 'review' | 'listen' | 'read' | 'write'
 
 /** A name for reading practice, with the word it belongs to. */
 export type Name = { line: string; part: string; means: Text }
@@ -94,6 +94,8 @@ export type Course = {
   practice: { exercise: Exercise; sign: string }[]
   names: Name[]
   load: (id: string) => Promise<Step[]>
+  /** Each sign as SVG paths, stroke by stroke, on a square of 1000 by 1000. */
+  loadStrokes: () => Promise<Record<string, string[]>>
   /** More translations of the words that only the search of the dictionary knows. */
   loadFind: () => Promise<Record<string, Text>>
   /** `letters` are the words that spell a name; without them the course chooses. */

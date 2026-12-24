@@ -117,8 +117,10 @@ export const tokiPona: Course = {
     { exercise: 'review', sign: 'sin' },
     { exercise: 'listen', sign: 'kute' },
     { exercise: 'read', sign: 'lukin' },
+    { exercise: 'write', sign: 'sitelen' },
   ],
   names,
+  loadStrokes: async () => (await import('./strokes')).strokes,
   loadFind: async () => (await import('./find')).find,
   async load(id) {
     const [, lesson, letter] = /^(\d+)([a-z]?)$/.exec(id) ?? []

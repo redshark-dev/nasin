@@ -1,8 +1,10 @@
 import { describe, expect, test } from 'vitest'
 import { matches, words } from '../../src/order'
 import type { Step, Text } from '../../src/types'
+import { pointsOf } from '../../src/writing'
 import { sign, tokiPona } from './course'
 import { signs } from './signs'
+import { strokes } from './strokes'
 
 const pictures = Object.keys(import.meta.glob('../../src/pictures/*.svg')).map((path) => path.split('/').pop()!.slice(0, -4))
 const { parts, sounds } = tokiPona
@@ -162,4 +164,12 @@ describe('vocabulary', () => {
 test('names for reading practice are met in the part they wait for', () => {
   const missing = tokiPona.names.filter(({ line, part }) => !course.find(({ id }) => id === part)?.steps.some((step) => lines(step).some((text) => words(text).join(' ').includes(line))))
   expect(missing.map(({ line, part }) => `${part} ${line}`)).toEqual([])
+})
+
+test('every word can be written, and its lines stay on the card', () => {
+  for (const { word } of tokiPona.words) {
+    expect(strokes[word]?.length, word).toBeGreaterThan(0)
+    for (const line of strokes[word]!) expect(line, word).toMatch(/^M[-\d MLHVC]+$/)
+    for (const point of pointsOf(strokes[word]!)) for (const value of point) expect(value > -20 && value < 1020, `${word} ${point}`).toBe(true)
+  }
 })
