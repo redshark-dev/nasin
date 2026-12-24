@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react'
 import { course } from './course'
+import { words } from './order'
 import { useText } from './text'
 import type { Text } from './types'
 
@@ -62,9 +63,13 @@ export const Sun = () => (
 /** Text in the learned language is a plain string and gets its own language tag. */
 export const tag = (text: Text) => (typeof text === 'string' ? 'tok' : undefined)
 
+/** A name is as wide as its letters and its frame. */
+const signWidth = (word: string) => (/^\p{Lu}/u.test(word) ? word.length + 1 : 1)
+export const signCount = (line: string) => words(line).reduce((sum, word) => sum + signWidth(word), 0)
+
 export const Signs = ({ line, size, label, pair }: { line: string; size: number; label?: string; pair?: boolean }) => (
-  <span className={pair ? 'signs pair' : 'signs'} style={{ fontSize: size }} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
-    {line.split(/[^\p{L}]+/u).filter(Boolean).map((word, i) => (
+  <span className={pair ? 'signs pair' : signCount(line) === 1 ? 'signs one' : 'signs'} style={{ fontSize: Math.min(size, 262 / Math.max(...words(line).map(signWidth))) }} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+    {words(line).map((word, i) => (
       <span key={i}>{course.sign(word)}</span>
     ))}
   </span>

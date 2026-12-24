@@ -3,15 +3,17 @@ import { play } from './audio'
 import { matches, shuffle, words } from './order'
 import { useText } from './text'
 import type { Build, Chat, Match, Option, Place, Quiz, Read, Sounds, Step } from './types'
-import { Out, Picture, Signs, Speaker, tag } from './ui'
+import { Out, Picture, signCount, Signs, Speaker, tag } from './ui'
 
 type Props<S> = { step: S; next: () => void; tall?: boolean }
 
 const frontSize = (n: number) => (n <= 8 ? 60 : n <= 10 ? 52 : n <= 12 ? 42 : n <= 15 ? 36 : n <= 20 ? 30 : n <= 28 ? 28 : 25)
-const backSize = (text: string) =>
-  text.length <= 13 && !/\S{12}/.test(text) ? 56 : text.length <= 28 ? 36 : text.length <= 50 ? 30 : 25
-const frontSigns = (n: number, withWord = true) => (n === 1 ? (withWord ? 200 : 238) : n === 2 ? (withWord ? 122 : 174) : n <= 5 ? 250 / n : 46)
-const backSigns = (n: number) => (n <= 2 ? 80 : n <= 6 ? 42 : 34)
+const backSize = (text: string) => {
+  const longest = Math.max(...text.split(' ').map((word) => word.length))
+  return text.length <= 13 ? (longest > 9 ? 46 : 56) : text.length <= 28 ? 36 : text.length <= 50 ? 28 : 23
+}
+const frontSigns = (n: number, withWord = true) => (n === 1 ? (withWord ? 180 : 238) : n === 2 ? (withWord ? 122 : 174) : n <= 5 ? 250 / n : n <= 10 ? 46 : 36)
+const backSigns = (n: number) => (n <= 2 ? 80 : n <= 6 ? 42 : n <= 10 ? 34 : 27)
 
 /** The card, the line under it and what can be tapped. Every kind of step has this frame. */
 const Frame = ({ card, hint, children }: { card: ReactNode; hint: ReactNode; children: ReactNode }) => (
@@ -68,10 +70,10 @@ const Tiles = ({ tiles }: { tiles: string[] }) => (
 function Back({ signs, small, big, strong, tiles, sub, extra, size, flip }: Quiz['back'] & { flip: () => void }) {
   const { t, ui } = useText()
   return (
-    <button className={`face back${signs && words(signs).length > 2 ? ' low' : ''}`} aria-label={ui('flip')} onClick={flip}>
-      {signs && <Signs line={signs} size={backSigns(words(signs).length)} />}
+    <button className={`face back${signs && signCount(signs) > 2 ? ' low' : ''}`} aria-label={ui('flip')} onClick={flip}>
+      {signs && <Signs line={signs} size={backSigns(signCount(signs))} />}
       {small && (
-        <span className="small" lang="tok" style={{ fontSize: small.length > 16 ? 22 : 26 }}>
+        <span className="small" lang="tok" style={{ fontSize: small.length > 32 ? 19 : small.length > 16 ? 22 : 26 }}>
           {small}
         </span>
       )}
@@ -81,7 +83,7 @@ function Back({ signs, small, big, strong, tiles, sub, extra, size, flip }: Quiz
           <Strong text={t(big)} part={strong} />
         </span>
       )}
-      <span className="sub">{t(sub)}</span>
+      {sub && <span className="sub">{t(sub)}</span>}
       {extra && <span className="extra">{t(extra)}</span>}
     </button>
   )
@@ -100,7 +102,7 @@ function QuizStep({ step, next, tall }: Props<Quiz>) {
   const word = front.word && t(front.word)
   const long = options.some((option) => !(typeof option === 'object' && 'sign' in option) && t(option).length > 15)
   const said = solved ? (step.sayBack ?? step.say) : step.quiet || front.ear ? undefined : step.say
-  const signs = front.signs && words(front.signs).length
+  const signs = front.signs && signCount(front.signs)
   return (
     <Frame
       hint={solved ? ui('yes') : t(picked === undefined ? step.ask : step.wrong)}
@@ -254,7 +256,7 @@ function BuildStep({ step, next }: Props<Build>) {
       card={
         solved ? (
           <>
-            <Back signs={line.join(' ')} small={step.answer} big={step.goal} sub={step.sub ?? ''} flip={() => place([])} />
+            <Back signs={line.join(' ')} small={step.answer} big={step.goal} sub={step.sub} flip={() => place([])} />
             <Play line={line.join(' ')} />
           </>
         ) : (
@@ -300,17 +302,17 @@ function BuildStep({ step, next }: Props<Build>) {
 function ReadStep({ step, next }: Props<Read>) {
   const { t, ui } = useText()
   const [turned, turn] = useState(false)
-  const n = words(step.line).length
+  const n = signCount(step.line)
   return (
     <Frame
       hint={ui(turned ? 'understood' : 'read')}
       card={
         <>
           {turned ? (
-            <Back signs={step.line} small={step.line} big={step.means} sub="" flip={() => turn(false)} />
+            <Back signs={step.line} small={step.line} big={step.means} flip={() => turn(false)} />
           ) : (
             <div className={`face front reading${step.picture ? ' pictured' : ''}`}>
-              {step.picture && <Picture name={step.picture} alt={step.alt ? t(step.alt) : ''} width={190} />}
+              {step.picture && <Picture name={step.picture} alt={step.alt ? t(step.alt) : ''} width={172} />}
               <Signs line={step.line} size={step.picture ? (n > 6 ? 34 : 42) : frontSigns(n)} />
               <span className="big" lang="tok" style={{ fontSize: step.picture ? Math.min(frontSize(step.line.length), 30) : frontSize(step.line.length) }}>
                 {step.line}
@@ -373,7 +375,7 @@ function PlaceStep({ step, next }: Props<Place>) {
       hint={t(step.text)}
       card={
         <div className="face front place">
-          <Signs line={step.signs} size={frontSigns(words(step.signs).length)} />
+          <Signs line={step.signs} size={signCount(step.signs) > 1 ? 84 : 120} />
           <span className="big" lang={tag(step.name)} style={{ fontSize: backSize(t(step.name)) }}>
             {t(step.name)}
           </span>

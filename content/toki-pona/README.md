@@ -15,3 +15,10 @@ Everything in this folder is under [CC BY-SA 4.0](LICENSE), apart from the rest 
 - Lesson 1 plays each letter inside a word instead of the single-letter recordings.
 - Lesson 2 uses our own example sentences instead of the poem.
 - Lesson 29 is our own ending instead of the song.
+- The story in lesson 10 is read line by line and plays our word recordings. The audio of the story has no license and is not included.
+- Exercise left out: `ma Tuki li waso ala.` / `ma Esen li moku ala.` in lesson 14, a pun that differs between English and German.
+- The German text of `waso li lon tomo moku.` in lesson 8 belonged to another sentence and is replaced.
+- Mistakes and clumsy wording in the translations are corrected, mostly in German, for example "San Fransisco", "im Bezug auf", "erblindet mich" and the meaning of `mi tu li kama wan.`
+- The pages under "See also" are not included yet.
+
+Nobody fluent in Toki Pona has checked our own example sentences yet.

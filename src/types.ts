@@ -34,7 +34,7 @@ export type Quiz = Shared & {
   wrong: Text
   options: Option[]
   right: number
-  back: { signs?: string; small?: string; big?: Text; strong?: string; tiles?: string[]; sub: Text; extra?: Text; size?: number }
+  back: { signs?: string; small?: string; big?: Text; strong?: string; tiles?: string[]; sub?: Text; extra?: Text; size?: number }
 }
 
 export type Sounds = Shared & {

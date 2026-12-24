@@ -7,6 +7,7 @@ An all-in-one app for people who enjoy Toki Pona and want to learn it for fun. I
 ## Principles
 
 - **One new thing at a time.** A new user meets Toki Pona step by step before lesson 1: *moku*, its meaning, *mi*, *mi moku*, the first glyph, then what Toki Pona is. Every rule Wasona teaches in a lesson gets its own card. Other features appear once they are useful.
+- **Lessons are short.** A longer lesson is split into parts of at most 10 cards. Practice exercises stay in small steps too: 4 words are asked at a time, sentences are built one by one.
 - **The first start is one screen.** It shows a card with *kama pona* and its meaning, without a picture. One button starts the introduction, a second one is for people who already know some Toki Pona and opens all lessons. Two small round buttons sit in the top corners, one for the language and one for the appearance; until someone taps it, the app follows the device. No sign-up, no tour.
 - **A typeface with clear letters.** Atkinson Hyperlegible Next, because its l cannot be mistaken for a capital I.
 - **Explanations fit the reader's language.** Lesson 1 explains the j in English and the w and s in German.

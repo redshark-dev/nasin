@@ -198,7 +198,7 @@ export function Done({ id }: { id: string }) {
         <span className="which">{name(part)}</span>
         <h1 className="big">{ui('done')}</h1>
         {learned.length ? (
-          <div className="learned" data-count={learned.length > 4 ? 3 : 2}>
+          <div className="learned" data-count={learned.length > 6 ? 4 : learned.length > 4 ? 3 : 2}>
             {learned.map((word) => (
               <span key={word}>
                 <Signs line={word} size={48} />

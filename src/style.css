@@ -138,7 +138,7 @@ header {
   font-family: 'nasin nanpa';
   font-weight: 400;
   letter-spacing: 0;
-  line-height: 1.1;
+  line-height: 1.24;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -204,10 +204,13 @@ header {
 }
 .front > .signs {
   padding: 0 20px;
+}
+.front > .signs.one {
   line-height: 0.95;
 }
 .back.low {
-  padding-top: 60px;
+  padding: 74px 20px 14px;
+  gap: 7px;
 }
 .back {
   background: var(--fill);
@@ -961,6 +964,10 @@ a.row {
 .learned[data-count='2'] {
   grid-template-columns: repeat(2, 76px);
 }
+.learned[data-count='4'] {
+  grid-template-columns: repeat(4, 62px);
+  gap: 26px 16px;
+}
 .learned > span {
   height: 80px;
   display: flex;
@@ -1108,6 +1115,9 @@ a.row {
   }
 }
 @media (max-height: 690px) and (max-width: 899px) {
+  .screen {
+    padding-block: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-bottom));
+  }
   .stage {
     zoom: 0.78;
   }
@@ -1123,10 +1133,10 @@ a.row {
     zoom: 0.86;
   }
   .letters button {
-    height: 46px;
+    height: 44px;
   }
   .answers {
-    gap: 12px;
+    gap: 10px;
   }
 }
 
@@ -1408,7 +1418,7 @@ a.row {
     font-size: 88px;
   }
   .learned,
-  .learned[data-count='2'] {
+  .learned[data-count] {
     margin-top: 40px;
     grid-template-columns: repeat(6, 58px);
     gap: 18px;
