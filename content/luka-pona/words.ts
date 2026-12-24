@@ -14,9 +14,9 @@ const list: [word: string, part: string, meaning: Text, detail?: Text][] = [
 ]
 
 const LETTERS = { '3a': 'aeiou', '3b': 'jklmn', '3c': 'pstw' }
-const FOR_NAMES: Text = ['a letter for names', 'ein Buchstabe für Namen']
+const FOR_NAMES: Text = ['to spell names', 'zum Buchstabieren von Namen']
 
 export const vocabulary: Word[] = [
   ...list.map(([word, part, meaning, detail]) => ({ word, part, meaning, detail })),
-  ...Object.entries(LETTERS).flatMap(([part, letters]) => [...letters].map((word) => ({ word, part, meaning: [word.toUpperCase(), word.toUpperCase()] as const, detail: FOR_NAMES }))),
+  ...Object.entries(LETTERS).flatMap(([part, letters]) => [...letters].map((word) => ({ word, part, meaning: [`letter ${word.toUpperCase()}`, `Buchstabe ${word.toUpperCase()}`] as const, detail: FOR_NAMES }))),
 ]
