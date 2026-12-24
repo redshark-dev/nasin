@@ -1,0 +1,47 @@
+import { build, meanings, phrase, word } from '../make'
+
+export default [
+  [
+    word('kama', ['Two legs walking towards you.', 'Zwei Beine, die näher kommen.'], ['to come', 'kommen'], ['to sit', 'sitzen'], ['to come, to arrive', 'kommen, ankommen']),
+    word('awen', ['Both feet stand firmly on the ground.', 'Beide Füße stehen fest auf dem Boden.'], ['to stay', 'bleiben'], ['to run', 'rennen'], ['to stay, to protect', 'bleiben, beschützen']),
+    word('pana', ['A hand that lets something out.', 'Eine Hand, aus der etwas herauskommt.'], ['to give', 'geben'], ['to hide', 'verstecken'], ['to give, to put', 'geben, hintun']),
+    word('weka', ['The middle is empty.', 'Die Mitte ist leer.'], ['away', 'weg'], ['full', 'voll'], ['away, absent; to remove', 'weg, abwesend; entfernen']),
+    meanings({ weka: ['to remove', 'entfernen'], pana: ['to give', 'geben'], kama: ['to come', 'kommen'], awen: ['to stay', 'bleiben'] }),
+    word('tawa', ['Two legs walking away.', 'Zwei Beine, die weggehen.'], ['towards', 'zu, nach'], ['under', 'unter'], ['to, towards', 'zu, nach, zu … hin']),
+    word('lon', ['A dot on a line.', 'Ein Punkt auf einer Linie.'], ['at, on, in', 'bei, auf, in'], ['without', 'ohne'], ['being somewhere', 'irgendwo sein']),
+    word('tan', ['An arrow that turns back.', 'Ein Pfeil, der zurückführt.'], ['from', 'von, aus'], ['with', 'mit'], ['from, because of', 'von, aus, wegen']),
+    meanings({ tawa: ['towards', 'zu, nach'], lon: ['at', 'bei'], tan: ['from', 'von'] }, ['tawa', 'lon', 'tan', 'pana']),
+  ],
+  [
+    phrase('tawa soweli', ['Where to?', 'Wohin?'], ['towards the animal', 'zum Tier'], ['away from the animal', 'weg vom Tier'], ['tawa stands before the word', 'tawa steht vor dem Wort']),
+    phrase('tan tomo', ['Where from?', 'Woher?'], ['from the house', 'aus dem Haus'], ['into the house', 'ins Haus'], ['tan and its word belong together', 'tan und sein Wort gehören zusammen']),
+    build('lon ma Inli', ['in England', 'in England']),
+    build('tawa jan Ali', ['to Ali', 'zu Ali']),
+    phrase('waso li awen lon kasi', ['The place stands at the end.', 'Der Ort steht am Ende.'], ['The bird stays on a tree', 'Der Vogel bleibt auf einem Baum'], ['The bird leaves the tree', 'Der Vogel verlässt den Baum'], ['Place and direction go to the end', 'Ort und Richtung stehen am Schluss']),
+    phrase('sina weka e waso tan kasi', ['Where from?', 'Woher?'], ['You remove the bird from the tree', 'Du nimmst den Vogel vom Baum'], ['You put the bird onto the tree', 'Du setzt den Vogel auf den Baum'], ['First e, then the direction', 'Erst e, dann die Richtung']),
+    phrase('mi pana e waso tawa sina', ['Who gets the bird?', 'Wer bekommt den Vogel?'], ['I give you the bird', 'Ich gebe dir den Vogel'], ['You give me the bird', 'Du gibst mir den Vogel'], ['tawa also shows who gets something', 'tawa zeigt auch, wer etwas bekommt']),
+    build('sina weka e pipi tan tomo.', ['You remove the bug from the house.', 'Du entfernst den Käfer aus dem Haus.'], 'li'),
+    build('mi pana e pipi tawa waso.', ['I gave the bird a caterpillar.', 'Ich habe dem Vogel eine Raupe gegeben.'], 'li'),
+  ],
+  [
+    phrase('jan Ema li tawa ma Nijon', ['tawa right after li.', 'tawa direkt hinter li.'], ['Emma goes to Japan', 'Emma reist nach Japan'], ['Emma comes from Japan', 'Emma kommt aus Japan'], ['li tawa: goes to', 'li tawa: geht nach']),
+    phrase('jan Nina li lon ma Lusi', ['And lon after li?', 'Und lon hinter li?'], ['Nina is in Russia', 'Nina ist in Russland'], ['Nina goes to Russia', 'Nina reist nach Russland'], ['li lon: is at', 'li lon: ist in, bei, auf']),
+    phrase('jan Mili li tan ma Kanse', ['And tan after li?', 'Und tan hinter li?'], ['Millie is from France', 'Millie kommt aus Frankreich'], ['Millie is in France', 'Millie ist in Frankreich'], ['li tan: comes from', 'li tan: kommt aus']),
+    phrase('mi tawa ma kasi', ['A land full of plants.', 'Ein Ort voller Pflanzen.'], ['I go to the forest', 'Ich gehe in den Wald'], ['I water the plants', 'Ich gieße die Pflanzen'], ['Or to a meadow, or anywhere green', 'Oder auf eine Wiese oder ins Grüne']),
+    phrase('soweli suwi li pona tawa mi', ['Cute animals are good to me. So?', 'Süße Tiere sind gut für mich. Also?'], ['I like cute animals', 'Ich mag süße Tiere'], ['Cute animals come to me', 'Süße Tiere kommen zu mir'], ['li pona tawa mi: I like it', 'li pona tawa mi: Ich mag es']),
+    phrase('sona li weka tan mi', ['Knowledge went away from me.', 'Das Wissen ist weg von mir.'], ['I forgot', 'Ich habe es vergessen'], ['I am learning', 'Ich lerne gerade'], ['Small words, big ideas', 'Kleine Wörter, große Gedanken']),
+    build('kasi li pona tawa mi.', ['I like plants.', 'Ich mag Pflanzen.'], 'e'),
+    build('jan li awen lon tomo.', ['People stay in the house.', 'Leute bleiben im Haus.'], 'e'),
+    build('jan Nowa li tawa ma Kanse.', ['Noah goes to France.', 'Noah fährt nach Frankreich.'], 'e'),
+  ],
+  [
+    phrase('jan Nowa li toki tawa jan Ema', ['toki, but in a direction.', 'toki, aber in eine Richtung.'], ['Noah speaks to Emma', 'Noah spricht mit Emma'], ['Noah speaks about Emma', 'Noah spricht über Emma'], ['toki tawa: to talk to someone', 'toki tawa: mit jemandem sprechen']),
+    build('ma tomo Towano li lon ma Kanata.', ['Toronto is in Canada.', 'Toronto ist in Kanada.'], 'e', ['ma Towano li lon ma Kanata.']),
+    build('waso li lon tomo moku.', ['There is a bird in the restaurant.', 'Im Restaurant ist ein Vogel.'], 'e'),
+    build('soweli mi li weka tan mi.', ['My cat ran away from me.', 'Meine Katze ist von mir weggelaufen.'], 'e'),
+    build('mi awen tan sina.', ['I stay because of you.', 'Ich bleibe deinetwegen.'], 'e'),
+    build('sona ma li suli tawa mi.', ['Geography is important to me.', 'Geographie ist mir wichtig.'], 'e'),
+    build('ma Sanpansiko li lon ma Mewika.', ['San Francisco is in the United States.', 'San Francisco ist in den USA.'], 'e'),
+    build('waso li awen e tomo ona.', ['The bird protects its nest.', 'Der Vogel beschützt sein Nest.'], 'tawa'),
+  ],
+]

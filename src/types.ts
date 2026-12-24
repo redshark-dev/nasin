@@ -1,0 +1,81 @@
+export type Language = 'en' | 'de'
+
+/** A plain string is in the learned language or reads the same everywhere. */
+export type Text = string | readonly [en: string, de: string]
+
+export type Option = Text | { sign: string }
+
+type Shared = {
+  title: Text
+  /** Show this step in one interface language only. */
+  only?: Language
+}
+
+export type Quiz = Shared & {
+  kind: 'quiz'
+  front: {
+    picture?: string
+    alt?: Text
+    signs?: string
+    word?: Text
+    /** The part of the word that stands out; the rest is dimmed. */
+    strong?: string
+    tiles?: string[]
+    many?: string
+    ear?: true
+    size?: number
+  }
+  say?: string
+  /** What the back plays, if it differs from the front. */
+  sayBack?: string
+  /** The recording would give the answer away. */
+  quiet?: true
+  ask: Text
+  wrong: Text
+  options: Option[]
+  right: number
+  back: { signs?: string; small?: string; big?: Text; strong?: string; tiles?: string[]; sub?: Text; extra?: Text; size?: number }
+}
+
+export type Sounds = Shared & {
+  kind: 'sounds'
+  hint: Text
+  notes?: Record<string, Text>
+  sounds: [letter: string, word: string][]
+}
+
+/** Four tiles. The prompt is a word, or its meaning when `goals` is set. */
+export type Match = Shared & { kind: 'match'; tiles: string[]; ask: string[]; signs?: true; goals?: Record<string, Text> }
+
+export type Build = Shared & { kind: 'build'; goal: Text; answer: string; also?: string[]; junk?: string[]; sub?: Text }
+
+/** One line of a story. The back shows what it means. */
+export type Read = Shared & { kind: 'read'; line: string; means: Text; picture?: string; alt?: Text }
+
+export type Message = { me?: true; line: string; means: Text }
+export type Chat = Shared & { kind: 'chat'; messages: Message[] }
+
+/** A place outside the app. */
+export type Place = Shared & { kind: 'place'; signs: string; name: Text; text: Text; url: string; link: Text }
+
+export type Step = Quiz | Sounds | Match | Build | Read | Chat | Place
+
+export type Part = {
+  id: string
+  lesson: number
+  part?: number
+  title: Text
+  picture: string
+  /** Signs shown at the end of the part. */
+  learned: string
+  can?: Text
+}
+
+export type Course = {
+  id: string
+  titles: Text[]
+  parts: Part[]
+  load: (id: string) => Promise<Step[]>
+  sign: (word: string) => string
+  sounds: Record<string, string>
+}

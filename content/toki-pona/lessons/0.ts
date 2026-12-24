@@ -1,0 +1,85 @@
+import type { Step } from '../../../src/types'
+
+const look = ['Not quite. Look at the picture.', 'Nicht ganz. Schau auf das Bild.'] as const
+
+const introduction: Step[] = [
+  {
+    kind: 'quiz',
+    title: 'moku',
+    front: { picture: 'moku', alt: ['A bowl of rice with egg and vegetables', 'Eine Schüssel Reis mit Ei und Gemüse'], word: 'moku' },
+    say: 'moku',
+    ask: ['What could it mean?', 'Was könnte das heißen?'],
+    wrong: look,
+    options: [['house', 'Haus'], ['food', 'Essen']],
+    right: 1,
+    back: { small: 'moku', big: ['food', 'Essen'], size: 68, sub: ['to eat, to drink', 'essen, trinken'] },
+  },
+  {
+    kind: 'quiz',
+    title: 'mi',
+    front: { picture: 'mi', alt: ['A person with a hand on their own chest', 'Eine Person mit der Hand auf der eigenen Brust'], word: 'mi' },
+    say: 'mi',
+    ask: ['And this one?', 'Und das?'],
+    wrong: ['Not quite. Look at the hand.', 'Nicht ganz. Schau auf die Hand.'],
+    options: [['I, me', 'ich'], ['you', 'du']],
+    right: 0,
+    back: { small: 'mi', big: ['I, me', 'ich'], size: 68, sub: ['also: we, us', 'auch: wir'] },
+  },
+  {
+    kind: 'quiz',
+    title: 'mi moku',
+    front: { picture: 'mi-moku', alt: ['The same person eating from the bowl', 'Dieselbe Person isst aus der Schüssel'], word: 'mi moku', size: 60 },
+    say: 'mi moku',
+    ask: ['You know both words.', 'Du kennst beide Wörter.'],
+    wrong: ['Not quite. Remember moku.', 'Nicht ganz. Denk an moku.'],
+    options: [['I sleep', 'Ich schlafe'], ['I eat', 'Ich esse']],
+    right: 1,
+    back: { small: 'mi moku', big: ['I eat', 'Ich esse'], size: 60, sub: ['Your first sentence', 'Dein erster Satz'] },
+  },
+  {
+    kind: 'quiz',
+    title: ['First sign', 'Erstes Zeichen'],
+    front: { signs: 'moku' },
+    say: 'moku',
+    quiet: true,
+    ask: ['A mouth and a hand. Which word?', 'Ein Mund und eine Hand. Welches Wort?'],
+    wrong: ['Not quite. Think of eating.', 'Nicht ganz. Denk ans Essen.'],
+    options: ['moku', 'mi'],
+    right: 0,
+    back: {
+      signs: 'moku',
+      big: 'moku',
+      size: 68,
+      sub: ['food, to eat, to drink', 'Essen, essen, trinken'],
+      extra: ['Every word has a sign', 'Jedes Wort hat ein Zeichen'],
+    },
+  },
+  {
+    kind: 'quiz',
+    title: 'toki pona',
+    front: { signs: 'toki pona', word: 'toki pona' },
+    say: 'toki pona',
+    ask: ['toki means language. And the smile?', 'toki heißt Sprache. Und das Lächeln?'],
+    wrong: ['Not quite. It is a friendly sign.', 'Nicht ganz. Das Zeichen ist freundlich.'],
+    options: [['good', 'gut'], ['sad', 'traurig']],
+    right: 0,
+    back: {
+      small: 'toki pona',
+      big: ['good language', 'gute Sprache'],
+      size: 52,
+      sub: ['Sonja Lang created it in 2001', 'Sonja Lang hat sie 2001 erfunden'],
+    },
+  },
+  {
+    kind: 'quiz',
+    title: ['How many words', 'Wie viele Wörter'],
+    front: { many: 'moku suno telo kasi pona jan lukin tomo kala olin toki waso' },
+    ask: ['How many words does Toki Pona have?', 'Wie viele Wörter hat Toki Pona?'],
+    wrong: ['Not quite. Far fewer.', 'Nicht ganz. Es sind viel weniger.'],
+    options: [['about 130', 'etwa 130'], ['about 5,000', 'etwa 5000']],
+    right: 0,
+    back: { big: '130', size: 96, sub: ['Few words, each with a broad meaning', 'Wenige Wörter, jedes mit weiter Bedeutung'] },
+  },
+]
+
+export default [introduction]

@@ -1,0 +1,95 @@
+import { use, useEffect } from 'react'
+import { preload } from 'react-dom'
+import { loadSound, spoken, stop } from './audio'
+import { course } from './course'
+import { Home } from './home'
+import { nextPart } from './progress'
+import { needs, StepView } from './steps'
+import { replaceRoute, update, useStore } from './store'
+import { useText } from './text'
+import type { Step } from './types'
+import { HomeButton, pictureUrl } from './ui'
+
+const loaded = new Map<string, Promise<Step[]>>()
+function load(id: string) {
+  const steps = loaded.get(id) ?? course.load(id)
+  loaded.set(id, steps)
+  return steps
+}
+
+/** Key 1 to 9 taps the answer with that number, Enter goes on. */
+function useKeys() {
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return
+      const onControl = document.activeElement?.matches('button, a')
+      const target = event.key === 'Enter' ? !onControl && '.go' : /^[1-9]$/.test(event.key) && `[data-key="${event.key}"]`
+      if (target) document.querySelector<HTMLElement>(target)?.click()
+    }
+    addEventListener('keydown', onKey)
+    return () => removeEventListener('keydown', onKey)
+  }, [])
+}
+
+function useSteps(id: string, at: number) {
+  const { language } = useText()
+  const steps = use(load(id)).filter((step) => !step.only || step.only === language)
+  const i = Math.min(at, steps.length - 1)
+  useKeys()
+  useEffect(() => {
+    for (const step of steps.slice(i, i + 2)) {
+      const { line, picture } = needs(step)
+      // A sound that fails here is fetched again on the tap, which also reports the error.
+      spoken(line).forEach((word) => loadSound(word).catch(() => {}))
+      const url = picture && pictureUrl(picture)
+      if (url) preload(url, { as: 'image' })
+    }
+    return stop
+  }, [id, i])
+  return { steps, i, step: steps[i]! }
+}
+
+export function Introduction({ at }: { at: number }) {
+  const { steps, i, step } = useSteps('0', at)
+  const next = () => {
+    if (i < steps.length - 1) return replaceRoute(`start/${i + 1}`)
+    update({ started: true })
+    replaceRoute('')
+  }
+  return (
+    <main className="screen introduction">
+      <StepView step={step} next={next} tall />
+    </main>
+  )
+}
+
+export function Lesson({ id, at }: { id: string; at: number }) {
+  return course.parts.some((part) => part.id === id) ? <Steps id={id} at={at} /> : <Home />
+}
+
+function Steps({ id, at }: { id: string; at: number }) {
+  const { stepOf } = useText()
+  const state = useStore()
+  const { steps, i, step } = useSteps(id, at)
+  useEffect(() => update({ at: { ...state.at, [course.id]: id } }), [id])
+  const next = () => {
+    if (i < steps.length - 1) return replaceRoute(`lesson/${id}/${i + 1}`)
+    const done = [...new Set([...(state.done[course.id] ?? []), id])]
+    const following = course.parts[course.parts.findIndex((part) => part.id === id) + 1] ?? course.parts[nextPart(course.parts, done)]
+    update({ done: { ...state.done, [course.id]: done }, at: { ...state.at, [course.id]: following?.id ?? id } })
+    replaceRoute(`done/${id}`)
+  }
+  return (
+    <main className="screen lesson">
+      <header>
+        <HomeButton />
+        <div className="dots" role="img" aria-label={stepOf(i + 1, steps.length)}>
+          {steps.map((_, j) => (
+            <span key={j} className={j === i ? 'now' : j < i ? 'past' : ''} />
+          ))}
+        </div>
+      </header>
+      <StepView step={step} next={next} />
+    </main>
+  )
+}

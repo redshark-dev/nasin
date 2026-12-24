@@ -1,0 +1,51 @@
+import { describe, expect, test } from 'vitest'
+import { nextPart, openParts, overview, parseState } from './progress'
+import type { Part } from './types'
+
+const part = (id: string, lesson: number): Part => ({ id, lesson, title: id, picture: '', learned: '' })
+const parts = [part('1', 1), part('2a', 2), part('2b', 2), part('3', 3)]
+const statuses = (done: string[], open = false) => overview(parts, done, open).map((tile) => `${tile.status} ${tile.part.id}`)
+
+describe('parseState', () => {
+  test('starts fresh without or with broken storage', () => {
+    const fresh = parseState(null)
+    expect(fresh).toMatchObject({ language: 'en', appearance: 'auto', open: false, started: false, done: {} })
+    for (const raw of ['', '{', 'null', '[]', '7']) expect(parseState(raw)).toEqual(fresh)
+  })
+
+  test('keeps what is valid and drops the rest', () => {
+    const raw = JSON.stringify({ language: 'de', appearance: 'pink', open: 1, started: true, done: { 'toki-pona': ['1', 2], x: 'y' }, at: { 'toki-pona': '2a', x: 3 } })
+    expect(parseState(raw)).toEqual({
+      language: 'de',
+      appearance: 'auto',
+      open: false,
+      started: true,
+      done: { 'toki-pona': ['1'], x: [] },
+      at: { 'toki-pona': '2a' },
+    })
+  })
+
+  test('survives a round trip', () => {
+    const state = parseState(JSON.stringify({ language: 'de', appearance: 'dark', open: true, started: true, done: { a: ['1'] }, at: { a: '1' } }))
+    expect(parseState(JSON.stringify(state))).toEqual(state)
+  })
+})
+
+test('parts open one after the other', () => {
+  expect(openParts(parts, [], false)).toBe(1)
+  expect(openParts(parts, ['1', '2a'], false)).toBe(3)
+  expect(openParts(parts, [], true)).toBe(4)
+  expect(openParts(parts, ['1', '2a', '2b', '3'], false)).toBe(4)
+})
+
+test('a part done out of order leaves the first gap as the next one', () => {
+  expect(nextPart(parts, ['1', '2b'])).toBe(1)
+  expect(openParts(parts, ['1', '2b'], false)).toBe(2)
+})
+
+test('the overview leads to the first part that is left in a lesson', () => {
+  expect(statuses([])).toEqual(['now 1', 'locked 2a', 'locked 3'])
+  expect(statuses(['1', '2a'])).toEqual(['done 1', 'now 2b', 'locked 3'])
+  expect(statuses(['1', '2a', '2b', '3'])).toEqual(['done 1', 'done 2a', 'done 3'])
+  expect(statuses(['3'], true)).toEqual(['now 1', 'open 2a', 'done 3'])
+})
