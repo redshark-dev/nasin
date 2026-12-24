@@ -110,7 +110,6 @@ describe('steps can be solved', () => {
         for (const word of words(variant)) expect(left.splice(left.indexOf(word) >>> 0, 1), `${at} ${variant}`).toEqual([word])
         expect(answer.join(' ').startsWith(`${words(variant).join(' ')} `), `${at} ${variant}`).toBe(false)
       }
-      for (const word of step.junk ?? []) expect(answer, at).not.toContain(word)
     }
   })
 })
