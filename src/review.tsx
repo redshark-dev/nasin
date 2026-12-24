@@ -13,9 +13,48 @@ import { Arrow, HomeButton, Picture, Signs, Speaker } from './ui'
 
 type Item = { entry: Word; reverse: boolean; missed: boolean }
 
+/** The end of a round of practice. */
+export function Finished({ which, learned, note }: { which: string; learned: string[]; note?: string }) {
+  const { t, ui } = useText()
+  const name = usePartName()
+  const next = course.parts[nextPart(course.parts, useStore().done[course.id] ?? [])]
+  const count = learned.length
+  return (
+    <main className="screen finished">
+      <header>
+        <HomeButton />
+      </header>
+      <div className="summary">
+        <span className="which">{which}</span>
+        <h1 className="big">{ui('done')}</h1>
+        <div className="learned" data-count={count > 8 ? 5 : count > 6 ? 4 : count > 4 ? 3 : 2}>
+          {learned.map((word) => (
+            <span key={word}>
+              <Signs line={word} size={count > 8 ? 42 : 48} />
+              <span lang="tok" style={word.length > 10 ? { fontSize: 11 } : undefined}>
+                {word}
+              </span>
+            </span>
+          ))}
+        </div>
+        {note && <span className="can">{note}</span>}
+      </div>
+      <a className="onward" href={next ? `#/lesson/${next.id}` : '#/'}>
+        {next && <Picture name={next.picture} alt="" width={88} />}
+        <span className="title">
+          <span>{next ? name(next) : ui('soon')}</span>
+          <strong>{next ? t(next.title) : ui('home')}</strong>
+        </span>
+        <span className="arrow">
+          <Arrow />
+        </span>
+      </a>
+    </main>
+  )
+}
+
 export function Review() {
   const { t, ui, listen, stepOf, howIn, wordCount, moreDue, backIn } = useText()
-  const name = usePartName()
   const state = useStore()
   const done = state.done[course.id] ?? []
   const deck = state.cards[course.id] ?? {}
@@ -41,42 +80,9 @@ export function Review() {
   if (!head) {
     const remaining = dueWords(course.words, done, deck, day).length
     const days = nextDueIn(course.words, done, deck, day)
-    const next = course.parts[nextPart(course.parts, done)]
     const count = round.length
-    const columns = count > 8 ? 5 : count > 6 ? 4 : count > 4 ? 3 : 2
     const note = remaining > 0 ? moreDue(remaining) : days === 1 ? ui('nextTomorrow') : days ? backIn(count, days) : ''
-    return (
-      <main className="screen finished">
-        <header>
-          <HomeButton />
-        </header>
-        <div className="summary">
-          <span className="which">{wordCount(count)}</span>
-          <h1 className="big">{ui('done')}</h1>
-          <div className="learned" data-count={columns}>
-            {round.map(({ entry }) => (
-              <span key={entry.word}>
-                <Signs line={entry.word} size={count > 8 ? 42 : 48} />
-                <span lang="tok" style={entry.word.length > 10 ? { fontSize: 11 } : undefined}>
-                  {entry.word}
-                </span>
-              </span>
-            ))}
-          </div>
-          {note && <span className="can">{note}</span>}
-        </div>
-        <a className="onward" href={next ? `#/lesson/${next.id}` : '#/'}>
-          {next && <Picture name={next.picture} alt="" width={88} />}
-          <span className="title">
-            <span>{next ? name(next) : ui('soon')}</span>
-            <strong>{next ? t(next.title) : ui('home')}</strong>
-          </span>
-          <span className="arrow">
-            <Arrow />
-          </span>
-        </a>
-      </main>
-    )
+    return <Finished which={wordCount(count)} learned={round.map(({ entry }) => entry.word)} note={note} />
   }
 
   const { entry, reverse, missed } = head
