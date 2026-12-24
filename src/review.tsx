@@ -9,7 +9,7 @@ import { backSize, frontSize } from './steps'
 import { update, useStore } from './store'
 import { useText } from './text'
 import type { Word } from './types'
-import { Arrow, HomeButton, Picture, Signs, Speaker } from './ui'
+import { Arrow, HomeButton, Picture, Signs, Speaker, WordSign } from './ui'
 
 type Item = { entry: Word; reverse: boolean; missed: boolean }
 
@@ -25,11 +25,11 @@ export function Finished({ which, learned, note, back }: { which: string; learne
       <div className="summary">
         <span className="which">{which}</span>
         <h1 className="big">{ui('done')}</h1>
-        <div className="learned" data-count={count > 8 ? 5 : count > 6 ? 4 : count > 4 ? 3 : 2}>
+        <div className={course.sign ? 'learned' : 'learned plain'} data-count={count > 8 ? 5 : count > 6 ? 4 : count > 4 ? 3 : 2}>
           {learned.map((word) => (
             <span key={word}>
               <Signs line={word} size={count > 8 ? 42 : 48} />
-              <span lang="tok" style={word.length > 10 ? { fontSize: 11 } : undefined}>
+              <span lang={course.lang} style={word.length > 10 ? { fontSize: 11 } : undefined}>
                 {word}
               </span>
             </span>
@@ -69,7 +69,7 @@ export function Review() {
   const head = queue[0]
   const nextWord = queue[1]?.entry.word
   useEffect(() => {
-    for (const word of [head?.entry.word, nextWord]) if (word) loadSound(word).catch(() => {})
+    for (const word of [head?.entry.word, nextWord]) if (word && word in course.sounds) loadSound(word).catch(() => {})
     return stop
   }, [head?.entry.word, nextWord])
 
@@ -114,10 +114,10 @@ export function Review() {
         <div className="under" />
         {turned ? (
           <button className="face back" aria-label={ui('flip')} onClick={() => setTurned(false)}>
-            <Signs line={entry.word} size={80} />
+            <WordSign entry={entry} size={80} />
             {reverse ? (
               <>
-                <span className="big" lang="tok" style={{ fontSize: Math.min(56, frontSize(entry.word.length)) }}>
+                <span className="big" lang={course.lang} style={{ fontSize: Math.min(56, frontSize(entry.word.length)) }}>
                   {entry.word}
                 </span>
                 <span className="big" style={{ fontSize: Math.min(28, backSize(meaning)) }}>
@@ -126,7 +126,7 @@ export function Review() {
               </>
             ) : (
               <>
-                <span className="small" lang="tok" style={{ fontSize: 26 }}>
+                <span className="small" lang={course.lang} style={{ fontSize: 26 }}>
                   {entry.word}
                 </span>
                 <span className="big" style={{ fontSize: backSize(meaning) }}>
@@ -145,14 +145,14 @@ export function Review() {
             ) : (
               <>
                 <Signs line={entry.word} size={180} label={ui('sign')} />
-                <span className="big" lang="tok" style={{ fontSize: frontSize(entry.word.length) }}>
+                <span className="big" lang={course.lang} style={{ fontSize: frontSize(entry.word.length) }}>
                   {entry.word}
                 </span>
               </>
             )}
           </button>
         )}
-        {(turned || !reverse) && (
+        {(turned || !reverse) && entry.word in course.sounds && (
           <button className="round play" aria-label={listen(entry.word)} onClick={() => play(entry.word)}>
             <Speaker />
           </button>

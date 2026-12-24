@@ -1,7 +1,7 @@
 import type { Build, Match, Message, Option, Place, Quiz, Read, Text } from '../../src/types'
 
 /** Puts the right answer first or second, always the same way for the same seed. */
-function mix(seed: string, right: Option, wrong: Option) {
+export function mix(seed: string, right: Option, wrong: Option) {
   const second = [...seed].reduce((sum, letter) => (sum * 31 + letter.codePointAt(0)!) >>> 0, 7) % 2
   return second ? { options: [wrong, right], right: 1 } : { options: [right, wrong], right: 0 }
 }

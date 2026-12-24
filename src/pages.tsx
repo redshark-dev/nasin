@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 import { play } from './audio'
 import { dueWords, learnedWords, nextDueIn, today } from './cards'
-import { course } from './course'
+import { course, courses } from './course'
 import { Home, usePartName } from './home'
-import { overview, type State } from './progress'
+import { nextPart, overview, type State } from './progress'
 import { update, useStore } from './store'
 import { sources, useText } from './text'
 import { words } from './order'
@@ -42,7 +42,7 @@ export function Welcome() {
         <a className="go" href="#/start">
           {ui('letsGo')}
         </a>
-        <a className="know" href="#/all" onClick={() => update({ started: true, open: true })}>
+        <a className="know" href="#/all" onClick={() => update({ started: true, open: [course.id] })}>
           {ui('know')}
         </a>
       </div>
@@ -73,7 +73,7 @@ export function Overview() {
     <Page name="overview" title={ui('all')}>
       <div className="wides">
         {learned.length > 0 && (
-          <a className="wide" href="#/practice">
+          <a className="wide" href={course.practice.length > 1 ? '#/practice' : '#/review'}>
             <Picture name="lipu" alt="" width={84} />
             <span className="title">
               <strong>{ui('practice')}</strong>
@@ -90,7 +90,7 @@ export function Overview() {
         </a>
       </div>
       <ul>
-        {overview(course.parts, finished, open).map(({ lesson, status, part }) => {
+        {overview(course.parts, finished, open.includes(course.id)).map(({ lesson, status, part }) => {
           const inside = (
             <>
               <span className="art">{status === 'locked' ? <Lock /> : <Picture name={part.picture} alt="" width={98} />}</span>
@@ -134,10 +134,19 @@ function Choice<T extends string>({ label, value, options, choose }: { label: st
 }
 
 export function Settings() {
-  const { ui } = useText()
+  const { t, ui, openWhy } = useText()
   const { language, appearance, open } = useStore()
+  const all = open.includes(course.id)
   return (
     <Page name="settings" title={ui('settings')}>
+      <section>
+        <h2>{ui('youLearn')}</h2>
+        <a className="row learning" href="#/courses">
+          <Picture name={course.picture} alt="" width={72} />
+          <strong>{t(course.name)}</strong>
+          <Right />
+        </a>
+      </section>
       <Choice label={ui('language')} value={language} options={[['en', 'English'], ['de', 'Deutsch']]} choose={(language) => update({ language })} />
       <Choice
         label={ui('appearance')}
@@ -147,10 +156,10 @@ export function Settings() {
       />
       <section>
         <h2>{ui('lessons')}</h2>
-        <button className="row" role="switch" aria-checked={open} onClick={() => update({ open: !open })}>
+        <button className="row" role="switch" aria-checked={all} onClick={() => update({ open: all ? open.filter((id) => id !== course.id) : [...open, course.id] })}>
           <span>
             <strong>{ui('openAll')}</strong>
-            <span>{ui('openWhy')}</span>
+            <span>{openWhy(t(course.name))}</span>
           </span>
           <span className="switch" />
         </button>
@@ -162,6 +171,45 @@ export function Settings() {
         </span>
         <Right />
       </a>
+    </Page>
+  )
+}
+
+/** Loading again gives every part of the app the new course, and it is as quick as a start. */
+function learn(id: string) {
+  update({ course: id })
+  location.replace('#/')
+  if (id !== course.id) location.reload()
+}
+
+export function Courses() {
+  const { t, ui } = useText()
+  const name = usePartName()
+  const { done } = useStore()
+  return (
+    <Page
+      name="courses"
+      title={ui('whichCourse')}
+      back={
+        <Round to="settings" label={ui('toSettings')}>
+          <Left />
+        </Round>
+      }
+    >
+      <div className="choices">
+        {courses.map(({ id, name: called, picture, parts }) => {
+          const next = parts[nextPart(parts, done[id] ?? [])]
+          return (
+            <button key={id} aria-pressed={id === course.id} onClick={() => learn(id)}>
+              <Picture name={picture} alt="" width={104} />
+              <span className="title">
+                <strong>{t(called)}</strong>
+                <span>{next ? name(next) : ui('done')}</span>
+              </span>
+            </button>
+          )
+        })}
+      </div>
     </Page>
   )
 }
@@ -223,11 +271,11 @@ export function Done({ id }: { id: string }) {
         <span className="which">{name(part)}</span>
         <h1 className="big">{ui('done')}</h1>
         {learned.length ? (
-          <div className="learned" data-count={learned.length > 6 ? 4 : learned.length > 4 ? 3 : 2}>
+          <div className={course.sign ? 'learned' : 'learned plain'} data-count={learned.length > 6 ? 4 : learned.length > 4 ? 3 : 2}>
             {learned.map((word) => (
               <span key={word}>
                 <Signs line={word} size={48} />
-                <span lang="tok">{word}</span>
+                <span lang={course.lang}>{word}</span>
               </span>
             ))}
           </div>
