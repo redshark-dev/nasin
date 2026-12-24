@@ -4,8 +4,10 @@ import type { Language, Part } from './types'
 export type State = {
   language: Language
   appearance: 'auto' | 'light' | 'dark'
-  /** Every lesson is open, whatever is done. */
-  open: boolean
+  /** The language being learned. */
+  course: string
+  /** Courses whose lessons are all open, whatever is done. */
+  open: string[]
   /** The first start is over. */
   started: boolean
   done: Record<string, string[]>
@@ -15,7 +17,7 @@ export type State = {
   cards: Record<string, Deck>
 }
 
-const fresh: State = { language: 'en', appearance: 'auto', open: false, started: false, done: {}, at: {}, cards: {} }
+const fresh: State = { language: 'en', appearance: 'auto', course: 'toki-pona', open: [], started: false, done: {}, at: {}, cards: {} }
 
 const isRecord = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x)
 
@@ -27,11 +29,13 @@ export function parseState(raw: string | null): State {
     return fresh
   }
   if (!isRecord(saved)) return fresh
-  const { language, appearance, open, started, done, at, cards } = saved
+  const { language, appearance, course, open, started, done, at, cards } = saved
   return {
     language: language === 'de' ? 'de' : 'en',
     appearance: appearance === 'light' || appearance === 'dark' ? appearance : 'auto',
-    open: open === true,
+    course: typeof course === 'string' ? course : 'toki-pona',
+    // Version 0.1.0 had one course and saved true or false.
+    open: open === true ? ['toki-pona'] : Array.isArray(open) ? open.filter((id) => typeof id === 'string') : [],
     started: started === true,
     done: isRecord(done)
       ? Object.fromEntries(Object.entries(done).map(([course, ids]) => [course, Array.isArray(ids) ? ids.filter((id) => typeof id === 'string') : []]))

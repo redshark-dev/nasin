@@ -1,5 +1,6 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
-import { play } from './audio'
+import { play, spoken } from './audio'
+import { course } from './course'
 import { matches, shuffle, words } from './order'
 import { useText } from './text'
 import type { Build, Chat, Match, Option, Place, Quiz, Read, Sounds, Step } from './types'
@@ -40,6 +41,7 @@ export function Go({ next }: { next: () => void }) {
 
 function Play({ line }: { line: string }) {
   const { listen } = useText()
+  if (!spoken(line).length) return null
   return (
     <button className="round play" aria-label={listen(line)} onClick={() => play(line)}>
       <Speaker />
@@ -60,20 +62,21 @@ function Strong({ text, part }: { text: string; part?: string }) {
 }
 
 const Tiles = ({ tiles }: { tiles: string[] }) => (
-  <span className="tiles" lang="tok">
+  <span className="tiles" lang={course.lang}>
     {tiles.map((tile) => (
       <span key={tile}>{tile}</span>
     ))}
   </span>
 )
 
-function Back({ signs, small, big, strong, tiles, sub, extra, size, flip }: Quiz['back'] & { flip: () => void }) {
+function Back({ picture, signs, small, big, strong, tiles, sub, extra, size, flip }: Quiz['back'] & { flip: () => void }) {
   const { t, ui } = useText()
   return (
     <button className={`face back${signs && signCount(signs) > 2 ? ' low' : ''}`} aria-label={ui('flip')} onClick={flip}>
+      {picture && <Picture name={picture} alt="" width={150} />}
       {signs && <Signs line={signs} size={backSigns(signCount(signs))} />}
       {small && (
-        <span className="small" lang="tok" style={{ fontSize: small.length > 32 ? 19 : small.length > 16 ? 22 : 26 }}>
+        <span className="small" lang={course.lang} style={{ fontSize: small.length > 32 ? 19 : small.length > 16 ? 22 : 26 }}>
           {small}
         </span>
       )}
@@ -163,7 +166,7 @@ function SoundsStep({ step, next }: Props<Sounds>) {
       hint={t(note ?? step.hint)}
       card={
         <>
-          <div className="face front letter" lang="tok">
+          <div className="face front letter" lang={course.lang}>
             <span className="big">{letter}</span>
             <span className="example">
               <Strong text={word} part={letter} />
@@ -179,7 +182,7 @@ function SoundsStep({ step, next }: Props<Sounds>) {
         {step.sounds.map(([one, example], i) => (
           <button
             key={one}
-            lang="tok"
+            lang={course.lang}
             data-key={i + 1}
             aria-pressed={i === at}
             onClick={() => {
@@ -219,8 +222,8 @@ function MatchStep({ step, next }: Props<Match>) {
           <div className="grid">
             {tiles.map((tile, i) => (
               <button key={tile} data-key={i + 1} aria-label={goals ? tile : `${ui(signs ? 'signTile' : 'picture')} ${i + 1}`} onClick={() => tap(tile)}>
-                {signs ? <Signs line={tile} size={goals ? 64 : 84} /> : <Picture name={tile} alt="" width={116} />}
-                {goals && <span lang="tok">{tile}</span>}
+                {signs ? <Signs line={tile} size={goals ? 64 : 84} /> : !goals && <Picture name={tile} alt="" width={116} />}
+                {goals && <span lang={course.lang}>{tile}</span>}
               </button>
             ))}
           </div>
@@ -232,7 +235,7 @@ function MatchStep({ step, next }: Props<Match>) {
       ) : goals ? (
         <div className="option prompt">{t(goals[word]!)}</div>
       ) : (
-        <button className="option prompt" lang="tok" onClick={() => play(word)}>
+        <button className="option prompt" lang={course.lang} onClick={() => play(word)}>
           <Speaker size={26} />
           <span>{word}</span>
         </button>
@@ -266,7 +269,7 @@ function BuildStep({ step, next }: Props<Build>) {
             </span>
             <div className="line">
               {placed.map((i) => (
-                <button key={i} lang="tok" onClick={() => place(placed.filter((one) => one !== i))}>
+                <button key={i} lang={course.lang} onClick={() => place(placed.filter((one) => one !== i))}>
                   {chips[i]}
                 </button>
               ))}
@@ -282,7 +285,7 @@ function BuildStep({ step, next }: Props<Build>) {
           {chips.map((chip, i) => (
             <button
               key={i}
-              lang="tok"
+              lang={course.lang}
               aria-disabled={placed.includes(i)}
               onClick={() => {
                 if (placed.includes(i)) return
@@ -314,7 +317,7 @@ function ReadStep({ step, next }: Props<Read>) {
             <div className={`face front reading${step.picture ? ' pictured' : ''}`}>
               {step.picture && <Picture name={step.picture} alt={step.alt ? t(step.alt) : ''} width={172} />}
               <Signs line={step.line} size={step.picture ? (n > 6 ? 34 : 42) : frontSigns(n)} />
-              <span className="big" lang="tok" style={{ fontSize: step.picture ? Math.min(frontSize(step.line.length), 30) : frontSize(step.line.length) }}>
+              <span className="big" lang={course.lang} style={{ fontSize: step.picture ? Math.min(frontSize(step.line.length), 30) : frontSize(step.line.length) }}>
                 {step.line}
               </span>
             </div>
@@ -352,7 +355,7 @@ function ChatStep({ step, next }: Props<Chat>) {
               }}
             >
               <Signs line={message.line} size={28} />
-              <span lang="tok">{message.line}</span>
+              <span lang={course.lang}>{message.line}</span>
               {open.includes(i) && <span className="meaning">{t(message.means)}</span>}
             </button>
           </li>
@@ -414,7 +417,7 @@ export function StepView({ step, ...rest }: Props<Step>) {
 export function needs(step: Step): { line: string; picture?: string } {
   switch (step.kind) {
     case 'quiz':
-      return { line: `${step.say ?? ''} ${step.sayBack ?? ''}`, picture: step.front.picture }
+      return { line: `${step.say ?? ''} ${step.sayBack ?? ''}`, picture: step.front.picture ?? step.back.picture }
     case 'sounds':
       return { line: step.sounds.map(([, word]) => word).join(' ') }
     case 'match':

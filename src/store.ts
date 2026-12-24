@@ -17,6 +17,9 @@ const read = () => {
 }
 let state = parseState(read())
 
+/** The course that was chosen when the app started. */
+export const firstCourse = state.course
+
 export function update(change: Partial<State>) {
   state = { ...state, ...change }
   try {

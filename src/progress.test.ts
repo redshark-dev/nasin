@@ -9,7 +9,7 @@ const statuses = (done: string[], open = false) => overview(parts, done, open).m
 describe('parseState', () => {
   test('starts fresh without or with broken storage', () => {
     const fresh = parseState(null)
-    expect(fresh).toMatchObject({ language: 'en', appearance: 'auto', open: false, started: false, done: {} })
+    expect(fresh).toMatchObject({ language: 'en', appearance: 'auto', course: 'toki-pona', open: [], started: false, done: {} })
     for (const raw of ['', '{', 'null', '[]', '7']) expect(parseState(raw)).toEqual(fresh)
   })
 
@@ -34,7 +34,8 @@ describe('parseState', () => {
     expect(parseState(raw)).toEqual({
       language: 'de',
       appearance: 'auto',
-      open: false,
+      course: 'toki-pona',
+      open: [],
       started: true,
       done: { 'toki-pona': ['1'], x: [] },
       at: { 'toki-pona': '2a' },
@@ -43,9 +44,15 @@ describe('parseState', () => {
   })
 
   test('survives a round trip', () => {
-    const state = parseState(JSON.stringify({ language: 'de', appearance: 'dark', open: true, started: true, done: { a: ['1'] }, at: { a: '1' }, cards: { a: { mi: { level: 1, due: 20812 } } } }))
+    const state = parseState(JSON.stringify({ language: 'de', appearance: 'dark', course: 'a', open: ['a'], started: true, done: { a: ['1'] }, at: { a: '1' }, cards: { a: { mi: { level: 1, due: 20812 } } } }))
     expect(parseState(JSON.stringify(state))).toEqual(state)
   })
+})
+
+test('progress saved by version 0.1.0 survives and stays with Toki Pona', () => {
+  const saved = { language: 'de', appearance: 'dark', open: true, started: true, done: { 'toki-pona': ['1', '2a'] }, at: { 'toki-pona': '2b' }, cards: { 'toki-pona': { moku: { level: 3, due: 20826 } } } }
+  expect(parseState(JSON.stringify(saved))).toEqual({ ...saved, course: 'toki-pona', open: ['toki-pona'] })
+  expect(parseState(JSON.stringify({ ...saved, open: false })).open).toEqual([])
 })
 
 test('parts open one after the other', () => {

@@ -34,7 +34,7 @@ export type Quiz = Shared & {
   wrong: Text
   options: Option[]
   right: number
-  back: { signs?: string; small?: string; big?: Text; strong?: string; tiles?: string[]; sub?: Text; extra?: Text; size?: number }
+  back: { picture?: string; signs?: string; small?: string; big?: Text; strong?: string; tiles?: string[]; sub?: Text; extra?: Text; size?: number }
 }
 
 export type Sounds = Shared & {
@@ -77,6 +77,7 @@ export type Word = {
   part: string
   meaning: Text
   detail?: Text
+  picture?: string
 }
 
 export type Exercise = 'review' | 'listen'
@@ -84,6 +85,9 @@ export type Exercise = 'review' | 'listen'
 export type Course = {
   id: string
   name: Text
+  /** Language tag of the learned language. */
+  lang: string
+  picture: string
   titles: Text[]
   parts: Part[]
   words: Word[]
@@ -92,6 +96,8 @@ export type Course = {
   load: (id: string) => Promise<Step[]>
   /** More translations of the words that only the search of the dictionary knows. */
   loadFind: () => Promise<Record<string, Text>>
-  sign: (word: string) => string
+  /** Missing if the language has no signs that the course teaches. */
+  sign?: (word: string) => string
+  /** Words without a recording get no play button. */
   sounds: Record<string, string>
 }
