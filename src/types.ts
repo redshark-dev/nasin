@@ -77,6 +77,8 @@ export type Word = {
   part: string
   meaning: Text
   detail?: Text
+  /** Only the search of the dictionary knows these. */
+  find?: Text
 }
 
 export type Course = {

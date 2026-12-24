@@ -140,7 +140,7 @@ describe('vocabulary', () => {
       expect(entry.word in signs && entry.word in sounds, entry.word).toBe(true)
       expect(partIds.has(entry.part), `${entry.word} -> ${entry.part}`).toBe(true)
       expect(Array.isArray(entry.meaning) && entry.meaning[0] && entry.meaning[1], entry.word).toBeTruthy()
-      if (entry.detail) expect(Array.isArray(entry.detail) && entry.detail[0] && entry.detail[1], entry.word).toBeTruthy()
+      for (const text of [entry.detail, entry.find]) if (text) expect(Array.isArray(text) && text[0] && text[1], entry.word).toBeTruthy()
     }
   })
 
