@@ -129,3 +129,24 @@ test('words are introduced before they are needed', () => {
   }
   expect(early).toEqual([])
 })
+
+describe('vocabulary', () => {
+  test('every word is unique, has a sign, a recording, valid part and both languages', () => {
+    const partIds = new Set(parts.map((part) => part.id))
+    const seen = new Set<string>()
+    for (const entry of tokiPona.words) {
+      expect(seen.has(entry.word), entry.word).toBe(false)
+      seen.add(entry.word)
+      expect(entry.word in signs && entry.word in sounds, entry.word).toBe(true)
+      expect(partIds.has(entry.part), `${entry.word} -> ${entry.part}`).toBe(true)
+      expect(Array.isArray(entry.meaning) && entry.meaning[0] && entry.meaning[1], entry.word).toBeTruthy()
+      if (entry.detail) expect(Array.isArray(entry.detail) && entry.detail[0] && entry.detail[1], entry.word).toBeTruthy()
+    }
+  })
+
+  test('every word listed in part.learned is in the vocabulary', () => {
+    const known = new Set(tokiPona.words.map((entry) => entry.word))
+    const missing = parts.flatMap((part) => words(part.learned).filter((word) => !known.has(word)).map((word) => `${part.id} ${word}`))
+    expect(missing).toEqual([])
+  })
+})

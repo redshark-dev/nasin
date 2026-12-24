@@ -3,6 +3,7 @@ import { onSilence } from './audio'
 import { Home } from './home'
 import { Introduction, Lesson } from './lesson'
 import { About, Done, Overview, Settings, Welcome } from './pages'
+import { Review } from './review'
 import { useRoute, useStore } from './store'
 import { LanguageContext, useText } from './text'
 
@@ -46,6 +47,7 @@ function Screen() {
   if (page === 'start') return <Introduction at={Number(id) || 0} />
   if (!started) return <Welcome />
   if (page === 'lesson') return <Lesson id={id} at={Number(step) || 0} />
+  if (page === 'review') return <Review />
   if (page === 'done') return <Done id={id} />
   if (page === 'all') return <Overview />
   if (page === 'settings') return <Settings />

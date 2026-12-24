@@ -725,6 +725,26 @@ header h1 {
   line-height: 1.2;
   font-weight: 600;
 }
+.wide {
+  width: 326px;
+  margin: 16px 0 0;
+  box-sizing: border-box;
+  height: 104px;
+  padding: 0 18px 0 12px;
+  border-radius: 28px;
+  background: var(--card);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  flex: none;
+}
+.wide .title span {
+  white-space: normal;
+}
+.overview .wide + ul {
+  margin-top: 14px;
+}
 .overview ul {
   width: 326px;
   margin: 16px 0 max(32px, env(safe-area-inset-bottom));
@@ -976,6 +996,13 @@ a.row {
 .learned[data-count='4'] {
   grid-template-columns: repeat(4, 62px);
   gap: 26px 16px;
+}
+.learned[data-count='5'] {
+  grid-template-columns: repeat(5, 56px);
+  gap: 20px 10px;
+}
+.learned[data-count='5'] > span > :last-child {
+  font-size: 15px;
 }
 .learned > span {
   height: 80px;
@@ -1349,6 +1376,23 @@ a.row {
   .about {
     padding-bottom: 0;
   }
+  .wide {
+    width: 100%;
+    max-width: 1120px;
+    height: 112px;
+    margin-top: 12px;
+    padding: 0 24px 0 18px;
+    gap: 16px;
+  }
+  .wide .title strong {
+    font-size: 24px;
+  }
+  .wide .title span {
+    font-size: 17px;
+  }
+  .overview .wide + ul {
+    margin-top: 16px;
+  }
   .overview ul {
     width: 100%;
     max-width: 1120px;
@@ -1452,16 +1496,16 @@ a.row {
     height: 281px;
     margin-block: auto;
   }
-  .title {
+  .onward .title {
     flex: none;
     width: 100%;
     box-sizing: border-box;
     padding-right: 76px;
   }
-  .title span {
+  .onward .title span {
     font-size: 18px;
   }
-  .title strong {
+  .onward .title strong {
     font-size: 36px;
     line-height: 1.1;
     letter-spacing: -0.03em;

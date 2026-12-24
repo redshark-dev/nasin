@@ -7,8 +7,8 @@ import { Out, Picture, signCount, Signs, Speaker, tag } from './ui'
 
 type Props<S> = { step: S; next: () => void; tall?: boolean }
 
-const frontSize = (n: number) => (n <= 8 ? 60 : n <= 10 ? 52 : n <= 12 ? 42 : n <= 15 ? 36 : n <= 20 ? 30 : n <= 28 ? 28 : 25)
-const backSize = (text: string) => {
+export const frontSize = (n: number) => (n <= 8 ? 60 : n <= 10 ? 52 : n <= 12 ? 42 : n <= 15 ? 36 : n <= 20 ? 30 : n <= 28 ? 28 : 25)
+export const backSize = (text: string) => {
   const longest = Math.max(...text.split(' ').map((word) => word.length))
   return text.length <= 13 ? (longest > 9 ? 46 : 56) : text.length <= 28 ? 36 : text.length <= 50 ? 28 : 23
 }
