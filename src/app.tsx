@@ -68,6 +68,9 @@ export function App() {
     // The bar of the phone follows a chosen appearance, too. Without a choice each tag keeps its own color.
     for (const tag of document.querySelectorAll<HTMLMetaElement>('meta[name=theme-color]'))
       tag.content = (appearance === 'auto' ? tag.media.includes('dark') : appearance === 'dark') ? '#101011' : '#fcf9f2'
+    // The phone apps are told directly.
+    const { Capacitor } = window as { Capacitor?: { nativePromise(plugin: string, method: string, options: object): Promise<void> } }
+    void Capacitor?.nativePromise('SystemBars', 'setStyle', { style: { auto: 'DEFAULT', light: 'LIGHT', dark: 'DARK' }[appearance] })
   }, [appearance])
   return (
     <LanguageContext value={language}>

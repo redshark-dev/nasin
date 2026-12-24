@@ -11,7 +11,8 @@ execFileSync('npx', ['cap', 'add', platform], { stdio: 'inherit' })
 if (platform === 'android') {
   const res = 'android/app/src/main/res'
   cpSync('src-tauri/icons/android', res, { recursive: true })
-  cpSync('native/android', res, { recursive: true })
+  cpSync('native/android/res', res, { recursive: true })
+  cpSync('native/android/MainActivity.java', 'android/app/src/main/java/online/redshark/nasin/MainActivity.java')
   const [major, minor, patch] = version.split('.').map(Number)
   const file = 'android/app/build.gradle'
   const gradle = readFileSync(file, 'utf8')
