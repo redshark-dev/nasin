@@ -5,6 +5,9 @@ export type Text = string | readonly [en: string, de: string]
 
 export type Option = Text | { sign: string }
 
+/** Some words have two signs in use. Without a form, a card shows the one the learner chose. */
+export type Form = 'first' | 'second' | 'both'
+
 type Shared = {
   title: Text
   /** Show this step in one interface language only. */
@@ -17,6 +20,7 @@ export type Quiz = Shared & {
     picture?: string
     alt?: Text
     signs?: string
+    form?: Form
     word?: Text
     /** The part of the word that stands out; the rest is dimmed. */
     strong?: string
@@ -34,7 +38,7 @@ export type Quiz = Shared & {
   wrong: Text
   options: Option[]
   right: number
-  back: { signs?: string; small?: string; big?: Text; strong?: string; tiles?: string[]; sub?: Text; extra?: Text; size?: number }
+  back: { signs?: string; form?: Form; small?: string; big?: Text; strong?: string; tiles?: string[]; sub?: Text; extra?: Text; size?: number }
 }
 
 export type Sounds = Shared & {
@@ -101,7 +105,9 @@ export type Course = {
   load: (id: string) => Promise<Step[]>
   /** More translations of the words that only the search of the dictionary knows. */
   loadFind: () => Promise<Record<string, Text>>
-  /** `letters` are the words that spell a name; without them the course chooses. */
-  sign: (word: string, letters?: string[]) => string
+  /** `letters` are the words that spell a name; without them the course chooses. `second` picks the other sign of a word that has two. */
+  sign: (word: string, letters?: string[], second?: boolean) => string
+  /** Words with a second sign. The learner can choose one from this part on. */
+  forms: { part: string; words: string[] }
   sounds: Record<string, string>
 }
