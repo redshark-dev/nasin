@@ -1,12 +1,13 @@
 import type { Course, Part, Step, Text } from '../../src/types'
+import { several, themes } from './themes'
 import { vocabulary } from './words'
 
 const SIGNS: Text = ['You know these signs now', 'Diese Gebärden kennst du jetzt']
 
 const part = (id: string, title: Text, picture: string, learned?: string, can = SIGNS): Part => ({
   id,
-  lesson: Number(id[0]),
-  part: id[1] ? id.charCodeAt(1) - 96 : undefined,
+  lesson: parseInt(id),
+  part: /\d$/.test(id) ? undefined : id.charCodeAt(id.length - 1) - 96,
   title,
   picture,
   learned: learned ?? vocabulary.filter((entry) => entry.part === id).map((entry) => entry.word).join(' '),
@@ -26,6 +27,14 @@ export const lukaPona: Course = {
     ['First signs', 'Erste Gebärden'],
     ['First sentences', 'Erste Sätze'],
     ['The alphabet', 'Das Alphabet'],
+    ['Animals and nature', 'Tiere und Natur'],
+    ['Head and body', 'Kopf und Körper'],
+    ['People', 'Leute'],
+    ['What people do', 'Was Leute tun'],
+    ['What things are like', 'Wie etwas ist'],
+    ['Things', 'Dinge'],
+    ['Where and when', 'Wo und wann'],
+    ['Numbers and little words', 'Zahlen und kleine Wörter'],
   ],
   parts: [
     part('1a', ['You and I', 'Ich und du'], 'luka-pona'),
@@ -35,12 +44,14 @@ export const lukaPona: Course = {
     part('3a', ['A E I O U', 'A E I O U'], 'sitelen'),
     part('3b', ['J K L M N', 'J K L M N'], 'nimi'),
     part('3c', ['P S T W', 'P S T W'], 'lipu-nimi'),
+    ...themes.map(([id, title, picture]) => part(id, title, picture)),
   ],
   words: vocabulary,
   practice: [{ exercise: 'review', sign: '' }],
   names: [],
   loadFind: async () => ({}),
   async load(id) {
+    if (themes.some(([theme]) => theme === id)) return (await import('./make')).drill(vocabulary.filter((entry) => entry.part === id), several)
     const { default: steps } = await lessons[`./lessons/${id[0]}.ts`]!()
     return steps[id[1] ? id.charCodeAt(1) - 97 : 0]!
   },

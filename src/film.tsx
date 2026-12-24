@@ -18,6 +18,17 @@ export function loadFilm(name: string) {
   return film
 }
 
+/** The first download leaves the videos out. Whoever learns the language gets all of them, so that they work offline. Installed apps carry them. */
+export async function keepFilms() {
+  if (!course.films || !navigator.serviceWorker?.controller) return
+  const cache = await caches.open('signs')
+  const wanted = [...Object.values(course.films), ...Object.values(course.stills ?? {})].map((path) => new URL(path, location.href).href)
+  const there = new Set((await cache.keys()).map(({ url }) => url))
+  await Promise.all([...there].filter((url) => !wanted.includes(url)).map((url) => cache.delete(url)))
+  // One after the other, so that the video on the screen does not have to wait.
+  for (const url of wanted) if (!there.has(url)) await cache.add(url)
+}
+
 function useFilm(name: string) {
   const [src, setSrc] = useState<string>()
   const [failed, fail] = useState(false)

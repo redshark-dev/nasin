@@ -10,7 +10,11 @@ export default defineConfig(({ mode }) => ({
       disable: mode === 'app',
       // The app itself decides when a new version takes over, see src/update.ts.
       registerType: 'prompt',
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2,mp3,mp4,jpg}'] },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2,mp3}'],
+        // Only people who learn a signed language download its videos, see src/film.tsx.
+        runtimeCaching: [{ urlPattern: /\/assets\/.+\.(mp4|jpg)$/, handler: 'CacheFirst', options: { cacheName: 'signs' } }],
+      },
       manifest: {
         name: 'Nasin',
         short_name: 'Nasin',
