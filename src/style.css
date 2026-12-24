@@ -367,6 +367,10 @@ header {
   font-size: 22px;
   font-weight: 600;
 }
+.line .off {
+  background: var(--under);
+  color: var(--muted);
+}
 .place .out {
   height: 52px;
   padding: 0 20px;
@@ -910,6 +914,9 @@ header h1 {
   font-size: 17px;
   line-height: 1.35;
   white-space: normal;
+}
+.practice .list ul {
+  padding-top: 18px;
 }
 .practice .list a {
   min-height: 88px;

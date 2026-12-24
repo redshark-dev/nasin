@@ -1,7 +1,7 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { play, spoken } from './audio'
 import { course } from './course'
-import { matches, shuffle, words } from './order'
+import { matches, rightSoFar, shuffle, words } from './order'
 import { useText } from './text'
 import type { Build, Chat, Match, Option, Place, Quiz, Read, Sounds, Step } from './types'
 import { Out, Picture, signCount, Signs, Speaker, tag } from './ui'
@@ -245,17 +245,18 @@ function MatchStep({ step, next }: Props<Match>) {
 }
 
 function BuildStep({ step, next }: Props<Build>) {
-  const { t, ui } = useText()
+  const { t, ui, rightUpTo } = useText()
   const [chips] = useState(() => shuffle(step.answer, step.junk))
   const [placed, place] = useState<number[]>([])
   const line = placed.map((i) => chips[i]!)
   const solved = matches(line, step.answer, step.also)
   const full = line.length >= words(step.answer).length
+  const right = full && !solved ? rightSoFar(line, step.answer, step.also) : line.length
   const goal = t(step.goal)
   const tight = chips.length > 9 ? 'tiny' : chips.length > 6 ? 'tight' : ''
   return (
     <Frame
-      hint={ui(solved ? 'yes' : full ? 'back' : 'order')}
+      hint={solved ? ui('yes') : !full ? ui('order') : right ? rightUpTo(line[right - 1]!) : ui('back')}
       card={
         solved ? (
           <>
@@ -268,8 +269,8 @@ function BuildStep({ step, next }: Props<Build>) {
               {goal}
             </span>
             <div className="line">
-              {placed.map((i) => (
-                <button key={i} lang={course.lang} onClick={() => place(placed.filter((one) => one !== i))}>
+              {placed.map((i, at) => (
+                <button key={i} lang={course.lang} className={at < right ? undefined : 'off'} onClick={() => place(placed.filter((_, j) => (at < right ? j !== at : j < at)))}>
                   {chips[i]}
                 </button>
               ))}

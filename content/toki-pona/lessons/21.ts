@@ -1,4 +1,4 @@
-import { build, meanings, phrase, word } from '../make'
+import { build, meanings, orders, phrase, word } from '../make'
 
 export default [
   [
@@ -24,5 +24,5 @@ export default [
     build('o seli e ko pan.', ['Bake the dough.', 'Backe den Teig.'], 'sewi'),
     build('mi weka e kili tan ma.', ['I dug up the vegetable.', 'Ich habe das Gemüse ausgegraben.'], 'o'),
   ],
-  [build('kasi li wile e telo, e suno, e ma.', ['Plants need water, sunlight, and land.', 'Pflanzen brauchen Wasser, Sonnenlicht und Land.'], 'soko'), build('jan li toki, li musi, li kalama, li lape.', ['People talk, have fun, sing, and sleep.', 'Menschen reden, haben Spaß, singen und schlafen.'], 'e'), build('kala li ken ala ken moku e pan?', ['Can fish eat bread?', 'Können Fische Brot fressen?'], 'seme'), build('pan sina o jo ala jo e kili suwi?', ['Should your pizza include sweet fruit?', 'Soll deine Pizza süßes Obst enthalten?'], 'li'), build('o moku ala e kili jaki e soko nasa.', ['Do not eat rotten fruit and strange mushrooms.', 'Iss kein verfaultes Obst und keine seltsamen Pilze.'], 'pan'), build('akesi li ken lon telo li ken lon ma.', ['Frogs can be in water and on land.', 'Frösche können im Wasser und an Land sein.'], 'sewi', ['akesi li ken lon telo lon ma.'])],
+  [build('kasi li wile e telo, e suno, e ma.', ['Plants need water, sunlight, and land.', 'Pflanzen brauchen Wasser, Sonnenlicht und Land.'], 'soko', orders(['e telo', 'e suno', 'e ma']).map((list) => `kasi li wile ${list}`)), build('jan li toki, li musi, li kalama, li lape.', ['People talk, have fun, sing, and sleep.', 'Menschen reden, haben Spaß, singen und schlafen.'], 'e', orders(['li toki', 'li musi', 'li kalama', 'li lape']).map((list) => `jan ${list}`)), build('kala li ken ala ken moku e pan?', ['Can fish eat bread?', 'Können Fische Brot fressen?'], 'seme'), build('pan sina o jo ala jo e kili suwi?', ['Should your pizza include sweet fruit?', 'Soll deine Pizza süßes Obst enthalten?'], 'li'), build('o moku ala e kili jaki e soko nasa.', ['Do not eat rotten fruit and strange mushrooms.', 'Iss kein verfaultes Obst und keine seltsamen Pilze.'], 'pan', ['o moku ala e soko nasa e kili jaki.']), build('akesi li ken lon telo li ken lon ma.', ['Frogs can be in water and on land.', 'Frösche können im Wasser und an Land sein.'], 'sewi', ['akesi li ken lon telo lon ma.', 'akesi li ken lon ma lon telo.', 'akesi li ken lon ma li ken lon telo.'])],
 ]

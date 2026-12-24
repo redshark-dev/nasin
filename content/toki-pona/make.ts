@@ -56,6 +56,10 @@ export const build = (answer: string, goal: Text, junk = '', also?: string[], su
   sub,
 })
 
+/** Every order of the members of a list, for sentences that mean the same in any of them. */
+export const orders = (items: string[], between = ' '): string[] =>
+  items.length < 2 ? items : items.flatMap((item, i) => orders(items.toSpliced(i, 1), between).map((rest) => item + between + rest))
+
 /** Four words, asked by meaning. */
 export const meanings = (goals: Record<string, Text>, tiles = Object.keys(goals)): Match => ({
   kind: 'match',

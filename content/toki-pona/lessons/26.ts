@@ -1,5 +1,5 @@
 import type { Quiz } from '../../../src/types'
-import { build, meanings, phrase, word } from '../make'
+import { build, meanings, orders, phrase, word } from '../make'
 
 const neutral: Quiz = {
   kind: 'quiz',
@@ -32,7 +32,7 @@ export default [
     phrase('len mi li mije', ['How are my clothes?', 'Wie ist meine Kleidung?'], ['I dress masculine', 'Ich kleide mich männlich'], ['My husband has clothes', 'Mein Mann hat Kleidung'], ['mije as a description: masculine', 'mije als Beschreibung: männlich']),
     phrase('jan olin mi li tonsi', ['The person I love.', 'Der Mensch, den ich liebe.'], ['My partner is non-binary', 'Der Mensch, den ich liebe, ist nicht-binär'], ['My partner is a man', 'Der Mensch, den ich liebe, ist ein Mann'], ['tonsi fits people of any culture', 'tonsi passt für Menschen aus jeder Kultur']),
     phrase('mi meli e sijelo mi kepeken misikeke', ['meli as an action.', 'meli als Tätigkeit.'], ['I make my body more feminine with medicine', 'Ich mache meinen Körper mit Medizin weiblicher'], ['A woman gives me medicine', 'Eine Frau gibt mir Medizin'], ['meli e: to make feminine', 'meli e: weiblich machen']),
-    build('mama mije mi li olin e mama meli mi.', ['My dad loves my mom.', 'Mein Vater liebt meine Mutter.'], 'pona', ['mama mi mije li olin e mama mi meli.', 'mama mi li olin e mama mi.']),
+    build('mama mije mi li olin e mama meli mi.', ['My dad loves my mom.', 'Mein Vater liebt meine Mutter.'], 'pona', ['mama mi mije li olin e mama mi meli.', 'mama mi mije li olin e mama meli mi.', 'mama mije mi li olin e mama mi meli.', 'mama mi li olin e mama mi.']),
     build('meli mi li suwi.', ['My girlfriend is sweet.', 'Meine Freundin ist süß.'], 'pi'),
   ],
   [
@@ -42,6 +42,6 @@ export default [
     phrase('meli en mije li unpa', ['Two people.', 'Zwei Menschen.'], ['The woman and the man have sex', 'Die Frau und der Mann haben Sex'], ['The woman sees the man', 'Die Frau sieht den Mann'], ['Several who act: en', 'Mehrere, die handeln: en']),
     phrase('mi lukin e waso e pipi', ['Here you need no en.', 'Hier braucht es kein en.'], ['I see a bird and a bug', 'Ich sehe einen Vogel und einen Käfer'], ['The bird sees me and a bug', 'Der Vogel sieht mich und einen Käfer'], ['Several things get e, several actions get li', 'Mehrere Dinge: e. Mehrere Tätigkeiten: li.']),
     meanings({ en: ['joins those who do something', 'verbindet, wer etwas tut'], olin: ['love', 'Liebe'], mama: ['parent', 'Elternteil'] }, ['en', 'olin', 'mama', 'li']),
-    build('meli en mije en tonsi li pona tawa mi.', ['I like women, men, and non-binary people.', 'Ich mag Frauen, Männer und nicht-binäre Leute.'], 'e'),
+    build('meli en mije en tonsi li pona tawa mi.', ['I like women, men, and non-binary people.', 'Ich mag Frauen, Männer und nicht-binäre Leute.'], 'e', orders(['meli', 'mije', 'tonsi'], ' en ').map((list) => `${list} li pona tawa mi`)),
   ],
 ]

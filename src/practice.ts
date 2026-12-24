@@ -1,5 +1,5 @@
 import { words } from './order'
-import type { Quiz, Step, Text, Word } from './types'
+import type { Build, Quiz, Step, Text, Word } from './types'
 
 export type Sentence = { line: string; means: Text }
 
@@ -23,6 +23,9 @@ export const audible = (sentences: Sentence[], known: string[]) =>
     const all = words(line)
     return all.length > 1 && all.length <= LONGEST && all.every((word) => known.includes(word))
   })
+
+/** Sentences the learner has met in a lesson, short ones first. */
+export const buildingRound = (sentences: Build[], random = Math.random) => pick(sentences, ROUND, random).sort((a, b) => words(a.answer).length - words(b.answer).length)
 
 const clash = (a: Text, b: Text) => (typeof a === 'string' || typeof b === 'string' ? a === b : a[0] === b[0] || a[1] === b[1])
 
