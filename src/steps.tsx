@@ -102,7 +102,8 @@ function QuizStep({ step, next, tall }: Props<Quiz>) {
   const word = front.word && t(front.word)
   const long = options.some((option) => !(typeof option === 'object' && 'sign' in option) && t(option).length > 15)
   const said = solved ? (step.sayBack ?? step.say) : step.quiet || front.ear ? undefined : step.say
-  const signs = front.signs && (front.form === 'both' ? 2 : signCount(front.signs))
+  const both = front.form === 'both'
+  const signs = front.signs && (both ? 2 : signCount(front.signs))
   return (
     <Frame
       hint={solved ? ui('yes') : t(picked === undefined ? step.ask : step.wrong)}
@@ -113,7 +114,7 @@ function QuizStep({ step, next, tall }: Props<Quiz>) {
           ) : (
             <div className={`face front${front.picture ? ' pictured' : ''}`}>
               {front.picture && <Picture name={front.picture} alt={front.alt ? t(front.alt) : ''} width={tall ? 262 : 220} />}
-              {front.signs && signs && <Signs line={front.signs} form={front.form} size={frontSigns(signs, !!word)} pair={signs === 2 && !word} label={ui('sign')} />}
+              {front.signs && signs && <Signs line={front.signs} form={front.form} size={frontSigns(signs, !!word || both)} pair={signs === 2 && !word && !both} label={ui('sign')} />}
               {front.tiles && <Tiles tiles={front.tiles} />}
               {front.many && (
                 <span className="many">
