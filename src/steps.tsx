@@ -100,7 +100,7 @@ function QuizStep({ step, next, tall }: Props<Quiz>) {
   const { front, back, options, right } = step
   const solved = picked === right
   const word = front.word && t(front.word)
-  const long = options.some((option) => !(typeof option === 'object' && 'sign' in option) && t(option).length > 15)
+  const long = options.some((option) => !(typeof option === 'object' && 'sign' in option) && t(option).length > (options.length > 2 ? 8 : 15))
   const said = solved ? (step.sayBack ?? step.say) : step.quiet || front.ear ? undefined : step.say
   const signs = front.signs && signCount(front.signs)
   return (
@@ -123,7 +123,7 @@ function QuizStep({ step, next, tall }: Props<Quiz>) {
                 </span>
               )}
               {front.ear && step.say && (
-                <button className="ear" aria-label={ui('playWord')} onClick={() => play(step.say!)}>
+                <button className="ear" aria-label={ui('playSound')} onClick={() => play(step.say!)}>
                   <Speaker size={64} />
                 </button>
               )}

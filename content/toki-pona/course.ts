@@ -113,6 +113,11 @@ export const tokiPona: Course = {
   titles,
   parts,
   words: vocabulary,
+  practice: [
+    { exercise: 'review', sign: 'sin' },
+    { exercise: 'listen', sign: 'kute' },
+    { exercise: 'read', sign: 'lukin' },
+  ],
   names,
   loadFind: async () => (await import('./find')).find,
   async load(id) {

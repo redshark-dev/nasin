@@ -1,5 +1,6 @@
 import { words } from './order'
-import type { Name, Step, Text, Word } from './types'
+import { pick, type Sentence } from './practice'
+import type { Name, Text, Word } from './types'
 
 export type Item = {
   kind: 'sign' | 'sentence' | 'name'
@@ -9,15 +10,10 @@ export type Item = {
   /** The words that spell the names of the line, one word per letter. */
   spelling: Record<string, string[]>
 }
-type Sentence = { line: string; means: Text }
 
 const ROUND = 8
-export const SENTENCES = 3
+const SENTENCES = 3
 const isName = (word: string) => /^\p{Lu}/u.test(word)
-
-/** Only steps that translate the whole line. The answers of a quiz are often just a part of it. */
-export const sentencesOf = (steps: Step[]): Sentence[] =>
-  steps.flatMap((step) => (step.kind === 'build' ? [{ line: step.answer, means: step.goal }] : step.kind === 'read' ? [{ line: step.line, means: step.means }] : []))
 
 /** Any word may stand for its first letter in a name, so one that the learner knows does. */
 export function spell(name: string, known: string[]) {
@@ -42,11 +38,6 @@ function toItem(kind: Item['kind'], { line, means }: Sentence, known: string[]):
 
 export const readable = (sentences: Sentence[], known: string[]) =>
   sentences.filter(({ line }) => words(line).length > 1).flatMap((sentence) => toItem('sentence', sentence, known))
-
-export function pick<T>(from: T[], count: number, random: () => number) {
-  const left = [...from]
-  return Array.from({ length: Math.min(count, left.length) }, () => left.splice(Math.floor(random() * left.length), 1)[0]!)
-}
 
 /** From single signs over whole sentences to a name. Signs take the place of what is not there yet. */
 export function readingRound(learned: Word[], sentences: Item[], names: Name[], done: string[], random = Math.random): Item[] {

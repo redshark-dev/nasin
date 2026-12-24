@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { readable, readingRound, sentencesOf, spell } from './reading'
+import { readable, readingRound, spell } from './reading'
 import type { Name, Word } from './types'
 
 const learn = (...words: string[]): Word[] => words.map((word) => ({ word, part: '1', meaning: `means ${word}` }))
@@ -13,19 +13,6 @@ describe('spell', () => {
   test('gives up when a letter has no known word', () => {
     expect(spell('Ema', ['e', 'moku'])).toBeUndefined()
   })
-})
-
-test('sentences come from steps that translate the whole line', () => {
-  expect(
-    sentencesOf([
-      { kind: 'build', title: '', goal: 'I eat.', answer: 'mi moku.' },
-      { kind: 'read', title: '', line: 'waso li kama.', means: 'A bird came.' },
-      { kind: 'match', title: '', tiles: [], ask: [] },
-    ]),
-  ).toEqual([
-    { line: 'mi moku.', means: 'I eat.' },
-    { line: 'waso li kama.', means: 'A bird came.' },
-  ])
 })
 
 test('sentences with an unknown sign and single words are left out', () => {

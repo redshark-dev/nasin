@@ -4,24 +4,18 @@ import { learnedWords } from './cards'
 import { course } from './course'
 import { Home } from './home'
 import { useKeys } from './lesson'
-import { pick, readable, readingRound, SENTENCES, sentencesOf, type Item } from './reading'
+import { gather, ToPractice } from './practice-page'
+import { readable, readingRound, type Item } from './reading'
 import { Finished } from './review'
 import { backSigns, backSize, frontSigns } from './steps'
 import { useStore } from './store'
 import { useText } from './text'
-import { HomeButton, signCount, Signs, Speaker } from './ui'
+import { signCount, Signs, Speaker } from './ui'
 
-/** Opens finished lessons only until there are enough sentences. */
 async function prepare(done: string[]) {
   const learned = learnedWords(course.words, done)
   const known = learned.map(({ word }) => word)
-  const parts = course.parts.filter(({ id }) => done.includes(id))
-  const sentences: Item[] = []
-  for (const { id } of pick(parts, parts.length, Math.random)) {
-    if (sentences.length >= 3 * SENTENCES) break
-    sentences.push(...readable(sentencesOf(await course.load(id).catch(() => [])), known))
-  }
-  return readingRound(learned, sentences, course.names, done)
+  return readingRound(learned, await gather(done, (sentences) => readable(sentences, known)), course.names, done)
 }
 
 let prepared: Promise<Item[]> | undefined
@@ -44,7 +38,7 @@ export function Reading() {
   }, [head, next])
 
   if (!round.length) return <Home />
-  if (!head) return <Finished which={ui('reading')} learned={round.filter(({ kind }) => kind === 'sign').map(({ line }) => line)} />
+  if (!head) return <Finished which={ui('reading')} learned={round.filter(({ kind }) => kind === 'sign').map(({ line }) => line)} back={<ToPractice />} />
 
   const { kind, line, spelling } = head
   const means = t(head.means)
@@ -57,7 +51,7 @@ export function Reading() {
   return (
     <main className="screen lesson">
       <header>
-        <HomeButton />
+        <ToPractice />
         <div className="dots" role="img" aria-label={stepOf(finished + 1, round.length)}>
           {round.map((_, i) => (
             <span key={i} className={i === finished ? 'now' : i < finished ? 'past' : ''} />
@@ -69,7 +63,7 @@ export function Reading() {
         {turned ? (
           <button className={signCount(line) > 2 && kind !== 'name' ? 'face back low' : 'face back'} aria-label={ui('flip')} onClick={() => setTurned(false)}>
             {kind === 'name' ? (
-              <span className="spelled" lang="tok">
+              <span className="spelled" lang="tok" style={{ maxWidth: [5, 6].includes(Object.values(spelling).flat().length) ? 190 : 262 }}>
                 {Object.values(spelling)
                   .flat()
                   .map((word, i) => (

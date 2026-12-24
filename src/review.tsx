@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { loadSound, play, stop } from './audio'
 import { dueWords, isReverse, nextDueIn, pickRound, reviewCard, today } from './cards'
 import { course } from './course'
@@ -14,16 +14,14 @@ import { Arrow, HomeButton, Picture, Signs, Speaker } from './ui'
 type Item = { entry: Word; reverse: boolean; missed: boolean }
 
 /** The end of a round of practice. */
-export function Finished({ which, learned, note }: { which: string; learned: string[]; note?: string }) {
+export function Finished({ which, learned, note, back }: { which: string; learned: string[]; note?: string; back?: ReactNode }) {
   const { t, ui } = useText()
   const name = usePartName()
   const next = course.parts[nextPart(course.parts, useStore().done[course.id] ?? [])]
   const count = learned.length
   return (
     <main className="screen finished">
-      <header>
-        <HomeButton />
-      </header>
+      <header>{back ?? <HomeButton />}</header>
       <div className="summary">
         <span className="which">{which}</span>
         <h1 className="big">{ui('done')}</h1>

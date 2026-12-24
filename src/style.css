@@ -269,7 +269,6 @@ header {
   background: var(--tile-on-fill);
 }
 .spelled {
-  max-width: 262px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -430,6 +429,12 @@ header {
 }
 .options.long {
   grid-template-columns: minmax(0, 1fr);
+}
+.options.long[data-count='3'] {
+  gap: 10px;
+}
+.options.long[data-count='3'] .option {
+  min-height: 60px;
 }
 .prompt {
   box-sizing: border-box;
@@ -723,10 +728,10 @@ header {
 .about {
   padding-bottom: 0;
 }
-.screen:is(.overview, .dictionary, .settings, .about) {
+.screen:is(.overview, .practice, .dictionary, .settings, .about) {
   padding-top: 0;
 }
-:is(.overview, .dictionary, .settings, .about) header {
+:is(.overview, .practice, .dictionary, .settings, .about) header {
   position: sticky;
   top: 0;
   z-index: 1;
@@ -737,7 +742,7 @@ header {
   gap: 16px;
 }
 /* Reaches both edges of the screen and lets the content fade out below. */
-:is(.overview, .dictionary, .settings, .about) header::before {
+:is(.overview, .practice, .dictionary, .settings, .about) header::before {
   content: '';
   position: absolute;
   inset: 0 -100vw -16px;
@@ -902,6 +907,16 @@ header h1 {
   font-size: 17px;
   line-height: 1.35;
   white-space: normal;
+}
+.practice .list a {
+  min-height: 88px;
+}
+.practice .due {
+  background: var(--fill);
+  color: var(--on-fill);
+}
+.practice .due .title span {
+  color: var(--muted-on-fill);
 }
 .none {
   padding-top: 72px;
@@ -1378,7 +1393,7 @@ a.row {
   header h1 {
     font-size: 28px;
   }
-  :is(.overview, .dictionary, .settings, .about) header {
+  :is(.overview, .practice, .dictionary, .settings, .about) header {
     gap: 18px;
     padding-top: 32px;
   }
@@ -1602,6 +1617,19 @@ a.row {
   }
   .dictionary header::before {
     inset-inline: -8px;
+  }
+  .practice .list {
+    width: 760px;
+  }
+  .practice .list ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .practice .list a {
+    min-height: 112px;
+    padding-left: 22px;
+    gap: 18px;
   }
   .list .now {
     background: var(--fill);
