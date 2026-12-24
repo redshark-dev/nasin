@@ -1,7 +1,7 @@
 import { words } from './order'
 import type { Build, Quiz, Step, Text, Word } from './types'
 
-type Sentence = { line: string; means: Text }
+export type Sentence = { line: string; means: Text }
 
 const ROUND = 5
 const SENTENCES = 3

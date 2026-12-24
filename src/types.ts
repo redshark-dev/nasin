@@ -79,7 +79,10 @@ export type Word = {
   detail?: Text
 }
 
-export type Exercise = 'review' | 'listen' | 'build'
+export type Exercise = 'review' | 'listen' | 'build' | 'read'
+
+/** A name for reading practice, with the word it belongs to. */
+export type Name = { line: string; part: string; means: Text }
 
 export type Course = {
   id: string
@@ -94,9 +97,11 @@ export type Course = {
     /** The part that gives the exercise enough to work with. */
     from?: string
   }[]
+  names: Name[]
   load: (id: string) => Promise<Step[]>
   /** More translations of the words that only the search of the dictionary knows. */
   loadFind: () => Promise<Record<string, Text>>
-  sign: (word: string) => string
+  /** `letters` are the words that spell a name; without them the course chooses. */
+  sign: (word: string, letters?: string[]) => string
   sounds: Record<string, string>
 }

@@ -15,12 +15,12 @@ import { Left, Round, Signs } from './ui'
 const POOL = 12
 
 /** Opens finished lessons only until there is enough to choose from. */
-async function collect<T>(done: string[], useful: (steps: Step[]) => T[]) {
+export async function gather<T>(done: string[], fit: (steps: Step[]) => T[]) {
   const parts = course.parts.filter(({ id }) => done.includes(id))
   const found: T[] = []
   for (const { id } of pick(parts, parts.length, Math.random)) {
     if (found.length >= POOL) break
-    found.push(...useful(await course.load(id).catch(() => [])))
+    found.push(...fit(await course.load(id).catch(() => [])))
   }
   return found
 }
@@ -29,10 +29,19 @@ const ROUNDS = {
   listen: async (done: string[]): Promise<Step[]> => {
     const learned = learnedWords(course.words, done)
     const known = learned.map(({ word }) => word)
-    return listeningRound(learned, await collect(done, (steps) => audible(sentencesOf(steps), known)))
+    return listeningRound(learned, await gather(done, (steps) => audible(sentencesOf(steps), known)))
   },
   build: async (done: string[]): Promise<Step[]> =>
-    buildingRound(await collect(done, (steps) => steps.filter((step) => step.kind === 'build' && words(step.answer).length > 2) as Build[])),
+    buildingRound(await gather(done, (steps) => steps.filter((step) => step.kind === 'build' && words(step.answer).length > 2) as Build[])),
+}
+
+export function ToPractice() {
+  const { ui } = useText()
+  return (
+    <Round to="practice" label={ui('toPractice')}>
+      <Left />
+    </Round>
+  )
 }
 
 export function Practice() {
@@ -50,6 +59,7 @@ export function Practice() {
     review: { title: ui('review'), sub: due ? dueCount(due) : caughtUp(learned, nextDueIn(course.words, finished, deck, day) ?? 1) },
     listen: { title: ui('listening'), sub: ui('listeningSub') },
     build: { title: ui('building'), sub: ui('buildingSub') },
+    read: { title: ui('reading'), sub: ui('readingSub') },
   }
   return (
     <Page
@@ -90,12 +100,7 @@ export function PracticeRound({ exercise }: { exercise: keyof typeof ROUNDS }) {
   const [i, setI] = useState(0)
   useEffect(() => () => void delete prepared[exercise], [])
   if (!steps.length) return <Practice />
-  const back = (
-    <Round to="practice" label={ui('toPractice')}>
-      <Left />
-    </Round>
-  )
-  if (i < steps.length) return <Walk steps={steps} i={i} next={() => setI(i + 1)} back={back} />
+  if (i < steps.length) return <Walk steps={steps} i={i} next={() => setI(i + 1)} back={<ToPractice />} />
   const used = new Set(words(steps.map((step) => (step.kind === 'quiz' ? step.say : step.kind === 'build' ? step.answer : '')).join(' ')))
-  return <Finished which={ui(TITLE[exercise])} learned={[...used].filter((word) => course.words.some((entry) => entry.word === word)).slice(0, 10)} back={back} />
+  return <Finished which={ui(TITLE[exercise])} learned={[...used].filter((word) => course.words.some((entry) => entry.word === word)).slice(0, 10)} back={<ToPractice />} />
 }

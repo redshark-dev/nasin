@@ -5,6 +5,7 @@ import { Home } from './home'
 import { Introduction, Lesson } from './lesson'
 import { About, Done, Overview, Settings, Welcome } from './pages'
 import { Practice, PracticeRound } from './practice-page'
+import { Reading } from './reading-page'
 import { Review } from './review'
 import { useRoute, useStore } from './store'
 import { LanguageContext, useText } from './text'
@@ -52,6 +53,7 @@ function Screen({ route }: { route: string }) {
   if (page === 'review') return <Review />
   if (page === 'practice') return <Practice />
   if (page === 'listen' || page === 'build') return <PracticeRound exercise={page} />
+  if (page === 'read') return <Reading />
   if (page === 'done') return <Done id={id} />
   if (page === 'all') return <Overview />
   if (page === 'words') return <Dictionary word={id} />
