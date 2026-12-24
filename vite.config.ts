@@ -2,10 +2,12 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     VitePWA({
+      // Installed apps carry their files. A service worker would keep an old version after an update.
+      disable: mode === 'app',
       // The app itself decides when a new version takes over, see src/update.ts.
       registerType: 'prompt',
       workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2,mp3}'] },
@@ -25,4 +27,4 @@ export default defineConfig({
       },
     }),
   ],
-})
+}))

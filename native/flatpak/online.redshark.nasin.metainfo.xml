@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>online.redshark.nasin</id>
+  <name>Nasin</name>
+  <summary>Learn Toki Pona, one small step at a time</summary>
+  <summary xml:lang="de">Toki Pona lernen, Schritt für Schritt</summary>
+  <description>
+    <p>A calm app for learning the language Toki Pona, with short lessons, flashcards and a dictionary. It works offline, in English and German.</p>
+    <p xml:lang="de">Eine ruhige App, um die Sprache Toki Pona zu lernen, mit kurzen Lektionen, Karteikarten und Wörterbuch. Sie läuft offline, auf Deutsch und Englisch.</p>
+  </description>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MPL-2.0 AND CC-BY-SA-4.0</project_license>
+  <developer id="online.redshark"><name>RedShark</name></developer>
+  <url type="homepage">https://nasin.redshark.online</url>
+  <url type="vcs-browser">https://github.com/redshark-dev/nasin</url>
+  <launchable type="desktop-id">online.redshark.nasin.desktop</launchable>
+  <content_rating type="oars-1.1" />
+</component>

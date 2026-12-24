@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Nasin",
+  "version": "../package.json",
+  "identifier": "online.redshark.nasin",
+  "build": {
+    "beforeBuildCommand": "npm run build:app",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [{ "title": "Nasin", "width": 1180, "height": 800, "minWidth": 360, "minHeight": 600 }]
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Education",
+    "license": "MPL-2.0",
+    "homepage": "https://nasin.redshark.online",
+    "shortDescription": "Learn Toki Pona, one small step at a time",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "linux": { "appimage": { "bundleMediaFramework": true } },
+    "macOS": { "signingIdentity": "-" }
+  }
+}

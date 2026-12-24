@@ -1,0 +1,6 @@
+{
+  "default": "../../public/icon.svg",
+  "bg_color": "#f3e6cd",
+  "android_fg": "arrow.svg",
+  "android_fg_scale": 100
+}
