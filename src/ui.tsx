@@ -14,6 +14,8 @@ export const House = () => <Line d="M4 11.5L12 4.5l8 7M6.5 10v9.5h11V10" size={2
 export const Left = () => <Line d="M14.5 6l-6 6 6 6" />
 export const Right = () => <Line d="M9.5 6l6 6-6 6" />
 export const Arrow = () => <Line d="M5 12h13M12.5 6l6 6-6 6" />
+export const Cross = () => <Line d="M7 7l10 10M17 7L7 17" size={22} />
+export const Glass = () => <Line d="M16.5 10.5a6 6 0 1 1-12 0a6 6 0 1 1 12 0M15 15l5 5" />
 export const Out = () => <Line d="M8 16L17 7M9.5 7H17v7.5" size={16} width={3} />
 
 export const Speaker = ({ size = 24 }) => (

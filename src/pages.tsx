@@ -61,7 +61,7 @@ const Page = ({ name, title, back, children }: { name: string; title: string; ba
 )
 
 export function Overview() {
-  const { t, ui, dueOf, caughtUp } = useText()
+  const { t, ui, dueOf, caughtUp, wordCount } = useText()
   const { done, open, cards } = useStore()
   const finished = done[course.id] ?? []
   const deck = cards[course.id] ?? {}
@@ -71,15 +71,24 @@ export function Overview() {
   const days = learned.length && !due ? (nextDueIn(course.words, finished, deck, day) ?? 1) : 0
   return (
     <Page name="overview" title={ui('all')}>
-      {learned.length > 0 && (
-        <a className="wide" href="#/review">
-          <Picture name="lipu" alt="" width={84} />
+      <div className="wides">
+        {learned.length > 0 && (
+          <a className="wide" href="#/review">
+            <Picture name="lipu" alt="" width={84} />
+            <span className="title">
+              <strong>{ui('review')}</strong>
+              <span>{due > 0 ? dueOf(due, learned.length) : caughtUp(learned.length, days)}</span>
+            </span>
+          </a>
+        )}
+        <a className="wide" href="#/words">
+          <Picture name="lipu-nimi" alt="" width={84} />
           <span className="title">
-            <strong>{ui('review')}</strong>
-            <span>{due > 0 ? dueOf(due, learned.length) : caughtUp(learned.length, days)}</span>
+            <strong>{ui('dictionary')}</strong>
+            <span>{wordCount(course.words.length)}</span>
           </span>
         </a>
-      )}
+      </div>
       <ul>
         {overview(course.parts, finished, open).map(({ lesson, status, part }) => {
           const inside = (

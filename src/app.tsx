@@ -1,5 +1,6 @@
 import { Component, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { onSilence } from './audio'
+import { Dictionary } from './dictionary'
 import { Home } from './home'
 import { Introduction, Lesson } from './lesson'
 import { About, Done, Overview, Settings, Welcome } from './pages'
@@ -50,6 +51,7 @@ function Screen() {
   if (page === 'review') return <Review />
   if (page === 'done') return <Done id={id} />
   if (page === 'all') return <Overview />
+  if (page === 'words') return <Dictionary word={id} />
   if (page === 'settings') return <Settings />
   if (page === 'about') return <About />
   return <Home />
@@ -57,6 +59,7 @@ function Screen() {
 
 export function App() {
   const { language, appearance } = useStore()
+  const route = useRoute()
   useEffect(() => {
     document.documentElement.lang = language
   }, [language])
@@ -68,7 +71,8 @@ export function App() {
   }, [appearance])
   return (
     <LanguageContext value={language}>
-      <Guard key={useRoute()}>
+      {/* The dictionary keeps its search while words open and close. */}
+      <Guard key={/^words\b/.test(route) ? 'words' : route}>
         <Suspense>
           <Screen />
         </Suspense>

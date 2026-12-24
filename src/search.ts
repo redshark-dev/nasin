@@ -11,10 +11,11 @@ const tokens = (text: string) =>
       .replaceAll('ß', 'ss'),
   )
 
+export type Findable = Word & { find?: Text }
 export type Hit = { entry: Word; shown: Text }
 
 /** Best matches first, otherwise in the order given. `shown` is the text that explains the match. */
-export function search(list: Word[], query: string, language: Language): Hit[] {
+export function search(list: Findable[], query: string, language: Language): Hit[] {
   const asked = tokens(query)
   if (!asked.length) return query.trim() ? [] : list.map((entry) => ({ entry, shown: entry.meaning }))
   return list

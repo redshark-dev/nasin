@@ -1,9 +1,9 @@
 import { expect, test } from 'vitest'
 import { tokiPona } from '../content/toki-pona/course'
-import { rest, search } from './search'
-import type { Language, Word } from './types'
+import { rest, search, type Findable } from './search'
+import type { Language } from './types'
 
-const list: Word[] = [
+const list: Findable[] = [
   { word: 'moku', part: '2', meaning: ['food', 'Essen'], detail: ['to eat, to drink', 'essen, trinken'] },
   { word: 'mu', part: '28b', meaning: ['moo!', 'muh!'] },
   { word: 'pi', part: '22a', meaning: ['it groups words', 'es gruppiert Wörter'], detail: ['the words after pi', 'was zusammen gehört'] },
@@ -57,11 +57,13 @@ test('the detail does not repeat the meaning', () => {
   expect(rest('Ding', 'Ding')).toBe('')
 })
 
-test('common words lead to the right entry', () => {
+test('common words lead to the right entry', async () => {
+  const find = await tokiPona.loadFind()
+  const course = tokiPona.words.map((entry) => ({ ...entry, find: find[entry.word] }))
   const expected: [Language, Record<string, string>][] = [
     ['de', { Haus: 'tomo', Auge: 'lukin', gehen: 'tawa', schön: 'pona', lesen: 'lukin', kaufen: 'esun', spielen: 'musi', Blume: 'kasi', Stuhl: 'supa', warm: 'seli', hallo: 'toki', danke: 'pona' }],
     ['en', { house: 'tomo', eye: 'lukin', go: 'tawa', beautiful: 'pona', read: 'lukin', buy: 'esun', play: 'musi', flower: 'kasi', chair: 'supa', warm: 'seli', hello: 'toki', thanks: 'pona' }],
   ]
   for (const [language, queries] of expected)
-    for (const [query, word] of Object.entries(queries)) expect(search(tokiPona.words, query, language)[0]?.entry.word, query).toBe(word)
+    for (const [query, word] of Object.entries(queries)) expect(search(course, query, language)[0]?.entry.word, query).toBe(word)
 })
