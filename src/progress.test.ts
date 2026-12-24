@@ -14,7 +14,23 @@ describe('parseState', () => {
   })
 
   test('keeps what is valid and drops the rest', () => {
-    const raw = JSON.stringify({ language: 'de', appearance: 'pink', open: 1, started: true, done: { 'toki-pona': ['1', 2], x: 'y' }, at: { 'toki-pona': '2a', x: 3 } })
+    const raw = JSON.stringify({
+      language: 'de',
+      appearance: 'pink',
+      open: 1,
+      started: true,
+      done: { 'toki-pona': ['1', 2], x: 'y' },
+      at: { 'toki-pona': '2a', x: 3 },
+      cards: {
+        'toki-pona': {
+          moku: { level: 2, due: 20811 },
+          bad1: { level: -1, due: 10 },
+          bad2: { level: 1.5, due: 10 },
+          bad3: { level: 0, due: 'soon' },
+        },
+        broken: 'nope',
+      },
+    })
     expect(parseState(raw)).toEqual({
       language: 'de',
       appearance: 'auto',
@@ -22,11 +38,12 @@ describe('parseState', () => {
       started: true,
       done: { 'toki-pona': ['1'], x: [] },
       at: { 'toki-pona': '2a' },
+      cards: { 'toki-pona': { moku: { level: 2, due: 20811 } }, broken: {} },
     })
   })
 
   test('survives a round trip', () => {
-    const state = parseState(JSON.stringify({ language: 'de', appearance: 'dark', open: true, started: true, done: { a: ['1'] }, at: { a: '1' } }))
+    const state = parseState(JSON.stringify({ language: 'de', appearance: 'dark', open: true, started: true, done: { a: ['1'] }, at: { a: '1' }, cards: { a: { mi: { level: 1, due: 20812 } } } }))
     expect(parseState(JSON.stringify(state))).toEqual(state)
   })
 })

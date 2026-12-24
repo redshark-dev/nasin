@@ -71,10 +71,20 @@ export type Part = {
   can?: Text
 }
 
+export type Word = {
+  word: string
+  /** The part that introduces this word. */
+  part: string
+  meaning: Text
+  detail?: Text
+}
+
 export type Course = {
   id: string
+  name: Text
   titles: Text[]
   parts: Part[]
+  words: Word[]
   load: (id: string) => Promise<Step[]>
   sign: (word: string) => string
   sounds: Record<string, string>

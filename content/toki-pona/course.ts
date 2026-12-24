@@ -1,5 +1,6 @@
 import type { Course, Part, Step, Text } from '../../src/types'
 import { signs } from './signs'
+import { vocabulary } from './words'
 
 const titles: Text[] = [
   ['Pronunciation', 'Aussprache'],
@@ -108,8 +109,10 @@ const lessons = import.meta.glob<{ default: Step[][] }>('./lessons/*.ts')
 
 export const tokiPona: Course = {
   id: 'toki-pona',
+  name: 'Toki Pona',
   titles,
   parts,
+  words: vocabulary,
   async load(id) {
     const [, lesson, letter] = /^(\d+)([a-z]?)$/.exec(id) ?? []
     const { default: steps } = await lessons[`./lessons/${lesson}.ts`]!()

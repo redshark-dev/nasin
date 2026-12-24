@@ -1,3 +1,4 @@
+import type { Deck } from './cards'
 import type { Language, Part } from './types'
 
 export type State = {
@@ -10,9 +11,11 @@ export type State = {
   done: Record<string, string[]>
   /** The part the home screen shows. */
   at: Record<string, string>
+  /** Flashcard schedule per learned language. */
+  cards: Record<string, Deck>
 }
 
-const fresh: State = { language: 'en', appearance: 'auto', open: false, started: false, done: {}, at: {} }
+const fresh: State = { language: 'en', appearance: 'auto', open: false, started: false, done: {}, at: {}, cards: {} }
 
 const isRecord = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x)
 
@@ -24,7 +27,7 @@ export function parseState(raw: string | null): State {
     return fresh
   }
   if (!isRecord(saved)) return fresh
-  const { language, appearance, open, started, done, at } = saved
+  const { language, appearance, open, started, done, at, cards } = saved
   return {
     language: language === 'de' ? 'de' : 'en',
     appearance: appearance === 'light' || appearance === 'dark' ? appearance : 'auto',
@@ -34,6 +37,22 @@ export function parseState(raw: string | null): State {
       ? Object.fromEntries(Object.entries(done).map(([course, ids]) => [course, Array.isArray(ids) ? ids.filter((id) => typeof id === 'string') : []]))
       : {},
     at: isRecord(at) ? Object.fromEntries(Object.entries(at).filter((entry): entry is [string, string] => typeof entry[1] === 'string')) : {},
+    cards: isRecord(cards)
+      ? Object.fromEntries(
+          Object.entries(cards).map(([course, deck]) => [
+            course,
+            isRecord(deck)
+              ? Object.fromEntries(
+                  Object.entries(deck).flatMap(([word, card]) =>
+                    isRecord(card) && typeof card.level === 'number' && Number.isInteger(card.level) && card.level >= 0 && typeof card.due === 'number' && Number.isInteger(card.due)
+                      ? [[word, { level: card.level, due: card.due }]]
+                      : [],
+                  ),
+                )
+              : {},
+          ]),
+        )
+      : {},
   }
 }
 
