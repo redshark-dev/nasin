@@ -14,12 +14,24 @@ const RULE: Text = ['Not quite. Look at the order.', 'Nicht ganz. Achte auf die 
 export const word = (tok: string, ask: Text, right: Text, other: Text, sub: Text, wrong = LOOK): Quiz => ({
   kind: 'quiz',
   title: tok,
-  front: { signs: tok, word: tok },
+  front: { signs: tok, form: 'first', word: tok },
   say: tok,
   ask,
   wrong,
   ...mix(tok, right, other),
   back: { signs: tok, small: tok, big: right, sub },
+})
+
+/** The second sign of a known word. */
+export const form = (tok: string, ask: Text, other: string, big: Text): Quiz => ({
+  kind: 'quiz',
+  title: tok,
+  front: { signs: tok, form: 'second' },
+  sayBack: tok,
+  ask,
+  wrong: LOOK,
+  ...mix(tok, tok, other),
+  back: { signs: tok, form: 'both', small: tok, big, sub: ['Both signs are right', 'Beide Zeichen sind richtig'] },
 })
 
 /** Toki Pona in front, the meaning is the answer, a rule on the back. */

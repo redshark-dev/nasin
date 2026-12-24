@@ -1,8 +1,9 @@
 import type { ComponentProps, ReactNode } from 'react'
 import { course } from './course'
 import { words } from './order'
+import { useStore } from './store'
 import { useText } from './text'
-import type { Text, Word } from './types'
+import type { Form, Text, Word } from './types'
 
 const Line = ({ d, size = 24, width = 2.8 }: { d: string; size?: number; width?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -69,13 +70,17 @@ export const tag = (text: Text) => (typeof text === 'string' ? course.lang : und
 const signWidth = (word: string) => (/^\p{Lu}/u.test(word) ? word.length + 1 : 1)
 export const signCount = (line: string) => words(line).reduce((sum, word) => sum + signWidth(word), 0)
 
-export function Signs({ line, size, label, pair, spelling }: { line: string; size: number; label?: string; pair?: boolean; spelling?: Record<string, string[]> }) {
-  const { sign } = course
-  if (!sign) return null
+export function Signs({ line, size, label, pair, form, spelling }: { line: string; size: number; label?: string; pair?: boolean; form?: Form; spelling?: Record<string, string[]> }) {
+  const chosen = useStore().forms[course.id]
+  const { sign: draw } = course
+  if (!draw) return null
+  const all = words(line)
+  const sign = (word: string, second?: boolean) => draw(word, spelling?.[word], second)
+  const shown = form === 'both' ? all.flatMap((word) => [sign(word), sign(word, true)]) : all.map((word) => sign(word, form ? form === 'second' : chosen?.includes(word)))
   return (
-    <span className={pair ? 'signs pair' : signCount(line) === 1 ? 'signs one' : 'signs'} style={{ fontSize: Math.min(size, 262 / Math.max(...words(line).map(signWidth))) }} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
-      {words(line).map((word, i) => (
-        <span key={i}>{sign(word, spelling?.[word])}</span>
+    <span className={pair ? 'signs pair' : shown.length === 1 && signCount(line) === 1 ? 'signs one' : 'signs'} style={{ fontSize: Math.min(size, 262 / Math.max(...all.map(signWidth))) }} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+      {shown.map((sign, i) => (
+        <span key={i}>{sign}</span>
       ))}
     </span>
   )

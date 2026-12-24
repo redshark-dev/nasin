@@ -61,8 +61,8 @@ test('common words lead to the right entry', async () => {
   const find = await tokiPona.loadFind()
   const course = tokiPona.words.map((entry) => ({ ...entry, find: find[entry.word] }))
   const expected: [Language, Record<string, string>][] = [
-    ['de', { Haus: 'tomo', Auge: 'lukin', gehen: 'tawa', schön: 'pona', lesen: 'lukin', kaufen: 'esun', spielen: 'musi', Blume: 'kasi', Stuhl: 'supa', warm: 'seli', hallo: 'toki', danke: 'pona', machen: 'pali', sein: 'lon', nein: 'ala' }],
-    ['en', { house: 'tomo', eye: 'lukin', go: 'tawa', beautiful: 'pona', read: 'lukin', buy: 'esun', play: 'musi', flower: 'kasi', chair: 'supa', warm: 'seli', hello: 'toki', thanks: 'pona', make: 'pali', be: 'lon', no: 'ala' }],
+    ['de', { Haus: 'tomo', Auge: 'oko', gehen: 'tawa', schön: 'pona', lesen: 'lukin', kaufen: 'esun', spielen: 'musi', Blume: 'kasi', Stuhl: 'supa', warm: 'seli', hallo: 'toki', danke: 'pona', machen: 'pali', sein: 'lon', nein: 'ala' }],
+    ['en', { house: 'tomo', eye: 'oko', go: 'tawa', beautiful: 'pona', read: 'lukin', buy: 'esun', play: 'musi', flower: 'kasi', chair: 'supa', warm: 'seli', hello: 'toki', thanks: 'pona', make: 'pali', be: 'lon', no: 'ala' }],
   ]
   for (const [language, queries] of expected)
     for (const [query, word] of Object.entries(queries)) expect(search(course, query, language)[0]?.entry.word, query).toBe(word)
