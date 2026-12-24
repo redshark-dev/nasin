@@ -19,7 +19,8 @@ If a rule here fights the task, say so and get sign-off before breaking it.
 
 ## Performance
 
-- Measure on a real phone with a production build. Dev server and desktop emulation numbers prove nothing.
+- Measure a production build in a browser, before and after on the same machine. Dev server numbers prove nothing.
+- Measure on a real phone before a stable release.
 - A change to a list, gesture, animation, app start or audio playback start names its numbers before and after in the PR.
 - A slower number needs a reason and sign-off.
 - No long-running parsing or other heavy work on the main thread.

@@ -6,7 +6,7 @@ A calm, modern app for learning Toki Pona, and later its styles and related lang
 
 *nasin* means "way, method, style" in Toki Pona. It is also the word the community uses for the different ways people speak the language.
 
-**Status:** in development. The web app teaches all lessons of the Wasona course. See the [product plan](docs/PLAN.md).
+**Status:** in development. Try it at [nasin.redshark.online](https://nasin.redshark.online). It teaches all lessons of the Wasona course, with flashcards and a dictionary. See the [product plan](docs/PLAN.md).
 
 ## Development
 
