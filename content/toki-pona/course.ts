@@ -127,8 +127,8 @@ export const tokiPona: Course = {
   practice: [
     { exercise: 'review', sign: 'sin' },
     { exercise: 'listen', sign: 'kute' },
-    { exercise: 'build', sign: 'toki', from: '3c' },
-    { exercise: 'change', sign: 'ante', from: '3c' },
+    { exercise: 'build', sign: 'toki', from: '3c 4c 5c 6a 6b 6c 6d 7c 7d 8b 8c 8d 9a 9c 9d 11c 11d 12a 12b 13c 13d 14b 14c 15b 15c 15d 16b 16c 16d 17a 17b 17c 17d 18b 18c 18d 20b 20c 20d 21b 21c 22b 23c 23d 24c 24d 25a 25c 26b 26c 27c 28a 28b 30b 30c'.split(' ') },
+    { exercise: 'change', sign: 'ante', from: '3c 4c 5c 6a 6b 6c 6d 7c 8b 8c 8d 9a 9d 11c 11d 13c 14b 15b 16b 16d 21b 23c 24c 24d 25c 26b 28b'.split(' ') },
     { exercise: 'read', sign: 'lukin' },
     { exercise: 'write', sign: 'sitelen' },
   ],

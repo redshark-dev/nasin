@@ -113,8 +113,8 @@ export type Course = {
   practice: {
     exercise: Exercise
     sign: string
-    /** The part that gives the exercise enough to work with. */
-    from?: string
+    /** The parts that hold sentences for the exercise. It shows once one of them is done. */
+    from?: string[]
   }[]
   names: Name[]
   load: (id: string) => Promise<Step[]>
