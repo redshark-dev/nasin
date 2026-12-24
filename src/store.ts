@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react'
+import { startTransition, useEffect, useState, useSyncExternalStore } from 'react'
 import { parseState, type State } from './progress'
 
 const KEY = 'nasin'
@@ -30,11 +30,17 @@ export function update(change: Partial<State>) {
 export const useStore = () => useSyncExternalStore(subscribe, () => state)
 
 const route = () => location.hash.slice(2)
-const onRoute = (listener: () => void) => {
-  addEventListener('hashchange', listener)
-  return () => removeEventListener('hashchange', listener)
+
+/** The old screen stays until the new one has loaded. */
+export function useRoute() {
+  const [current, setCurrent] = useState(route)
+  useEffect(() => {
+    const onRoute = () => startTransition(() => setCurrent(route()))
+    addEventListener('hashchange', onRoute)
+    return () => removeEventListener('hashchange', onRoute)
+  }, [])
+  return current
 }
-export const useRoute = () => useSyncExternalStore(onRoute, route)
 
 /** Steps of a lesson replace each other, so the back button of the device leaves the lesson. */
 export const replaceRoute = (to: string) => location.replace(`#/${to}`)

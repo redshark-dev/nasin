@@ -1,4 +1,4 @@
-import { Component, Suspense, useEffect, useState, type ReactNode } from 'react'
+import { Component, useEffect, useState, type ReactNode } from 'react'
 import { onSilence } from './audio'
 import { Dictionary } from './dictionary'
 import { Home } from './home'
@@ -42,8 +42,8 @@ function Silence() {
   )
 }
 
-function Screen() {
-  const [page, id = '', step = ''] = useRoute().split('/')
+function Screen({ route }: { route: string }) {
+  const [page, id = '', step = ''] = route.split('/')
   const { started } = useStore()
   if (page === 'start') return <Introduction at={Number(id) || 0} />
   if (!started) return <Welcome />
@@ -73,9 +73,7 @@ export function App() {
     <LanguageContext value={language}>
       {/* The dictionary keeps its search while words open and close. */}
       <Guard key={/^words\b/.test(route) ? 'words' : route}>
-        <Suspense>
-          <Screen />
-        </Suspense>
+        <Screen route={route} />
       </Guard>
       <Silence />
     </LanguageContext>
