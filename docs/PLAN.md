@@ -25,6 +25,7 @@ An all-in-one app for people who enjoy Toki Pona and want to learn it for fun. I
 - **Color comes from the pictures.** The light appearance is bright cream with brown text. It has no large dark surfaces. The dark appearance is near-black, gray and soft white. Surfaces are separated by space and soft fills, not thin lines.
 - **Wide screens get their own layout.** On a laptop, the card of a lesson sits beside its question and answers, the home screen shows whole neighboring cards, and the overview has 6 columns. A tablet uses the phone layout upright and the laptop layout sideways. Keys: 1 and 2 answer, Enter continues, the arrow keys turn the cards on the home screen.
 - **Sources have their own page.** The settings lead to "About Nasin", which names every source with its author, license and what we changed.
+- **luka pona is learned by watching.** It is its own language, not Toki Pona with gestures, and it is not written. A card plays a sign over and over and asks for its meaning; a tap stops it. Lists show a still and the meaning. The first set is cut from a video lesson by jan Lakuse. Other videos need the consent of the people in them. Nobody fluent has checked the lessons yet; "About Nasin" says so.
 - **Works offline.** Lessons, dictionary and practice do not need a connection once they are loaded.
 - **English first.** The interface and lessons default to English. German is a setting that switches both.
 - **More than one language to learn.** Toki Pona is the first course, not a hard-coded assumption. The settings say which language someone learns and lead to the choice. The first start and the home screen never mention it. Each course keeps its own progress, flashcards and switch for open lessons. Choosing a course loads the app again.
@@ -50,7 +51,7 @@ Released on GitHub from version 0.1.0 on, as a preview: Android, iOS (to sign yo
 1. Listening, sentence building, and exercises that switch between the interface language and Toki Pona inside a sentence
 2. Reading and writing sitelen pona
 3. Android and iOS apps in the app stores, Linux apps on Flathub and in nixpkgs
-4. More Kokanu lessons and the sign language luka pona
+4. More lessons for Kokanu and luka pona
 
 ## Technical direction
 

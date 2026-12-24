@@ -1,0 +1,76 @@
+import { useEffect, useRef, useState } from 'react'
+import { course } from './course'
+import { useText } from './text'
+import { Triangle } from './ui'
+
+const loaded = new Map<string, Promise<string>>()
+
+/** The whole file goes into memory. iPhones ask for a video in pieces, which the offline cache cannot answer. */
+export function loadFilm(name: string) {
+  const known = loaded.get(name)
+  if (known) return known
+  const film = fetch(course.films![name]!, { signal: AbortSignal.timeout(8000) }).then(async (response) => {
+    if (!response.ok) throw new Error(`${response.status} for ${name}`)
+    return URL.createObjectURL(await response.blob())
+  })
+  loaded.set(name, film)
+  film.catch(() => loaded.delete(name))
+  return film
+}
+
+function useFilm(name: string) {
+  const [src, setSrc] = useState<string>()
+  const [failed, fail] = useState(false)
+  const [attempt, setAttempt] = useState(0)
+  useEffect(() => {
+    let here = true
+    loadFilm(name).then(
+      (url) => here && setSrc(url),
+      () => here && fail(true),
+    )
+    return () => {
+      here = false
+    }
+  }, [name, attempt])
+  const retry = () => {
+    fail(false)
+    setAttempt(attempt + 1)
+  }
+  return { src, failed, retry }
+}
+
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/** Repeats a sign until it is tapped. Give it the name as key. */
+export function Film({ name }: { name: string }) {
+  const { ui } = useText()
+  const { src, failed, retry } = useFilm(name)
+  const [paused, pause] = useState(calm)
+  const video = useRef<HTMLVideoElement>(null)
+  if (failed)
+    return (
+      <button className="film" onClick={retry}>
+        <span>{ui('filmFailed')}</span>
+      </button>
+    )
+  const toggle = () => {
+    if (!video.current?.paused) return video.current?.pause()
+    video.current.play().catch(() => pause(true))
+  }
+  return (
+    <button className="film" aria-label={ui(paused ? 'filmPlay' : 'filmPause')} onClick={toggle}>
+      {src && <video ref={video} src={src} autoPlay={!calm()} muted loop playsInline onPlay={() => pause(false)} onPause={() => pause(true)} />}
+      {paused && (
+        <span className="round">
+          <Triangle />
+        </span>
+      )}
+    </button>
+  )
+}
+
+/** The same film, small and inside something that can be tapped itself. */
+export function SmallFilm({ name }: { name: string }) {
+  const { src } = useFilm(name)
+  return <video className="film" src={src} autoPlay={!calm()} muted loop playsInline aria-hidden />
+}

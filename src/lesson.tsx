@@ -3,6 +3,7 @@ import { preload } from 'react-dom'
 import { loadSound, spoken, stop } from './audio'
 import { seedPart, today } from './cards'
 import { course } from './course'
+import { loadFilm } from './film'
 import { Home } from './home'
 import { nextPart } from './progress'
 import { needs, StepView } from './steps'
@@ -36,9 +37,10 @@ function useStep(steps: Step[], i: number) {
   useKeys()
   useEffect(() => {
     for (const step of steps.slice(i, i + 2)) {
-      const { line, picture } = needs(step)
+      const { line, picture, film } = needs(step)
       // A sound that fails here is fetched again on the tap, which also reports the error.
       spoken(line).forEach((word) => loadSound(word).catch(() => {}))
+      if (film) loadFilm(film).catch(() => {})
       const url = picture && pictureUrl(picture)
       if (url) preload(url, { as: 'image' })
     }

@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { loadSound, play, stop } from './audio'
 import { dueWords, isReverse, nextDueIn, pickRound, reviewCard, today } from './cards'
 import { course } from './course'
+import { Film, loadFilm, SmallFilm } from './film'
 import { Home, usePartName } from './home'
 import { useKeys } from './lesson'
 import { nextPart } from './progress'
@@ -9,7 +10,7 @@ import { backSize, frontSize } from './steps'
 import { update, useStore } from './store'
 import { useText } from './text'
 import type { Word } from './types'
-import { Arrow, HomeButton, Picture, Signs, Speaker, WordSign } from './ui'
+import { Arrow, HomeButton, Learned, Picture, Signs, Speaker, WordSign } from './ui'
 
 type Item = { entry: Word; reverse: boolean; missed: boolean }
 
@@ -18,23 +19,13 @@ export function Finished({ which, learned, note, back }: { which: string; learne
   const { t, ui } = useText()
   const name = usePartName()
   const next = course.parts[nextPart(course.parts, useStore().done[course.id] ?? [])]
-  const count = learned.length
   return (
     <main className="screen finished">
       <header>{back ?? <HomeButton />}</header>
       <div className="summary">
         <span className="which">{which}</span>
         <h1 className="big">{ui('done')}</h1>
-        <div className={course.sign ? 'learned' : 'learned plain'} data-count={count > 8 ? 5 : count > 6 ? 4 : count > 4 ? 3 : 2}>
-          {learned.map((word) => (
-            <span key={word}>
-              <Signs line={word} size={count > 8 ? 42 : 48} />
-              <span lang={course.lang} style={word.length > 10 ? { fontSize: 11 } : undefined}>
-                {word}
-              </span>
-            </span>
-          ))}
-        </div>
+        <Learned words={learned} />
         {note && <span className="can">{note}</span>}
       </div>
       <a className="onward" href={next ? `#/lesson/${next.id}` : '#/'}>
@@ -69,7 +60,10 @@ export function Review() {
   const head = queue[0]
   const nextWord = queue[1]?.entry.word
   useEffect(() => {
-    for (const word of [head?.entry.word, nextWord]) if (word && word in course.sounds) loadSound(word).catch(() => {})
+    for (const word of [head?.entry.word, nextWord]) {
+      if (word && word in course.sounds) loadSound(word).catch(() => {})
+      if (word && course.films) loadFilm(word).catch(() => {})
+    }
     return stop
   }, [head?.entry.word, nextWord])
 
@@ -114,8 +108,8 @@ export function Review() {
         <div className="under" />
         {turned ? (
           <button className="face back" aria-label={ui('flip')} onClick={() => setTurned(false)}>
-            <WordSign entry={entry} size={80} />
-            {reverse ? (
+            {course.films ? <SmallFilm key={entry.word} name={entry.word} /> : <WordSign entry={entry} size={80} />}
+            {reverse && !course.films ? (
               <>
                 <span className="big" lang={course.lang} style={{ fontSize: Math.min(56, frontSize(entry.word.length)) }}>
                   {entry.word}
@@ -126,9 +120,11 @@ export function Review() {
               </>
             ) : (
               <>
-                <span className="small" lang={course.lang} style={{ fontSize: 26 }}>
-                  {entry.word}
-                </span>
+                {!course.films && (
+                  <span className="small" lang={course.lang} style={{ fontSize: 26 }}>
+                    {entry.word}
+                  </span>
+                )}
                 <span className="big" style={{ fontSize: backSize(meaning) }}>
                   {meaning}
                 </span>
@@ -136,6 +132,10 @@ export function Review() {
               </>
             )}
           </button>
+        ) : course.films && !reverse ? (
+          <div className="face front filmed">
+            <Film key={entry.word} name={entry.word} />
+          </div>
         ) : (
           <button className="face front" aria-label={ui('turnOver')} onClick={() => setTurned(true)}>
             {reverse ? (
@@ -159,7 +159,7 @@ export function Review() {
         )}
       </div>
       <div className="hint" role="status">
-        <span>{turned ? ui('didYouKnow') : reverse ? howIn(t(course.name)) : ui('rememberMeaning')}</span>
+        <span>{turned ? ui('didYouKnow') : reverse ? (course.films ? ui('howSigned') : howIn(t(course.name))) : ui('rememberMeaning')}</span>
       </div>
       <div className="answers">
         {turned ? (

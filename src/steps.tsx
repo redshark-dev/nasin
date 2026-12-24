@@ -1,6 +1,7 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { play, spoken } from './audio'
 import { course } from './course'
+import { Film, SmallFilm } from './film'
 import { matches, rightSoFar, shuffle, words } from './order'
 import { useText } from './text'
 import type { Build, Chat, Match, Option, Place, Quiz, Read, Sounds, Step } from './types'
@@ -69,10 +70,11 @@ const Tiles = ({ tiles }: { tiles: string[] }) => (
   </span>
 )
 
-function Back({ picture, signs, form, small, big, strong, tiles, sub, extra, size, flip }: Quiz['back'] & { flip: () => void }) {
+function Back({ film, picture, signs, form, small, big, strong, tiles, sub, extra, size, flip }: Quiz['back'] & { flip: () => void }) {
   const { t, ui } = useText()
   return (
     <button className={`face back${signs && signCount(signs) > 2 ? ' low' : ''}`} aria-label={ui('flip')} onClick={flip}>
+      {film && <SmallFilm name={film} />}
       {picture && <Picture name={picture} alt="" width={150} />}
       {signs && <Signs line={signs} form={form} size={backSigns(signCount(signs))} />}
       {small && (
@@ -115,7 +117,8 @@ function QuizStep({ step, next, tall }: Props<Quiz>) {
           {solved ? (
             <Back {...back} flip={() => pick(undefined)} />
           ) : (
-            <div className={`face front${front.picture ? ' pictured' : ''}`}>
+            <div className={`face front${front.picture ? ' pictured' : front.film ? ' filmed' : ''}`}>
+              {front.film && <Film key={front.film} name={front.film} />}
               {front.picture && <Picture name={front.picture} alt={front.alt ? t(front.alt) : ''} width={tall ? 262 : 220} />}
               {front.signs && signs && <Signs line={front.signs} form={front.form} size={frontSigns(signs, !!word || both)} pair={signs === 2 && !word && !both} label={ui('sign')} />}
               {front.tiles && <Tiles tiles={front.tiles} />}
@@ -416,10 +419,10 @@ export function StepView({ step, ...rest }: Props<Step>) {
 }
 
 /** Everything a step may play or show, to fetch it one step ahead. */
-export function needs(step: Step): { line: string; picture?: string } {
+export function needs(step: Step): { line: string; picture?: string; film?: string } {
   switch (step.kind) {
     case 'quiz':
-      return { line: `${step.say ?? ''} ${step.sayBack ?? ''}`, picture: step.front.picture ?? step.back.picture }
+      return { line: `${step.say ?? ''} ${step.sayBack ?? ''}`, picture: step.front.picture ?? step.back.picture, film: step.front.film }
     case 'sounds':
       return { line: step.sounds.map(([, word]) => word).join(' ') }
     case 'match':

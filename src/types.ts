@@ -17,6 +17,8 @@ type Shared = {
 export type Quiz = Shared & {
   kind: 'quiz'
   front: {
+    /** A sign or a sentence to watch, in a course that is signed. */
+    film?: string
     picture?: string
     alt?: Text
     signs?: string
@@ -38,7 +40,7 @@ export type Quiz = Shared & {
   wrong: Text
   options: Option[]
   right: number
-  back: { picture?: string; signs?: string; form?: Form; small?: string; big?: Text; strong?: string; tiles?: string[]; sub?: Text; extra?: Text; size?: number }
+  back: { film?: string; picture?: string; signs?: string; form?: Form; small?: string; big?: Text; strong?: string; tiles?: string[]; sub?: Text; extra?: Text; size?: number }
 }
 
 export type Sounds = Shared & {
@@ -113,6 +115,10 @@ export type Course = {
   sign?: (word: string, letters?: string[], second?: boolean) => string
   /** Words with a second sign. The learner can choose one from this part on. */
   forms?: { part: string; words: string[] }
+  /** The videos of a signed language. Its words have a name for the code only, learners see video and meaning. */
+  films?: Record<string, string>
+  /** One picture per word of a signed language, for lists. */
+  stills?: Record<string, string>
   /** Words without a recording get no play button. */
   sounds: Record<string, string>
 }
