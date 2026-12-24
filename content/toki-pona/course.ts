@@ -116,6 +116,7 @@ export const tokiPona: Course = {
   practice: [
     { exercise: 'review', sign: 'sin' },
     { exercise: 'listen', sign: 'kute' },
+    { exercise: 'build', sign: 'toki', from: '3c' },
     { exercise: 'read', sign: 'lukin' },
   ],
   names,

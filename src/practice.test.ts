@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { audible, listeningRound, sentencesOf } from './practice'
+import { audible, buildingRound, listeningRound, sentencesOf } from './practice'
 import type { Text, Word } from './types'
 
 const learn = (...words: string[]): Word[] => words.map((word) => ({ word, part: '1', meaning: `means ${word}` }))
@@ -22,6 +22,11 @@ test('sentences come from steps that translate the whole line', () => {
 test('lines with unknown words or names, single words and very long lines are left out', () => {
   const lines = says('mi moku.', 'mi lape.', 'moku', 'jan Ema li moku', 'mi moku e moku e moku e moku')
   expect(audible(lines, ['mi', 'moku', 'jan', 'li', 'e']).map(({ line }) => line)).toEqual(['mi moku.'])
+})
+
+test('buildingRound takes 5 sentences, short ones first', () => {
+  const steps = ['a b c d', 'a b', 'a b c', 'a b c d e', 'a', 'b'].map((answer) => ({ kind: 'build' as const, title: '', goal: '', answer }))
+  expect(buildingRound(steps, first).map(({ answer }) => answer)).toEqual(['a', 'a b', 'a b c', 'a b c d', 'a b c d e'])
 })
 
 describe('listeningRound', () => {
