@@ -12,6 +12,9 @@ const LONGEST = 7
 export const sentencesOf = (steps: Step[]): Sentence[] =>
   steps.flatMap((step) => (step.kind === 'build' ? [{ line: step.answer, means: step.goal }] : step.kind === 'read' ? [{ line: step.line, means: step.means }] : []))
 
+/** Two words are no puzzle. */
+export const buildable = (steps: Step[]) => steps.filter((step): step is Build => step.kind === 'build' && words(step.answer).length > 2)
+
 export function pick<T>(from: T[], count: number, random: () => number) {
   const left = [...from]
   return Array.from({ length: Math.min(count, left.length) }, () => left.splice(Math.floor(random() * left.length), 1)[0]!)

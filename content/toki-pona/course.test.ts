@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { matches, words } from '../../src/order'
+import { buildable } from '../../src/practice'
 import type { Step, Text } from '../../src/types'
 import { pointsOf } from '../../src/writing'
 import { sign, tokiPona } from './course'
@@ -185,6 +186,15 @@ test('every sign can be written, and its lines stay on the card', () => {
     for (const line of lines) expect(line, name).toMatch(/^M[-\d MLHVC]+$/)
     for (const point of pointsOf(lines)) for (const value of point) expect(value > -20 && value < 1020, `${name} ${point}`).toBe(true)
   }
+})
+
+test('an exercise waits for the parts that hold its sentences', async () => {
+  const from = (exercise: string) => tokiPona.practice.find((entry) => entry.exercise === exercise)!.from
+  const changing = new Set((await tokiPona.loadChanges!()).map(({ part }) => part))
+  // Part 3b alone has too few for a round.
+  const later = course.filter(({ id }) => id !== '3b')
+  expect(from('build')).toEqual(later.filter(({ steps }) => buildable(steps).length).map(({ id }) => id))
+  expect(from('change')).toEqual(later.filter(({ id }) => changing.has(id)).map(({ id }) => id))
 })
 
 describe('sentences to transform', async () => {
