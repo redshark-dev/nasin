@@ -1,0 +1,17 @@
+# Toki Pona content
+
+Everything in this folder is under [CC BY-SA 4.0](LICENSE), apart from the rest of the repository.
+
+| Source | What we use | License |
+| --- | --- | --- |
+| [Wasona](https://github.com/wasona/wasona) by kala Asi and contributors, commit `bcf3d09a3e149db6647a5b31368e594fac636a43` | Lesson texts, example sentences and exercises, English and German | CC BY-SA 4.0 |
+| [Linku](https://github.com/lipu-linku/sona) | Word recordings, spoken by kala Asi (2023) | CC BY-SA 4.0 |
+
+## Changes to the Wasona lessons
+
+- Every lesson is split into short parts with one new thing per card. Rules became questions; the texts are shortened and reworded.
+- Exercises with a single word ask for four words at a time.
+- An introduction with 6 cards comes before lesson 1.
+- Lesson 1 plays each letter inside a word instead of the single-letter recordings.
+- Lesson 2 uses our own example sentences instead of the poem.
+- Lesson 29 is our own ending instead of the song.
