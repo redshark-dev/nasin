@@ -26,8 +26,9 @@ export function search(list: Findable[], query: string, language: Language): Hit
         [
           entry.word === token,
           meaning.includes(token),
+          find.includes(token),
           entry.word.startsWith(token),
-          detail.includes(token) || find.includes(token),
+          detail.includes(token),
           starts(meaning, token),
           starts(find, token),
           starts(detail, token),
