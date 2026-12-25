@@ -12,7 +12,7 @@ type Props<S> = { step: S; next: () => void; tall?: boolean }
 export const frontSize = (n: number) => (n <= 8 ? 60 : n <= 10 ? 52 : n <= 12 ? 42 : n <= 15 ? 36 : n <= 20 ? 30 : n <= 28 ? 28 : 25)
 export const backSize = (text: string) => {
   const longest = Math.max(...text.split(' ').map((word) => word.length))
-  return text.length <= 13 ? (longest > 9 ? 46 : 56) : text.length <= 28 ? 36 : text.length <= 50 ? 28 : 23
+  return text.length <= 13 ? (longest > 11 ? 36 : longest > 9 ? 46 : 56) : text.length <= 28 ? 36 : text.length <= 50 ? 28 : 23
 }
 export const frontSigns = (n: number, withWord = true) => (n === 1 ? (withWord ? 180 : 238) : n === 2 ? (withWord ? 122 : 174) : n <= 5 ? 250 / n : n <= 10 ? 46 : 36)
 export const backSigns = (n: number) => (n <= 2 ? 80 : n <= 6 ? 42 : n <= 10 ? 34 : 27)
