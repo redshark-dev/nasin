@@ -1727,19 +1727,23 @@ a.row {
 
   .home header,
   .welcome header {
-    z-index: 1;
     width: 100%;
+  }
+  /* The buttons lie beside the card. */
+  .welcome header {
+    z-index: 1;
     margin-bottom: -52px;
     pointer-events: none;
   }
-  .home .round,
   .welcome .round {
     pointer-events: auto;
   }
   .track {
     --step: 410px;
-    height: 236px;
-    margin: 0 -16px;
+    flex: 1 1 0;
+    min-height: 148px;
+    max-height: 264px;
+    margin: 4px -16px 8px;
     width: calc(100% + 32px);
     zoom: 1;
   }
@@ -1747,13 +1751,13 @@ a.row {
     top: 8px;
     left: calc(50% - 200px);
     width: 400px;
-    height: 212px;
+    height: calc(100% - 36px);
     flex-direction: row;
     gap: 8px;
   }
   .cover img {
-    width: 176px;
-    height: 165px;
+    width: auto;
+    height: min(80%, 165px);
   }
   .cover .caption {
     width: 196px;
@@ -1771,14 +1775,23 @@ a.row {
   }
 
   .welcome .stage {
-    width: 440px;
-    height: 200px;
+    width: min(440px, 100% - 140px);
+    height: 160px;
     margin: 0;
     zoom: 1;
   }
   .welcome .face h1 {
-    font-size: 72px;
+    font-size: min(54px, 8.4vw);
     white-space: nowrap;
+  }
+  .welcome .answers {
+    gap: 2px;
+  }
+  .welcome .go {
+    height: 60px;
+  }
+  .know {
+    height: 48px;
   }
   .welcome br {
     display: none;
