@@ -7,17 +7,42 @@ import { Home, usePartName } from './home'
 import { useKeys } from './lesson'
 import { nextPart } from './progress'
 import { backSize, frontSize } from './steps'
-import { update, useStore } from './store'
+import { replaceRoute, update, useStore } from './store'
 import { useText } from './text'
-import type { Word } from './types'
+import type { Part, Word } from './types'
 import { Arrow, HomeButton, Learned, Picture, Signs, Speaker, WordSign } from './ui'
 
 type Item = { entry: Word; reverse: boolean; missed: boolean }
 
-/** The end of a round of practice. */
-export function Finished({ which, learned, note, back }: { which: string; learned: string[]; note?: string; back?: ReactNode }) {
+/** Takes the place of the page in the history, so one step back leaves the lessons however many follow each other. */
+export function Onward({ next }: { next?: Part }) {
   const { t, ui } = useText()
   const name = usePartName()
+  const to = next ? `lesson/${next.id}` : ''
+  return (
+    <a
+      className="onward"
+      href={`#/${to}`}
+      onClick={(event) => {
+        event.preventDefault()
+        replaceRoute(to)
+      }}
+    >
+      {next && <Picture name={next.picture} alt="" width={88} />}
+      <span className="title">
+        <span>{next ? name(next) : ui('soon')}</span>
+        <strong>{next ? t(next.title) : ui('home')}</strong>
+      </span>
+      <span className="arrow">
+        <Arrow />
+      </span>
+    </a>
+  )
+}
+
+/** The end of a round of practice. */
+export function Finished({ which, learned, note, back }: { which: string; learned: string[]; note?: string; back?: ReactNode }) {
+  const { ui } = useText()
   const next = course.parts[nextPart(course.parts, useStore().done[course.id] ?? [])]
   return (
     <main className="screen finished">
@@ -28,16 +53,7 @@ export function Finished({ which, learned, note, back }: { which: string; learne
         <Learned words={learned} />
         {note && <span className="can">{note}</span>}
       </div>
-      <a className="onward" href={next ? `#/lesson/${next.id}` : '#/'}>
-        {next && <Picture name={next.picture} alt="" width={88} />}
-        <span className="title">
-          <span>{next ? name(next) : ui('soon')}</span>
-          <strong>{next ? t(next.title) : ui('home')}</strong>
-        </span>
-        <span className="arrow">
-          <Arrow />
-        </span>
-      </a>
+      <Onward next={next} />
     </main>
   )
 }

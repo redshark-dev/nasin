@@ -4,10 +4,11 @@ import { dueWords, learnedWords, nextDueIn, today } from './cards'
 import { course, courses } from './course'
 import { Home, usePartName } from './home'
 import { nextPart, overview, type State } from './progress'
+import { Onward } from './review'
 import { update, useStore } from './store'
 import { sources, useText } from './text'
 import { words } from './order'
-import { Arrow, HomeButton, Learned, Left, Lock, Moon, Out, Picture, Right, Round, Speaker, Sun } from './ui'
+import { HomeButton, Learned, Left, Lock, Moon, Out, Picture, Right, Round, Speaker, Sun } from './ui'
 
 const isDark = ({ appearance }: State) => (appearance === 'auto' ? matchMedia('(prefers-color-scheme: dark)').matches : appearance === 'dark')
 
@@ -285,16 +286,7 @@ export function Done({ id }: { id: string }) {
         )}
         <span className="can">{part.can ? t(part.can) : ui('learned')}</span>
       </div>
-      <a className="onward" href={next ? `#/lesson/${next.id}` : '#/'}>
-        {next && <Picture name={next.picture} alt="" width={88} />}
-        <span className="title">
-          <span>{next ? name(next) : ui('soon')}</span>
-          <strong>{next ? t(next.title) : ui('home')}</strong>
-        </span>
-        <span className="arrow">
-          <Arrow />
-        </span>
-      </a>
+      <Onward next={next} />
     </main>
   )
 }

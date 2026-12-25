@@ -17,3 +17,14 @@ test('a lesson finished in another tab survives a change in this one', async () 
 
   expect(JSON.parse(saved.get('nasin')!)).toMatchObject({ started: true, done: { 'toki-pona': ['1'] }, appearance: 'dark' })
 })
+
+test('goes back to the last visit of a page, never forward', async () => {
+  vi.stubGlobal('addEventListener', () => {})
+  const { visitBefore } = await import('./store')
+  const entries = ['', '#/', '#/all', '#/words', '#/words/moku', '#/all'].map((hash, at) => ({ at, url: `https://nasin.test/${hash}` }))
+  expect(visitBefore(entries, 4, 'words')?.at).toBe(3)
+  expect(visitBefore(entries, 4, 'all')?.at).toBe(2)
+  expect(visitBefore(entries, 4, '')?.at).toBe(1)
+  expect(visitBefore(entries, 2, 'all')).toBeUndefined()
+  expect(visitBefore(entries, 5, 'settings')).toBeUndefined()
+})
