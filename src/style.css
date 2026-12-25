@@ -954,7 +954,7 @@ video.film {
   outline: 3px solid light-dark(#e2cfa6, #4c4c4e);
 }
 .chatting input::placeholder {
-  color: var(--faint);
+  color: #8d8d89;
   font-size: 17px;
   opacity: 0.75;
 }
