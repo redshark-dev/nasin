@@ -888,14 +888,16 @@ video.film {
   padding: max(24px, env(safe-area-inset-top)) 0 12px;
   justify-content: flex-start;
   gap: 16px;
+  /* Safari on the iPhone draws the page behind the status bar, too. It fills that strip with the color of the header, but only with a plain one. */
+  background: var(--ground);
 }
-/* Reaches both edges of the screen and lets the content fade out below. */
+/* Reaches both edges of the screen, covers the strip behind the status bar and lets the content fade out below. */
 :is(.overview, .practice, .dictionary, .settings, .courses, .about) header::before {
   content: '';
   position: absolute;
-  inset: 0 -100vw -16px;
+  inset: -120px -100vw -16px;
   z-index: -1;
-  background: linear-gradient(var(--ground) calc(100% - 24px), transparent);
+  background: linear-gradient(var(--ground) calc(100% - 16px), transparent);
 }
 header h1 {
   font-size: 26px;
