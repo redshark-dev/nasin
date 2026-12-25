@@ -1,4 +1,5 @@
 import { course } from './course'
+import { load } from './file'
 
 const clips = new Map<string, Promise<AudioBuffer>>()
 
@@ -6,11 +7,8 @@ const clips = new Map<string, Promise<AudioBuffer>>()
 export function loadSound(word: string) {
   const known = clips.get(word)
   if (known) return known
-  const clip = fetch(course.sounds[word]!, { signal: AbortSignal.timeout(8000) })
-    .then((response) => {
-      if (!response.ok) throw new Error(`${response.status} for ${word}`)
-      return response.arrayBuffer()
-    })
+  const clip = load(course.sounds[word]!)
+    .then((response) => response.arrayBuffer())
     .then((bytes) => new OfflineAudioContext(1, 1, 48000).decodeAudioData(bytes))
   clips.set(word, clip)
   clip.catch(() => clips.delete(word))
