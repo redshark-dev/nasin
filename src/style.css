@@ -889,11 +889,11 @@ video.film {
   justify-content: flex-start;
   gap: 16px;
 }
-/* Reaches both edges of the screen and lets the content fade out below. */
+/* Reaches both edges of the screen and lets the content fade out below. Safari on the iPhone also draws the page above its top edge, behind the status bar. */
 :is(.overview, .practice, .dictionary, .settings, .courses, .about) header::before {
   content: '';
   position: absolute;
-  inset: 0 -100vw -16px;
+  inset: -120px -100vw -16px;
   z-index: -1;
   background: linear-gradient(var(--ground) calc(100% - 24px), transparent);
 }
