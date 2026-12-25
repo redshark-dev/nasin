@@ -24,9 +24,9 @@ Toki Pona is a language of about 130 words, created by Sonja Lang in 2001. *nasi
 
 - **Short lessons.** 30 lessons in parts of at most 10 cards, from the first word to stories and chats. You guess first and get the rule afterwards.
 - **Real voices and signs.** Every word has a recording and its sign in *sitelen pona*, the script made for Toki Pona.
-- **Calm practice.** Flashcards that return after growing breaks, listening, building and transforming sentences, reading signs and writing them by hand. No streaks, points or reminders.
+- **Calm practice.** Flashcards that return after growing breaks, listening, building and transforming sentences, reading signs and writing them by hand, and a chat in Toki Pona with an AI. No streaks, points or reminders.
 - **A dictionary** that finds words from Toki Pona, English and German.
-- **Offline.** Once loaded, lessons, dictionary and practice need no connection.
+- **Offline.** Once loaded, lessons, dictionary and practice need no connection. Only the chat does.
 - **Private.** No account and no tracking. Progress stays on your device.
 - **Two more languages.** A first course in [Kokanu](https://en.kokanu.com), without sound, and one in [luka pona](https://luka.pona.la), the sign language of the Toki Pona community.
 

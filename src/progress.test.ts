@@ -41,6 +41,7 @@ describe('parseState', () => {
       at: { 'toki-pona': '2a' },
       cards: { 'toki-pona': { moku: { level: 2, due: 20811 } }, broken: {} },
       forms: {},
+      chats: {},
     })
   })
 
@@ -53,7 +54,7 @@ describe('parseState', () => {
 test('progress saved by version 0.1.0 survives, stays with Toki Pona and leads on to a new lesson', () => {
   const saved = { language: 'de', appearance: 'dark', open: true, started: true, done: { 'toki-pona': ['1', '2a', '2b'] }, at: { 'toki-pona': '2b' }, cards: { 'toki-pona': { sewi: { level: 3, due: 20826 } } } }
   const state = parseState(JSON.stringify(saved))
-  expect(state).toEqual({ ...saved, course: 'toki-pona', open: ['toki-pona'], forms: {} })
+  expect(state).toEqual({ ...saved, course: 'toki-pona', open: ['toki-pona'], forms: {}, chats: {} })
   expect(parseState(JSON.stringify({ ...saved, open: false })).open).toEqual([])
   expect(parts[nextPart(parts, state.done['toki-pona']!)]!.id).toBe('3')
 })

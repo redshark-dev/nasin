@@ -40,6 +40,9 @@ addEventListener('storage', ({ key, newValue }) => {
   if (key === KEY) set(parseState(newValue))
 })
 
+/** For work that ends later than the screen was drawn. */
+export const current = () => state
+
 export const useStore = () => useSyncExternalStore(subscribe, () => state)
 
 const routeOf = (hash: string) => hash.slice(2)

@@ -89,7 +89,10 @@ export type Word = {
   picture?: string
 }
 
-export type Exercise = 'review' | 'listen' | 'build' | 'change' | 'read' | 'write'
+export type Exercise = 'review' | 'listen' | 'build' | 'change' | 'read' | 'write' | 'chat'
+
+export type Line = { me?: true; line: string }
+export type Talk = { id: number; lines: Line[] }
 
 export type Change = {
   /** The part that teaches the line. */
@@ -117,6 +120,8 @@ export type Course = {
     from?: string[]
   }[]
   names: Name[]
+  /** First lines of a chat with the AI. Each task has one of its own. */
+  chat?: { open: string; tasks: { text: Text; line: string }[] }
   load: (id: string) => Promise<Step[]>
   /** Each sign as SVG paths, stroke by stroke, on a square of 1000 by 1000. Missing if the course teaches no signs. */
   loadStrokes?: () => Promise<Record<'first' | 'second', Record<string, string[]>>>

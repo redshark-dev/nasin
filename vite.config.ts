@@ -3,6 +3,8 @@ import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig(({ mode }) => ({
+  server: { proxy: { '/api/chat': 'http://127.0.0.1:4190' } },
+  preview: { proxy: { '/api/chat': 'http://127.0.0.1:4190' } },
   plugins: [
     react(),
     VitePWA({

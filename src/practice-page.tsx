@@ -46,21 +46,23 @@ export function ToPractice() {
 
 export function Practice() {
   const { ui, dueCount, caughtUp } = useText()
-  const { done, cards } = useStore()
+  const { done, cards, open } = useStore()
   const finished = done[course.id] ?? []
   const deck = cards[course.id] ?? {}
   const day = today()
   const learned = learnedWords(course.words, finished).length
-  if (!learned) return <Home />
+  const free = open.includes(course.id)
+  if (!learned && !(free && course.chat)) return <Home />
   const due = dueWords(course.words, finished, deck, day).length
   // A question needs 2 wrong answers.
-  const offered = course.practice.filter(({ exercise, from }) => (exercise !== 'listen' || learned > 2) && (!from || from.some((id) => finished.includes(id))))
+  const offered = course.practice.filter(({ exercise, from }) => (exercise === 'chat' && free) || (learned > 0 && (exercise !== 'listen' || learned > 2) && (!from || from.some((id) => finished.includes(id)))))
   const about = {
     review: { title: ui('review'), sub: due ? dueCount(due) : caughtUp(learned, nextDueIn(course.words, finished, deck, day) ?? 1) },
     listen: { title: ui('listening'), sub: ui('listeningSub') },
     build: { title: ui('building'), sub: ui('buildingSub') },
     change: { title: ui('changing'), sub: ui('changingSub') },
     read: { title: ui('reading'), sub: ui('readingSub') },
+    chat: { title: ui('chatting'), sub: ui('chattingSub') },
     write: { title: ui('writing'), sub: ui('writingSub') },
   }
   return (

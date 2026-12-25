@@ -73,12 +73,12 @@ export function Overview() {
   return (
     <Page name="overview" title={ui('all')}>
       <div className="wides">
-        {learned.length > 0 && (
+        {(learned.length > 0 || (course.chat && open.includes(course.id))) && (
           <a className="wide" href={course.practice.length > 1 ? '#/practice' : '#/review'}>
             <Picture name="lipu" alt="" width={84} />
             <span className="title">
               <strong>{ui('practice')}</strong>
-              <span>{due > 0 ? dueOf(due, learned.length) : caughtUp(learned.length, days)}</span>
+              <span>{!learned.length ? ui('chatting') : due > 0 ? dueOf(due, learned.length) : caughtUp(learned.length, days)}</span>
             </span>
           </a>
         )}

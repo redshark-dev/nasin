@@ -1,6 +1,8 @@
 import { Component, useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
 import { onSilence } from './audio'
+import { Chats, Chatting } from './chat-page'
 import { Dictionary } from './dictionary'
+import { course } from './course'
 import { Home } from './home'
 import { Introduction, Lesson } from './lesson'
 import { About, Courses, Done, Overview, Settings, Welcome } from './pages'
@@ -66,6 +68,7 @@ function Screen({ route }: { route: string }) {
   if (page === 'listen' || page === 'build' || page === 'change') return <PracticeRound exercise={page} />
   if (page === 'read') return <Reading />
   if (page === 'write') return <Writing />
+  if (page === 'chat' && course.chat) return id ? <Chatting id={Number(id)} /> : <Chats />
   if (page === 'done') return <Done id={id} />
   if (page === 'all') return <Overview />
   if (page === 'words') return <Dictionary word={id} />
