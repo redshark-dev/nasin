@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { course } from './course'
+import { load } from './file'
 import { useText } from './text'
 import { Triangle } from './ui'
 
@@ -9,10 +10,7 @@ const loaded = new Map<string, Promise<string>>()
 export function loadFilm(name: string) {
   const known = loaded.get(name)
   if (known) return known
-  const film = fetch(course.films![name]!, { signal: AbortSignal.timeout(8000) }).then(async (response) => {
-    if (!response.ok) throw new Error(`${response.status} for ${name}`)
-    return URL.createObjectURL(await response.blob())
-  })
+  const film = load(course.films![name]!).then(async (response) => URL.createObjectURL(await response.blob()))
   loaded.set(name, film)
   film.catch(() => loaded.delete(name))
   return film
