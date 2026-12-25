@@ -944,14 +944,15 @@ video.film {
   padding: 0 20px;
   border: 0;
   border-radius: 26px;
-  background: var(--under);
+  background: light-dark(#ffffff, #1a1a1b);
+  box-shadow: inset 0 0 0 1px light-dark(#e3e0da, transparent);
   color: inherit;
   font: inherit;
   font-size: 19px;
   appearance: none;
 }
 .chatting input:focus-visible {
-  outline: 3px solid light-dark(#e2cfa6, #4c4c4e);
+  outline: 3px solid light-dark(#e3e0da, #4c4c4e);
 }
 .chatting input::placeholder {
   color: #8d8d89;
