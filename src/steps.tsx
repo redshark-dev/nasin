@@ -101,9 +101,9 @@ function Answer({ option }: { option: Option }) {
 
 function QuizStep({ step, next, tall }: Props<Quiz>) {
   const { t, ui } = useText()
-  const [picked, pick] = useState<number>()
+  const [tried, setTried] = useState<number[]>([])
   const { front, back, options, right } = step
-  const solved = picked === right
+  const solved = tried.includes(right)
   const word = front.word && t(front.word)
   const long = options.some((option) => !(typeof option === 'object' && 'sign' in option) && t(option).length > (options.length > 2 ? 8 : 15))
   const said = solved ? (step.sayBack ?? step.say) : step.quiet || front.ear ? undefined : step.say
@@ -111,11 +111,11 @@ function QuizStep({ step, next, tall }: Props<Quiz>) {
   const signs = front.signs && (both ? 2 : signCount(front.signs))
   return (
     <Frame
-      hint={solved ? ui('yes') : t(picked === undefined ? step.ask : step.wrong)}
+      hint={solved ? ui('yes') : t(tried.length ? step.wrong : step.ask)}
       card={
         <>
           {solved ? (
-            <Back {...back} flip={() => pick(undefined)} />
+            <Back {...back} flip={() => setTried([])} />
           ) : (
             <div className={`face front${front.picture ? ' pictured' : front.film ? ' filmed' : ''}`}>
               {front.film && <Film key={front.film} name={front.film} />}
@@ -150,7 +150,7 @@ function QuizStep({ step, next, tall }: Props<Quiz>) {
       ) : (
         <div className={`options${long ? ' long' : ''}`} data-count={options.length}>
           {options.map((option, i) => (
-            <button key={i} className="option" data-key={i + 1} lang={typeof option === 'object' && 'sign' in option ? undefined : tag(option)} onClick={() => pick(i)}>
+            <button key={i} className={tried.includes(i) ? 'option off' : 'option'} data-key={i + 1} lang={typeof option === 'object' && 'sign' in option ? undefined : tag(option)} onClick={() => setTried([...tried, i])}>
               <Answer option={option} />
             </button>
           ))}
@@ -310,21 +310,21 @@ function BuildStep({ step, next }: Props<Build>) {
 function ChangeStep({ step, next }: Props<Changing>) {
   const { t, ui, howIn, allIn } = useText()
   const [at, set] = useState(0)
-  const [missed, miss] = useState(false)
+  const [missed, miss] = useState<string[]>([])
   const { pieces } = step
   const piece = pieces[at]
   const line = pieces.map(({ line }) => line).join(' ')
   const goal = pieces.map(({ text }) => t(text)).join(' ')
   const long = pieces.some(({ options }) => options.some((option) => option.length > 8))
   const tap = (option: string) => {
-    miss(option !== piece!.line)
-    if (option !== piece!.line) return
+    if (option !== piece!.line) return miss([...missed, option])
+    miss([])
     void play(option)
     set(at + 1)
   }
   return (
     <Frame
-      hint={!piece ? allIn(t(course.name)) : missed ? ui('notThat') : at ? ui('next') : howIn(t(course.name))}
+      hint={!piece ? allIn(t(course.name)) : missed.length ? ui('notThat') : at ? ui('next') : howIn(t(course.name))}
       card={
         piece ? (
           <div className="face front">
@@ -348,7 +348,7 @@ function ChangeStep({ step, next }: Props<Changing>) {
       {piece ? (
         <div className={`options${long ? ' long' : ''}`} data-count={piece.options.length}>
           {piece.options.map((option, i) => (
-            <button key={option} className="option" lang={course.lang} data-key={i + 1} onClick={() => tap(option)}>
+            <button key={option} className={missed.includes(option) ? 'option off' : 'option'} lang={course.lang} data-key={i + 1} onClick={() => tap(option)}>
               {option}
             </button>
           ))}

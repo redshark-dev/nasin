@@ -36,6 +36,11 @@
   color-scheme: dark;
 }
 
+/* Pulling down would load the page again and lose the round. */
+html,
+body {
+  overscroll-behavior-y: contain;
+}
 body {
   margin: 0;
   background: var(--ground);
@@ -56,6 +61,10 @@ button {
   padding: 0;
   cursor: pointer;
   touch-action: manipulation;
+}
+/* A finger covers what it taps, so the answer to it is felt at the edges. */
+:is(button, a):not(.cover):active {
+  scale: 0.97;
 }
 button:focus-visible,
 a:focus-visible {
@@ -252,6 +261,12 @@ header {
 .back ~ .play {
   color: var(--ink);
 }
+/* On small phones the button itself is smaller than a fingertip. */
+.stage > .round::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
 .tiles {
   display: flex;
   gap: 10px;
@@ -408,6 +423,7 @@ video.film {
   font-size: 22px;
   font-weight: 600;
 }
+.option.off,
 .line .off {
   background: var(--under);
   color: var(--muted);
