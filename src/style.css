@@ -883,21 +883,21 @@ video.film {
   position: sticky;
   top: 0;
   z-index: 1;
-  box-sizing: border-box;
   height: auto;
-  padding: max(24px, env(safe-area-inset-top)) 0 12px;
+  /* Safari on the iPhone shows the page behind the status bar, unless an element with a plain color of its own is stuck to the top edge and as wide as the screen. */
+  margin-inline: -50vw;
+  padding: max(24px, env(safe-area-inset-top)) 50vw 12px;
+  background: var(--ground);
   justify-content: flex-start;
   gap: 16px;
-  /* Safari on the iPhone draws the page behind the status bar, too. It fills that strip with the color of the header, but only with a plain one. */
-  background: var(--ground);
 }
-/* Reaches both edges of the screen, covers the strip behind the status bar and lets the content fade out below. */
+/* Lets the content fade out below. */
 :is(.overview, .practice, .dictionary, .settings, .courses, .about) header::before {
   content: '';
   position: absolute;
-  inset: -120px -100vw -16px;
-  z-index: -1;
-  background: linear-gradient(var(--ground) calc(100% - 16px), transparent);
+  inset: 100% 0 -16px;
+  background: linear-gradient(var(--ground), transparent);
+  pointer-events: none;
 }
 header h1 {
   font-size: 26px;
@@ -1846,6 +1846,8 @@ a.row {
   }
   .shown header {
     width: 52px;
+    margin-inline: 0;
+    padding-inline: 0;
     align-self: start;
   }
   .shown .stage {
@@ -2164,8 +2166,9 @@ a.row {
     display: block;
     width: 100%;
   }
-  .dictionary header::before {
-    inset-inline: -8px;
+  .dictionary header {
+    margin-inline: -8px;
+    padding-inline: 8px;
   }
   .practice .list {
     width: 760px;
