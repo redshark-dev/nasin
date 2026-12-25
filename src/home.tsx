@@ -73,7 +73,8 @@ export function Home() {
   }
   const release = (event: PointerEvent) => {
     if (from.current === undefined) return
-    const distance = event.clientX - from.current
+    // The browser took the finger to scroll and reports position 0.
+    const distance = event.type === 'pointercancel' ? 0 : event.clientX - from.current
     from.current = undefined
     track.current?.classList.remove('dragging')
     drag(0)
