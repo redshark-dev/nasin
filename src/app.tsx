@@ -1,4 +1,4 @@
-import { Component, useEffect, useState, type ReactNode } from 'react'
+import { Component, useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
 import { onSilence } from './audio'
 import { Dictionary } from './dictionary'
 import { Home } from './home'
@@ -45,9 +45,19 @@ function Silence() {
   )
 }
 
+/** Where the list of lessons was left. */
+let overviewTop = 0
+
 function Screen({ route }: { route: string }) {
   const [page, id = '', step = ''] = route.split('/')
   const { started } = useStore()
+  // The browser keeps the scroll position of the page before.
+  useLayoutEffect(() => {
+    scrollTo(0, page === 'all' ? overviewTop : 0)
+    return () => {
+      if (page === 'all') overviewTop = scrollY
+    }
+  }, [])
   if (page === 'start') return <Introduction at={Number(id) || 0} />
   if (!started) return <Welcome />
   if (page === 'lesson') return <Lesson id={id} at={Number(step) || 0} />

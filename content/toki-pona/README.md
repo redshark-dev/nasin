@@ -23,3 +23,22 @@ Everything in this folder except `strokes.ts` is under [CC BY-SA 4.0](LICENSE), 
 - Mistakes and clumsy wording in the translations are corrected, mostly in German, for example "San Fransisco", "im Bezug auf", "erblindet mich" and the meaning of `mi tu li kama wan.`
 - For the practice "Transform", 38 lines of the lessons are cut into pieces, with our own wrong answers and slightly changed translations.
 - The pages under "See also" are not included yet.
+
+## Checked on 2026-12-25
+
+Every word, line and explanation was compared with Wasona, the official book and the usage survey in the [Linku data](https://github.com/lipu-linku/sona/tree/main/data/words), its reverse dictionary and [sona pona](https://sona.pona.la). The hints about signs were compared with the font.
+
+A fluent speaker should still decide:
+
+| Where | Question |
+| --- | --- |
+| 9b, 9c, 9d | `kama` before a word as "to start". Wasona says so, the official book only has to become, to manage to. |
+| 9b, 9c, 12b | `alasa` before a word as "to try". Most people use it, the official book only has `lukin`. |
+| 12a, 19b | `pona o tawa sina` as "thank you". Only Wasona says so, Linku has `pona`. |
+| 15a, 15b | `kepeken` without `e`. Speakers disagree. |
+| 24c | `mi pakala lawa.` as a second answer for "I have a headache". Only in Wasona. |
+| 27b | `lukin pakala` as "a black eye". Only in Wasona. |
+| 6d, 16d, 21c, 26b | Our own second answers, above all `esun mute li lon nasin ni tomo.` and `tomo mute esun li lon nasin ni.` in 16d. |
+| `find.ts` | Search words that usually need a second word: sad, loud, rain, knife, here, order. |
+| `changes.ts` | Whether each wrong answer is really wrong. |
+| Lesson 30 | All of it. |

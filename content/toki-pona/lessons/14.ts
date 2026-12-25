@@ -18,7 +18,7 @@ export default [
     build('sina ken ala lape.', ['You cannot sleep.', 'Du kannst nicht schlafen.'], 'li'),
     build('sina ken lape ala.', ['You may be awake.', 'Du könntest wach sein.'], 'li'),
     build('ma Masu li lon ala ma Elopa.', ['Egypt is not in Europe.', 'Ägypten ist nicht in Europa.'], 'Mewika'),
-    build('o sewi ala e jan.', ['Do not idolise people.', 'Verherrliche keine Leute.'], 'suwi'),
+    build('o sewi ala e jan.', ['Do not idolize people.', 'Verherrliche keine Leute.'], 'suwi'),
     build('ma o utala ala e ma!', ['Countries should not fight one another!', 'Länder sollen einander nicht bekriegen!'], 'li'),
   ],
 ]

@@ -1,14 +1,15 @@
 import { registerSW } from 'virtual:pwa-register'
 
-const inLesson = () => /^#\/(lesson|start|review)/.test(location.hash)
+/** Loading the app again would lose the round. */
+export const inRound = (hash: string) => /^#\/(start|lesson|review|listen|build|change|read|write)\b/.test(hash)
 
-/** A new version takes over on the next change of page or when the app is hidden, but never during a lesson. */
+/** A new version takes over on the next change of page or when the app is hidden, but never during a round. */
 export function keepUpToDate() {
   const update = registerSW({
     immediate: true,
     onNeedRefresh() {
       const apply = () => {
-        if (!inLesson()) void update()
+        if (!inRound(location.hash)) void update()
       }
       addEventListener('hashchange', apply)
       document.addEventListener('visibilitychange', apply)

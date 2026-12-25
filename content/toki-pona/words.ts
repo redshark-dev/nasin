@@ -116,7 +116,7 @@ const list: Entry[] = [
   ['pan', '21a', ['bread', 'Brot'], ['wheat, rice, bread, pasta', 'Weizen, Reis, Brot, Nudeln']],
   ['kili', '21a', ['fruit', 'Obst'], ['fruit, vegetables', 'Obst, Gemüse']],
   ['soko', '21a', ['mushroom', 'Pilz']],
-  ['namako', '21a', ['spice', 'Gewürz'], ['spice, garnish, decoration', 'Gewürz, Beilage, Verzierung']],
+  ['namako', '21a', ['spice', 'Gewürz'], ['spice, garnish, decoration', 'Gewürz, Garnitur, Verzierung']],
   ['misikeke', '21a', ['medicine', 'Medizin']],
 
   ['pi', '22a', ['it groups words', 'es gruppiert Wörter'], ['The words after pi belong together', 'Die Wörter nach pi gehören zusammen']],

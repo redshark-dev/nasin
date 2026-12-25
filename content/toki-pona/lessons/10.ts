@@ -49,7 +49,7 @@ export default [
     line('waso li moku e pipi.', ['The sparrow ate the caterpillar.', 'Der Spatz fraß die Raupe.'], both),
     line('ni li pona tawa ona.', ['This satisfied his hunger.', 'Das stillte seinen Hunger.'], both),
     animal,
-    phrase('waso Siju', ['Which color are his feathers?', 'Welche Farbe haben seine Federn?'], ['The story does not say', 'Das sagt die Geschichte nicht'], ['brown', 'braun'], ['New details come only when they matter', 'Neue Details kommen erst, wenn sie zählen'], ['Not quite. Did you read a color?', 'Nicht ganz. Hast du eine Farbe gelesen?']),
+    phrase('waso Siju', ['What color are his feathers?', 'Welche Farbe haben seine Federn?'], ['The story does not say', 'Das sagt die Geschichte nicht'], ['brown', 'braun'], ['New details come only when they matter', 'Neue Details kommen erst, wenn sie zählen'], ['Not quite. Did you read a color?', 'Nicht ganz. Hast du eine Farbe gelesen?']),
     place('kama sona', ['Something unclear?', 'Etwas unklar?'], ['People in the community kama sona love to answer questions.', 'In der Community kama sona beantworten Leute gern deine Fragen.'], 'https://discord.gg/ChC6qtVsSE', 'kama sona'),
   ],
 ]

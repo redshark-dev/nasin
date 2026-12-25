@@ -129,6 +129,37 @@ describe('steps can be solved', () => {
   })
 })
 
+describe('Toki Pona', async () => {
+  const right = steps.flatMap(({ at, step }) =>
+    (step.kind === 'quiz' ? [step.front.signs, step.say, step.back.signs, step.back.small] : step.kind === 'build' ? [step.answer, ...(step.also ?? [])] : step.kind === 'match' || step.kind === 'sounds' ? [] : lines(step))
+      .filter((line) => line !== undefined)
+      .map((line) => ({ at, line })),
+  )
+  const changed = (await tokiPona.loadChanges!()).map(({ part, pieces }) => ({ at: `change ${part}`, line: pieces.map(({ line }) => line).join(' ') }))
+  const clauses = [...right, ...changed].flatMap(({ at, line }) => line.split(/[.!?:]| la\b/).map((clause) => ({ at, clause: words(clause) }))).filter(({ clause }) => clause.length > 1)
+  const breaking = (rule: (clause: string[]) => boolean) => clauses.filter(({ clause }) => rule(clause)).map(({ at, clause }) => `${at} ${clause.join(' ')}`)
+  const particle = (word?: string) => !word || ['li', 'e', 'pi', 'en', 'la', 'o'].includes(word)
+
+  test('has no li right after mi or sina alone', () => {
+    expect(breaking(([first, second]) => (first === 'mi' || first === 'sina') && second === 'li')).toEqual([])
+  })
+
+  test('has something after li, e, en and pi, and at least 2 words after pi', () => {
+    expect(breaking((clause) => clause.some((word, i) => (['li', 'e', 'en', 'pi'].includes(word) && particle(clause[i + 1])) || (word === 'pi' && particle(clause[i + 2]))))).toEqual([])
+  })
+
+  test('has an e only after an action', () => {
+    // An action on its own, as in a dictionary.
+    const alone = 'waso e soweli'
+    expect(breaking((clause) => clause.includes('e') && !/^(mi|sina) (?!e\b)|\b(li|o) .*\be\b/.test(clause.join(' ')) && clause.join(' ') !== alone)).toEqual([])
+  })
+
+  test('has names and words that follow its sound rules', () => {
+    const all = new Set([...tokiPona.words.map(({ word }) => word), ...clauses.flatMap(({ clause }) => clause).filter(isName)])
+    expect([...all].filter((word) => word !== 'n' && !/^(?!.*(?:ji|ti|wo|wu|nn|nm))[jklmnpstw]?[aeiou]n?(?:[jklmnpstw][aeiou]n?)*$/i.test(word))).toEqual([])
+  })
+})
+
 /** Met in the introduction or in lesson 1 or 2 before a card explains them. */
 const met = new Set(['mi', 'moku', 'toki', 'pona', 'olin', 'utala', 'sitelen'])
 

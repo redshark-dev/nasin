@@ -1,7 +1,7 @@
-import type { ComponentProps, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { course } from './course'
 import { words } from './order'
-import { useStore } from './store'
+import { goBack, useStore } from './store'
 import { useText } from './text'
 import type { Form, Text, Word } from './types'
 
@@ -126,8 +126,8 @@ export function Learned({ words: learned }: { words: string[] }) {
   )
 }
 
-export const Round = ({ to, label, children, ...rest }: { to: string; label: string; children: ReactNode } & ComponentProps<'a'>) => (
-  <a className="round" href={`#/${to}`} aria-label={label} {...rest}>
+export const Round = ({ to, label, children }: { to: string; label: string; children: ReactNode }) => (
+  <a className="round" href={`#/${to}`} aria-label={label} onClick={(event) => !event.metaKey && !event.ctrlKey && goBack(to) && event.preventDefault()}>
     {children}
   </a>
 )
