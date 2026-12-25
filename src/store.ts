@@ -20,15 +20,25 @@ let state = parseState(read())
 /** The course that was chosen when the app started. */
 export const firstCourse = state.course
 
+function set(next: State) {
+  state = next
+  listeners.forEach((listener) => listener())
+}
+
 export function update(change: Partial<State>) {
-  state = { ...state, ...change }
+  const next = { ...state, ...change }
   try {
-    localStorage.setItem(KEY, JSON.stringify(state))
+    localStorage.setItem(KEY, JSON.stringify(next))
   } catch {
     // Private windows may refuse storage. The app then works until it is closed.
   }
-  listeners.forEach((listener) => listener())
+  set(next)
 }
+
+// Another tab has saved. Without this, the next change here would undo its progress.
+addEventListener('storage', ({ key, newValue }) => {
+  if (key === KEY) set(parseState(newValue))
+})
 
 export const useStore = () => useSyncExternalStore(subscribe, () => state)
 
