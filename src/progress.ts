@@ -1,5 +1,6 @@
 import type { Deck } from './cards'
-import type { Language, Part } from './types'
+import { parseTalks } from './chats'
+import type { Language, Part, Talk } from './types'
 
 export type State = {
   language: Language
@@ -17,9 +18,11 @@ export type State = {
   cards: Record<string, Deck>
   /** Words shown with their second sign, per learned language. */
   forms: Record<string, string[]>
+  /** Chats with the AI per learned language. They are stored nowhere else. */
+  chats: Record<string, Talk[]>
 }
 
-const fresh: State = { language: 'en', appearance: 'auto', course: 'toki-pona', open: [], started: false, done: {}, at: {}, cards: {}, forms: {} }
+const fresh: State = { language: 'en', appearance: 'auto', course: 'toki-pona', open: [], started: false, done: {}, at: {}, cards: {}, forms: {}, chats: {} }
 
 const isRecord = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x)
 
@@ -34,7 +37,7 @@ export function parseState(raw: string | null): State {
     return fresh
   }
   if (!isRecord(saved)) return fresh
-  const { language, appearance, course, open, started, done, at, cards, forms } = saved
+  const { language, appearance, course, open, started, done, at, cards, forms, chats } = saved
   return {
     language: language === 'de' ? 'de' : 'en',
     appearance: appearance === 'light' || appearance === 'dark' ? appearance : 'auto',
@@ -44,6 +47,7 @@ export function parseState(raw: string | null): State {
     started: started === true,
     done: lists(done),
     forms: lists(forms),
+    chats: isRecord(chats) ? Object.fromEntries(Object.entries(chats).map(([course, talks]) => [course, parseTalks(talks)])) : {},
     at: isRecord(at) ? Object.fromEntries(Object.entries(at).filter((entry): entry is [string, string] => typeof entry[1] === 'string')) : {},
     cards: isRecord(cards)
       ? Object.fromEntries(

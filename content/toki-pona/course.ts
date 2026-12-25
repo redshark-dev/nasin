@@ -131,7 +131,20 @@ export const tokiPona: Course = {
     { exercise: 'change', sign: 'ante', from: '3c 4c 5c 6a 6b 6c 6d 7c 8b 8c 8d 9a 9d 11c 11d 13c 14b 15b 16b 16d 21b 23c 24c 24d 25c 26b 28b'.split(' ') },
     { exercise: 'read', sign: 'lukin' },
     { exercise: 'write', sign: 'sitelen' },
+    { exercise: 'chat', sign: 'ilo', from: ['3c'] },
   ],
+  chat: {
+    open: 'toki! sina wile toki e seme?',
+    tasks: [
+      { text: ['Tell what you ate today.', 'Erzähl, was du heute gegessen hast.'], line: 'toki! sina moku e seme lon tenpo suno ni?' },
+      { text: ['Tell how you feel and why.', 'Erzähl, wie es dir geht und warum.'], line: 'toki! sina pilin seme?' },
+      { text: ['Describe an animal.', 'Beschreib ein Tier.'], line: 'toki! soweli seme li pona tawa sina?' },
+      { text: ['Describe your home.', 'Beschreib dein Zuhause.'], line: 'toki! tomo sina li seme?' },
+      { text: ['Tell about a friend.', 'Erzähl von einem Freund oder einer Freundin.'], line: 'toki! jan pona sina li seme?' },
+      { text: ['Tell what you want to do tomorrow.', 'Erzähl, was du morgen machen willst.'], line: 'toki! tenpo suno kama la sina wile pali e seme?' },
+      { text: ['Tell what you see around you.', 'Erzähl, was du um dich herum siehst.'], line: 'toki! sina lukin e seme lon tenpo ni?' },
+    ],
+  },
   names,
   async loadStrokes() {
     const { strokes, secondStrokes } = await import('./strokes')

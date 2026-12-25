@@ -20,6 +20,9 @@ export const Undo = () => <Line d="M8.5 5L4.5 9l4 4M5 9h9a5 5 0 0 1 0 10h-3" />
 export const Glass = () => <Line d="M16.5 10.5a6 6 0 1 1-12 0a6 6 0 1 1 12 0M15 15l5 5" />
 export const Out = () => <Line d="M8 16L17 7M9.5 7H17v7.5" size={16} width={3} />
 
+export const Up = () => <Line d="M12 19V5.500M6 11.500l6-6 6 6" />
+export const Bin = () => <Line d="M5 7.500h14M10 7V4.500h4V7M7 7.500l1 12h8l1-12" size={22} width={2.4} />
+
 export const Triangle = () => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" aria-hidden>
     <path d="M8 5.500l10.500 6.500L8 18.500z" />
