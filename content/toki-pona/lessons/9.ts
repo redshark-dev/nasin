@@ -24,7 +24,7 @@ export default [
   ],
   [
     phrase('mi kama sona e toki pona', ['What are you doing right now?', 'Was machst du gerade?'], ['I learn Toki Pona', 'Ich lerne Toki Pona'], ['I invented Toki Pona', 'Ich habe Toki Pona erfunden'], ['Or: I learn a nice language', 'Oder: Ich lerne eine schöne Sprache']),
-    phrase('sina alasa tawa ma Tosi', ['alasa stands before tawa.', 'alasa steht vor tawa.'], ['You try to go to Germany', 'Du versuchst, nach Deutschland zu kommen'], ['You hunt in Germany', 'Du jagst in Deutschland'], ['Only a few words work like this, mainly wile, ken, alasa, kama, awen', 'Nur wenige Wörter gehen so, vor allem wile, ken, alasa, kama, awen']),
+    phrase('sina alasa tawa ma Tosi', ['alasa stands before tawa.', 'alasa steht vor tawa.'], ['You try to go to Germany', 'Du versuchst, nach Deutschland zu kommen'], ['You hunt in Germany', 'Du jagst in Deutschland'], ['Mainly wile, ken, alasa, kama and awen do this', 'Das können vor allem wile, ken, alasa, kama und awen']),
     phrase('toki ona li awen nasa tawa mi', ['awen stands before nasa.', 'awen steht vor nasa.'], ['His speech is still strange to me', 'Seine Sprache ist mir immer noch fremd'], ['His speech stays with me', 'Seine Sprache bleibt bei mir'], ['awen nasa: still strange', 'awen nasa: immer noch seltsam']),
     build('wile musi', ['to want to have fun', 'Spaß haben wollen']),
     build('alasa kalama', ['to try to sing', 'versuchen, zu singen']),

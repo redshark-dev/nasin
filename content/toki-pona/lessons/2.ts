@@ -82,7 +82,7 @@ const signs: Step[] = [
     wrong: ['Not quite. That is sitelen pona.', 'Nicht ganz. Das ist sitelen pona.'],
     options: ['moku', { sign: 'moku' }],
     right: 0,
-    back: { small: 'sitelen Lasina', big: ['Latin letters', 'lateinische Buchstaben'], size: 42, sub: ['Toki Pona has 2 scripts', 'Toki Pona hat 2 Schriften'] },
+    back: { small: 'sitelen Lasina', big: ['Latin letters', 'lateinische Buchstaben'], size: 42, sub: ['Both scripts are common', 'Beide Schriften sind üblich'] },
   },
   {
     kind: 'quiz',

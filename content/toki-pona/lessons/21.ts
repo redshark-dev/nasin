@@ -8,7 +8,7 @@ export default [
     word('kili', ['An apple with a stem.', 'Ein Apfel mit Stiel.'], ['fruit', 'Obst'], ['bread', 'Brot'], ['fruit, vegetables', 'Obst, Gemüse']),
     meanings({ akesi: ['lizard', 'Eidechse'], kala: ['fish', 'Fisch'], pan: ['bread', 'Brot'], kili: ['fruit', 'Obst'] }),
     word('soko', ['A cap on a stem.', 'Ein Hut auf einem Stiel.'], ['mushroom', 'Pilz'], ['umbrella', 'Regenschirm'], ['mushroom', 'Pilz']),
-    word('namako', ['Something hot that sparkles.', 'Etwas Scharfes, das sprüht.'], ['spice', 'Gewürz'], ['water', 'Wasser'], ['spice, garnish, decoration', 'Gewürz, Beilage, Verzierung']),
+    word('namako', ['Something hot that sparkles.', 'Etwas Scharfes, das sprüht.'], ['spice', 'Gewürz'], ['water', 'Wasser'], ['spice, garnish, decoration', 'Gewürz, Garnitur, Verzierung']),
     word('misikeke', ['A capsule.', 'Eine Kapsel.'], ['medicine', 'Medizin'], ['bottle', 'Flasche'], ['medicine', 'Medizin']),
     meanings({ soko: ['mushroom', 'Pilz'], misikeke: ['medicine', 'Medizin'], namako: ['spice', 'Gewürz'] }, ['soko', 'misikeke', 'namako', 'pan']),
   ],
